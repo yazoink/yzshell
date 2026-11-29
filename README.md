@@ -231,9 +231,7 @@ Or for multiple destinations:
 
 ### Hyprbars won't work after updating
 
-Try hard resetting hyprpm, and if that doesn't work it's probably a Hyprbars problem.
-
-```
-hyprpm purge-cache
-yzshell-install-hyprland-plugins
-```
+Hyprpm may need a hard reset: try running `yzshell-install-hyprland-plugins --purge`.
+If that doesn't work, it's probably not working due to a version mismatch between Hyprbars
+and Hyprland. It should fix itself eventually if you run `yzshell-install-hyprland-plugins --purge`
+after every update, upon reboot.
