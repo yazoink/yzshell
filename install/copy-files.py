@@ -15,7 +15,7 @@ exes = [
     "yzshot",
     "yzctl",
     "yzbinds",
-    "yzshell-install-hyprland-plugins",
+    #"yzshell-install-hyprland-plugins",
     "base16-to-yzshell-scheme",
     "base16-to-yzshell-template"
 ]

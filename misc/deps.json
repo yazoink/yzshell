@@ -26,12 +26,6 @@
         "gvfs-mtp",
         "gvfs-smb",
         "htop",
-        "hypridle",
-        "hyprland",
-        "hyprland-qt-support",
-        "hyprlock",
-        "hyprpicker",
-        "hyprpm",
         "jq",
         "kvantum",
         "kvantum-qt5",
@@ -84,7 +78,6 @@
         "wl-clipboard",
         "wofi",
         "xdg-desktop-portal-gtk",
-        "xdg-desktop-portal-hyprland",
         "xdg-desktop-portal-wlr",
         "xdg-utils",
         "xorg-xwayland",
@@ -123,6 +116,14 @@
         "nohang",
         "preload",
         "prelockd",
-        "uresourced"
+        "uresourced",
+        "hyprland-git",
+        "hypridle-git",
+        "hyprlock-git",
+        "hyprpaper-git",
+        "hyprpicker-git",
+        "hyprqt6engine-git",
+        "xdg-desktop-portal-hyprland-git",
+        "hyprland-plugin-hyprbars"
     ]
 }
