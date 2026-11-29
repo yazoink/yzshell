@@ -46,54 +46,45 @@ function update_hyprpm() {
     echo "Updated hyprpm!"
 }
 
-function install_plugin() {
-    plugin="${1}"
-    repo="${2}"
-
-    echo "Installing plugin '${plugin}' from repo '${repo}'..."
-
-    # add repo
+function add_repo() {
+    repo="${1}"
     echo "Adding repo: ${repo}"
     if ! hyprpm add "${repo}"; then
         echo "ERROR: failed to add repo: ${repo}"
         return 1
     fi
+    echo "Added repo: ${repo}"
+}
 
-    # enable plugin
+function enable_plugin() {
+    plugin="${1}"
     echo "Enabling plugin: ${plugin}"
     if ! hyprpm enable "${plugin}"; then
         echo "ERROR: failed to enable plugin: ${plugin}"
         return 1
     fi
-    echo "Plugin installed successfully: ${plugin}"
+    echo "Plugin enabled: ${plugin}"
 }
 
 function install_plugins() {
     r=0
-    do_initial_update=true
-
-    # declare plugins
     declare -A plugins
     plugins["hyprbars"]="https://github.com/hyprwm/hyprland-plugins"
 
-    # install plugins
+    update_hyprpm
+
+    # add repos
     for p in "${!plugins[@]}"; do
-        if ! hyprpm list | grep -q "${p}"; then # if plugin not installed
-            #echo "DEBUG: ${p} not installed"
-
-            # update hyprpm if not already updated
-            if [[ $do_initial_update == true ]]; then
-                update_hyprpm
-                #echo "DEBUG: initial update done"
-                do_initial_update=false
-            fi
-
-            # install plugin
-            ! install_plugin "${p}" "${plugins[$p]}" && r=1
+        if ! hyprpm list | grep -q "${p}"; then
+            ! add_repo "${plugins[$p]}" && r=1
+            break
         fi
     done
 
-    [[ $do_initial_update == true ]] && echo "No missing plugins detected!"
+    # enable plugins
+    for p in "${!plugins[@]}"; do
+        ! enable_plugin "${p}" && r=1
+    done
 
     return $r
 }
