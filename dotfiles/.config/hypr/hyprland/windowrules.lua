@@ -15,9 +15,9 @@ hl.window_rule({ match = { title = "^(Authentication Required)$" }, float = true
 hl.layer_rule({ match = { namespace = "search_input" }, no_anim = true })
 
 hl.window_rule({
-	name = "",
+	name = ".*",
 	match = {
-		workspace = "name:special:special",
+		workspace = "special:special",
 	},
 	float = true,
 	size = { "(monitor_w*0.43)", "(monitor_h*0.5)" },

@@ -1,48 +1,101 @@
 #!/usr/bin/env bash
 
-gum style \
-    --foreground 212 \
-    --border-foreground 212 \
-    --margin "1 2" \
-    --padding "2 4" \
-    --border double \
-    "Installing Hyprland plugins..."
 
-if ! hyprpm list | grep -q hyprbars; then
-    declare -A plugins
-    plugins["hyprbars"]="https://github.com/hyprwm/hyprland-plugins"
-    #plugins["hyprexpo"]="https://github.com/sandwichfarm/hyprexpo"
+function main() {
+    success=true
 
-    notify-send "Hyprpm" "Installing plugins, please be patient..."
-    hyprpm update
-    r=$?
-    if [ $r -ne 0 ]; then
-        notify-send --urgency=critical "Hyprpm" \
-            "Update failed!"
+    case "${1}" in
+        "-p" | "--purge") hyprpm purge-cache ;;
+        "-h" | "--help") help ;;
+    esac
+
+    gum style \
+        --foreground 212 \
+        --border-foreground 212 \
+        --margin "1 2" \
+        --padding "2 4" \
+        --border double \
+        "Installing Hyprland plugins..."
+
+    ! install_plugins && success=false
+    hyprpm reload
+
+    if [[ $success == true ]]; then
+        rm /tmp/install_plugins
+        echo "Hyprland plugins installed successfully!"
+    else
+        echo "Hyprpm exited with errors, some plugins may not have been installed!"
+    fi
+}
+
+function help() {
+    echo "Usage: yzshell-install-hyprland-plugins [FLAG]
+Flags:
+    -p | --purge: purge hyprpm cache before running
+    -h | --help: print usage information
+    "
+    exit 0
+}
+
+function update_hyprpm() {
+    echo "Updating hyprpm..."
+    if ! hyprpm update; then
+        echo "ERROR: hyprpm update failed!"
         exit 1
     fi
-    notify-send "Hyprpm" "Update complete"
-    for p in "${!plugins[@]}"; do
-        if ! hyprpm list | grep -q "$p"; then
-            notify-send "Hyprpm" "Adding repo '${plugins[$p]}'..."
-            # echo "${plugins[$p]}"
-            # echo $p
-            echo y | hyprpm add "${plugins[$p]}"
-            r=$?
-            if [ $r -ne 0 ]; then
-                notify-send --urgency=critical "Hyprpm" \
-                    "Failed to add repo '${plugins[$p]}'!"
-                exit 1
-            fi
-        fi
-        hyprpm enable "$p"
-        if [ $? -ne 0 ]; then
-            notify-send "Hyprpm" --urgency=critical "Failed enable plugin'${p}'!"
-            exit 1
-        fi
-        notify-send "Hyprpm" "Enabled plugin '${p}'"
-    done
-    notify-send "Hyprpm" "All plugins installed"
-fi
+    echo "Updated hyprpm!"
+}
 
-hyprpm reload && rm /tmp/install_plugins
+function install_plugin() {
+    plugin="${1}"
+    repo="${2}"
+
+    echo "Installing plugin '${plugin}' from repo '${repo}'..."
+
+    # add repo
+    echo "Adding repo: ${repo}"
+    if ! hyprpm add "${repo}"; then
+        echo "ERROR: failed to add repo: ${repo}"
+        return 1
+    fi
+
+    # enable plugin
+    echo "Enabling plugin: ${plugin}"
+    if ! hyprpm enable "${plugin}"; then
+        echo "ERROR: failed to enable plugin: ${plugin}"
+        return 1
+    fi
+    echo "Plugin installed successfully: ${plugin}"
+}
+
+function install_plugins() {
+    r=0
+    do_initial_update=true
+
+    # declare plugins
+    declare -A plugins
+    plugins["hyprbars"]="https://github.com/hyprwm/hyprland-plugins"
+
+    # install plugins
+    for p in "${!plugins[@]}"; do
+        if ! hyprpm list | grep -q "${p}"; then # if plugin not installed
+            #echo "DEBUG: ${p} not installed"
+
+            # update hyprpm if not already updated
+            if [[ $do_initial_update == true ]]; then
+                update_hyprpm
+                #echo "DEBUG: initial update done"
+                do_initial_update=false
+            fi
+
+            # install plugin
+            ! install_plugin "${p}" "${plugins[$p]}" && r=1
+        fi
+    done
+
+    [[ $do_initial_update == true ]] && echo "No missing plugins detected!"
+
+    return $r
+}
+
+main "${@}"
