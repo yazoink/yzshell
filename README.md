@@ -73,12 +73,6 @@ cd yzshell
 ./install.sh --optional-deps
 ```
 
-After running the install script, and rebooting, Hyprland will automatically
-launch with yzshell. Upon first launching Hyprland, a terminal window will open, which will
-install plugins. This will automatically launch every time Hyprland is reloaded
-if it is detected that plugins are not installed. To run this manually:
-`yzshell-install-hyprland-plugins`.
-
 ## Configuration
 
 yzshell is generally configured with the `yzctl` command, which provides
