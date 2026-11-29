@@ -231,7 +231,8 @@ Or for multiple destinations:
 
 ### Hyprbars won't work after updating
 
-Hyprpm may need a hard reset: try running `yzshell-install-hyprland-plugins --purge`.
-If that doesn't work, it's probably not working due to a version mismatch between Hyprbars
-and Hyprland. It should fix itself eventually if you run `yzshell-install-hyprland-plugins --purge`
-after every update, upon reboot.
+There's probably a version mismatch between the AUR packages `hyprland-git`, and 
+`hyprland-plugin-hyprbars`. The only real way to fix it is to wait until the 
+`hyprbars` package is updated. Switching to the version of Hyprland from the main 
+Arch repos may work as a temporary solution -- just make sure to switch over all
+the dependencies as well.
