@@ -1,0 +1,16 @@
+{
+    "scheme": "boo-shnickle",
+    "author": "boo-shnickle",
+    "polarity": "dark",
+    "background": "191914",
+    "foreground": "BDBD97",
+    "red": "FFBFA5",
+    "orange": "FFDC99",
+    "yellow": "FFF299",
+    "green": "E7FF99",
+    "cyan": "BFFFC5",
+    "blue": "BFBFD9",
+    "purple": "F2BFD9",
+    "brown": "E5D6A6",
+    "window_buttons": ["red", "orange", "green"]
+}

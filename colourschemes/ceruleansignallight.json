@@ -1,0 +1,15 @@
+{
+    "scheme": "Cerulean Signal Light",
+    "author": "Aaron Colichia (https://aaron.colichia.org/)",
+    "polarity": "light",
+    "background": "F7F9FC",
+    "foreground": "232B38",
+    "red": "B4233D",
+    "orange": "9A4F00",
+    "yellow": "6F6300",
+    "green": "17795E",
+    "cyan": "00727E",
+    "blue": "006FA8",
+    "purple": "A0007D",
+    "brown": "7A4E3C"
+}
