@@ -233,6 +233,15 @@ Or for multiple destinations:
 
 There's probably a version mismatch between the AUR packages `hyprland-git`, and 
 `hyprland-plugin-hyprbars`. The only real way to fix it is to wait until the 
-`hyprbars` package is updated. Switching to the version of Hyprland from the main 
-Arch repos may work as a temporary solution -- just make sure to switch over all
-the dependencies as well.
+`hyprland-plugin-hyprbars` package is updated. Switching to the version of Hyprland 
+packaged in the main Arch repo may work as a temporary solution -- just make sure 
+to switch over all of the dependencies as well.
+
+yzshell depends on the following Hyprland packages from the AUR: 
+`hyprland-git hypridle-git hyprlock-git hyprpicker-git hyprqt6engine-git xdg-desktop-portal-hyprland-git`
+
+The equivalent packages from the main repo would be:
+`hyprland hypridle hyprlock hyprpicker hyprland-qt-support xdg-desktop-portal-hyprland`
+
+Switching between Hyprland versions is pretty messy, so I also recommend running 
+`yay -Ss hypr | grep "Installed"` to check which repos your packages are coming from.
