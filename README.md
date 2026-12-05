@@ -234,7 +234,7 @@ There's probably a version mismatch between the AUR packages `hyprland-git`, and
 Switching to the version of Hyprland packaged in the main Arch repo may work as a 
 temporary solution -- just make sure to switch over all of the dependencies.
 
-To locate all of the dependencies, run `pacman -Ss hypr | grep -i "installed"` --
+To locate all of the dependencies, run `yay -Ss hypr | grep -i "installed"` --
 Remove every package that appears.
 
 To install Hyprland from the main repo, run 
