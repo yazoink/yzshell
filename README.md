@@ -227,15 +227,31 @@ Or for multiple destinations:
 
 There's probably a version mismatch between the AUR packages `hyprland-git`, and 
 `hyprland-plugin-hyprbars`. The only real way to fix it is to wait until the 
-`hyprland-plugin-hyprbars` package is updated. Switching to the version of Hyprland 
-packaged in the main Arch repo may work as a temporary solution -- just make sure 
-to switch over all of the dependencies as well.
+`hyprland-plugin-hyprbars` package is updated.
 
-yzshell depends on the following Hyprland packages from the AUR: 
-`hyprland-git hypridle-git hyprlock-git hyprpicker-git hyprqt6engine-git xdg-desktop-portal-hyprland-git`
+#### Temporary fix #1
 
-The equivalent packages from the main repo would be:
-`hyprland hypridle hyprlock hyprpicker hyprland-qt-support xdg-desktop-portal-hyprland`
+Switching to the version of Hyprland packaged in the main Arch repo may work as a 
+temporary solution -- just make sure to switch over all of the dependencies.
 
-Switching between Hyprland versions is pretty messy, so I also recommend running 
-`yay -Ss hypr | grep "Installed"` to check which repos your packages are coming from.
+To locate all of the dependencies, run `pacman -Ss hypr | grep -i "installed"` --
+Remove every package that appears.
+
+To install Hyprland from the main repo, run 
+`sudo pacman -S hyprland hypridle hyprlock hyprpicker hyprland-qt-support xdg-desktop-portal-hyprland`.
+
+And, to re-install Hyprland from the AUR, remove all relevant packages, and run
+`yay -S hyprland-git hypridle-git hyprlock-git hyprpicker-git hyprqt6engine-git xdg-desktop-portal-hyprland-git`.
+
+#### Temporary fix #2
+
+Another option is to install Hyprbars with Hyprpm. Note that you will need to run
+`hyprpm reload` every time Hyprland is launched for them to appear.
+
+```
+yay -S hyprpm-git
+hyprpm update
+hyprpm add https://github.com/hyprwm/hyprland-plugins
+hyprpm enable hyprbars
+hyprpm reload
+```
