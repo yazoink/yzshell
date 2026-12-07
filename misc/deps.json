@@ -123,6 +123,8 @@
         "hyprpicker-git",
         "hyprqt6engine-git",
         "xdg-desktop-portal-hyprland-git",
+        "hyprwayland-scanner-git",
+        "hyprland-protocols-git",
         "hyprland-plugin-hyprbars"
     ]
 }
