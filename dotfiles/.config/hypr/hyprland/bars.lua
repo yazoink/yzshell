@@ -16,20 +16,20 @@ local function fill()
 end
 
 local function button(color, on_click)
-    local btn_bg = ht.RectangleBuilder.begin()
+    local btn = ht.RectangleBuilder.begin()
         :color(color)
         :size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, 16, 16))
         :rounding(4)
         :commence()
-    btn_bg:set_receives_mouse(true)
-    btn_bg:set_mouse_button(function(mouse_button, pressed)
+    btn:set_receives_mouse(true)
+    btn:set_mouse_button(function(mouse_button, pressed)
         if mouse_button == ht.MOUSE_BUTTON_LEFT then
             if pressed then
                 on_click()
             end
         end
     end)
-    return btn_bg
+    return btn
 end
 
 local function filler() 
