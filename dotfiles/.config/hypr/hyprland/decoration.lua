@@ -1,7 +1,7 @@
 hl.config({
 	decoration = {
 		rounding = 16,
-		--rounding_power = 4.0,
+		rounding_power = 4.0,
 		dim_modal = false,
 		dim_around = false,
 		dim_inactive = false,
