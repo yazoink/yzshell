@@ -8,7 +8,7 @@ local unfocused = ht.color(surface4)
 local bg = ht.color(background)
 local fg = ht.color(foreground)
 
-local bar_height = 40
+local bar_height = 44
 
 local function fill()
 	return ht.dynamic_size(ht.HT_SIZE_PERCENT, ht.HT_SIZE_PERCENT, 1, 1)
