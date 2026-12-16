@@ -6,11 +6,11 @@ local ht = require("hyprtoolkit")
 local wb1 = ht.color(window_button1)
 local wb2 = ht.color(window_button2)
 local wb3 = ht.color(window_button3)
+local unfocused = ht.color(surface4)
 
 local palette = ht.Palette.empty()
 palette:set_color("background", ht.color(background))
 palette:set_color("text", ht.color(foreground))
-palette:set_color("alternate_base", ht.color(surface1))
 
 local BAR_HEIGHT = 40
 
@@ -72,7 +72,7 @@ hl.decoration.register("titlebar", {
 
 		local title = ht.TextBuilder.begin()
             :text(window.title)
-            :color(palette:text())
+            :color(unfocused)
             :font_size(ht.font_size(ht.HT_FONT_ABSOLUTE, 11))
             --:font_family("sans")
             :font_family("sans Bold")
@@ -109,6 +109,11 @@ hl.decoration.register("titlebar", {
 				title:set_text(w.title)
 			end
 		end)
+        deco:on("window.active", function(w, _)
+            title:rebuild()
+                :color(window == w and palette:text() or unfocused)
+                :commence()
+        end)
 
 		-- focus the window when its bar is clicked
 		deco:on("decoration.pointer_button", function(w, name, _, pressed)
