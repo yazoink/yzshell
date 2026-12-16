@@ -49,7 +49,7 @@ hl.decoration.register("titlebar", {
 	create = function(deco)
 		local window = deco.window
 
-		local bkgrnd = ht.RectangleBuilder.begin()
+		local bar = ht.RectangleBuilder.begin()
 			:rounding({ 
 				top_left = 19, -- set to 19 instead of 16 bc rounding_power doesn't apply
 				top_right = 19, 
@@ -103,8 +103,8 @@ hl.decoration.register("titlebar", {
 		end))
 		row:add_child(filler())
 
-		bkgrnd:add_child(row)
-		deco.root:add_child(bkgrnd)
+		bar:add_child(row)
+		deco.root:add_child(bar)
 
 		-- keep the title up to date
 		deco:on("window.title", function(w)
