@@ -198,13 +198,13 @@ menuitem:hover {
 }
 
 @keyframes expandWorkspace {
-  from {min-width: 12px;}
-  to {min-width: 24px;}
+  from {min-width: 16px;}
+  to {min-width: 32px;}
 }
 
 @keyframes contractWorkspace {
-  from {min-width: 24px;}
-  to {min-width: 12px;}
+  from {min-width: 32px;}
+  to {min-width: 16px;}
 }
 
 #workspaces {
@@ -212,11 +212,11 @@ menuitem:hover {
 }
 
 #workspaces button {
-  min-height: 12px;
-  min-width: 12px;
+  min-height: 16px;
+  min-width: 16px;
   font-size: 1px;
   background-color: @surface2;
-  border-radius: 8px;
+  border-radius: 4px;
   margin-right: 4px;
   animation-name: contractWorkspace;
   animation-duration: 0.2s;
@@ -230,7 +230,7 @@ menuitem:hover {
 
 #workspaces button.active {
   background-color: @accent;
-  min-width: 24px;
+  min-width: 32px;
   opacity: 1;
   animation-name: expandWorkspace;
   animation-duration: 0.2s;
