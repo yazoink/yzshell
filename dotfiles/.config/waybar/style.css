@@ -82,12 +82,6 @@ window#waybar {
   padding-right: 12px;
 }
 
-#taskbar button:hover,
-#custom-menu:hover,
-#clock:hover {
-  background-image: linear-gradient(@bg3, @bg3);
-}
-
 #taskbar button.active:hover {
   background-image: none;
 }
@@ -197,6 +191,13 @@ menuitem:hover {
   color: @accent;
 }
 
+#taskbar button:hover,
+#custom-menu:hover,
+#workspaces button:hover,
+#clock:hover {
+  background-color: @bg3;
+}
+
 @keyframes expandWorkspace {
   from {min-width: 16px;}
   to {min-width: 32px;}
@@ -208,7 +209,7 @@ menuitem:hover {
 }
 
 #workspaces {
-  margin: 19px 8px;
+  margin: 17px 8px;
 }
 
 #workspaces button {
