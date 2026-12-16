@@ -35,7 +35,7 @@ end
 local function filler() 
     return ht.RectangleBuilder.begin()
         :color(palette:background())
-        :size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, 6, 1))
+        :size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, 8, 1))
         :rounding(100)
         :commence() 
 end
