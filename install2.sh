@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
 # todo:
-# - install vscode extensions
 # - install zen extensions
 # - install optional dependencies
 # - silence echo to file outputs
