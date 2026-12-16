@@ -8,6 +8,9 @@
         "yzshell.theme.css"
     ],
     "enableReactDevtools": false,
+    "nativeTitleBar": true,
+    "hardwareVideoAcceleration": true,
+    "hardwareVideoEncoding": true,
     "frameless": false,
     "transparent": false,
     "winCtrlQ": false,
