@@ -17,5 +17,13 @@
         {"type": "swap"},
         {"type": "break"},
         {"type": "colors"}
-     ]
+     ],
+     "logo": {
+        "type": "file",        // Logo type: auto, builtin, small, file, etc.
+        "source": "~/.config/fastfetch/stars.txt",      // Built-in logo name or file path
+        "color": {             // Override logo colors
+            "1": "blue",
+            "2": "green"
+        }
+    }
 }

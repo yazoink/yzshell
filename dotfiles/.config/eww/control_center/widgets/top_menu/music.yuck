@@ -8,8 +8,6 @@
       :class "album-cover"
       :vexpand "false" 
       :hexpand "false" 
-      :height 128
-      :width 128
       :style {cover_art == "" 
           ? "" 
           : "background-image: url('${cover_art}');"
@@ -50,6 +48,7 @@
             :class "artist"
             :text "${song_artist}" 
             :wrap false 
+            :limit-width 25
             :justify "center"
           )
         )
