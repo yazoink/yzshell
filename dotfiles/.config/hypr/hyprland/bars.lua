@@ -1,7 +1,4 @@
 local ht = require("hyprtoolkit")
---local backend, err = ht.Backend.create()
---assert(backend, err)
---local palette = backend:getPalette()
 
 local wb1 = ht.color(window_button1)
 local wb2 = ht.color(window_button2)
