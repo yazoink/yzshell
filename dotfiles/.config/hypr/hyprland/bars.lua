@@ -73,6 +73,7 @@ hl.decoration.register("titlebar", {
             :font_size(ht.font_size(ht.HT_FONT_ABSOLUTE, 11))
             --:font_family("sans")
             :font_family("sans Bold")
+            :size(ht.dynamic_size(ht.HT_SIZE_PERCENT, ht.HT_SIZE_PERCENT, 0.3, 1))
             :commence()
 		title:set_position_flag(ht.HT_POSITION_FLAG_VCENTER, true)
 		drag_area:add_child(title)
