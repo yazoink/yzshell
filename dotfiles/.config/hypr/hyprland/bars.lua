@@ -10,6 +10,7 @@ local wb3 = ht.color(window_button3)
 local palette = ht.Palette.empty()
 palette:set_color("background", ht.color(background))
 palette:set_color("text", ht.color(foreground))
+palette:set_color("alternate_base", ht.color(surface1))
 
 local BAR_HEIGHT = 40
 
@@ -21,18 +22,16 @@ local function button(color, on_click)
     local btn_bg = ht.RectangleBuilder.begin()
         :color(color)
         :size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, 16, 16))
-        :rounding(8)
+        :rounding(4)
         :commence()
-	local btn = ht.ButtonBuilder.begin()
-		:label("")
-        :ellipsize(true)
-        --:accent(true)
-        :no_bg(true)
-		:no_border(true)
-		:size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, 16, 16))
-		:on_main_click(on_click)
-		:commence()
-    btn_bg:add_child(btn)
+    btn_bg:set_receives_mouse(true)
+    btn_bg:set_mouse_button(function(mouse_button, pressed)
+        if mouse_button == ht.MOUSE_BUTTON_LEFT then
+            if pressed then
+                on_click()
+            end
+        end
+    end)
     return btn_bg
 end
 
