@@ -124,6 +124,7 @@
         "hyprqt6engine-git",
         "xdg-desktop-portal-hyprland-git",
         "hyprwayland-scanner-git",
-        "hyprtoolkit-lua-git"
+        "hyprtoolkit-lua-git",
+        "hyprland-protocols-git"
     ]
 }
