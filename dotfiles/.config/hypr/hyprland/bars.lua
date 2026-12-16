@@ -50,7 +50,12 @@ hl.decoration.register("titlebar", {
 		local window = deco.window
 
 		local bkgrnd = ht.RectangleBuilder.begin()
-			:rounding({ top_left = 19, top_right = 19, bottom_left = 0, bottom_right = 0 })
+			:rounding({ 
+				top_left = 19, -- set to 19 instead of 16 bc rounding_power doesn't apply
+				top_right = 19, 
+				bottom_left = 0, 
+				bottom_right = 0 
+			})
 			:size(fill())
 			:color(palette:background())
 			:commence()
