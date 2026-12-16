@@ -1,4 +1,5 @@
 local ht = require("hyprtoolkit")
+--require("io"
 
 local wb1 = ht.color(window_button1)
 local wb2 = ht.color(window_button2)
@@ -16,45 +17,48 @@ local function fill()
 end
 
 local function button(color, on_click)
-    local btn = ht.RectangleBuilder.begin()
-        :color(color)
-        :size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, 16, 16))
-        :rounding(4)
-        :commence()
-    btn:set_receives_mouse(true)
-    btn:set_mouse_button(function(mouse_button, pressed)
-        if mouse_button == ht.MOUSE_BUTTON_LEFT then
-            if pressed then
-                on_click()
-            end
-        end
-    end)
-    return btn
+	local btn = ht.RectangleBuilder
+		.begin()
+		:color(color)
+		:size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, 16, 16))
+		:rounding(4)
+		:commence()
+	btn:set_receives_mouse(true)
+	btn:set_mouse_button(function(mouse_button, pressed)
+		if mouse_button == ht.MOUSE_BUTTON_LEFT then
+			if pressed then
+				on_click()
+			end
+		end
+	end)
+	return btn
 end
 
-local function filler() 
-    return ht.RectangleBuilder.begin()
-        :color(palette:background())
-        :size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, 8, 1))
-        :rounding(100)
-        :commence() 
+local function filler()
+	return ht.RectangleBuilder
+		.begin()
+		:color(palette:background())
+		:size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, 6, 1))
+		:rounding(100)
+		:commence()
 end
 
 hl.decoration.register("titlebar", {
 	edge = "top",
 	size = BAR_HEIGHT,
 	priority = 10001,
-    --layer = "over",
+	--layer = "over",
 
 	create = function(deco)
 		local window = deco.window
 
-		local bar = ht.RectangleBuilder.begin()
-			:rounding({ 
+		local bar = ht.RectangleBuilder
+			.begin()
+			:rounding({
 				top_left = 19, -- set to 19 instead of 16 bc rounding_power doesn't apply
-				top_right = 19, 
-				bottom_left = 0, 
-				bottom_right = 0 
+				top_right = 19,
+				bottom_left = 0,
+				bottom_right = 0,
 			})
 			:size(fill())
 			:color(palette:background())
@@ -72,31 +76,33 @@ hl.decoration.register("titlebar", {
 			end
 		end)
 
-		local title = ht.TextBuilder.begin()
-            :text(window.title)
-            :color(unfocused)
-            :font_size(ht.font_size(ht.HT_FONT_ABSOLUTE, 11))
-            --:font_family("sans")
-            :font_family("sans Bold")
-            :size(ht.dynamic_size(ht.HT_SIZE_PERCENT, ht.HT_SIZE_PERCENT, 0.3, 1))
-            :commence()
+		local title = ht
+			.TextBuilder
+			.begin()
+			:text(window.title)
+			:color(unfocused)
+			:font_size(ht.font_size(ht.HT_FONT_ABSOLUTE, 11))
+			--:font_family("sans")
+			:font_family("sans Bold")
+			:size(ht.dynamic_size(ht.HT_SIZE_PERCENT, ht.HT_SIZE_PERCENT, 0.3, 1))
+			:commence()
 		title:set_position_flag(ht.HT_POSITION_FLAG_VCENTER, true)
 		drag_area:add_child(title)
 
 		row:add_child(filler())
 		row:add_child(drag_area)
 		row:add_child(button(wb3, function()
-			hl.dispatch(hl.dsp.window.fullscreen({ 
-                mode = "maximized", 
-                action = "toggle", 
-                window = window 
-            }))
+			hl.dispatch(hl.dsp.window.fullscreen({
+				mode = "maximized",
+				action = "toggle",
+				window = window,
+			}))
 		end))
-        row:add_child(button(wb2, function()
-			hl.dispatch(hl.dsp.window.float({ 
-                action = "toggle", 
-                window = window 
-            }))
+		row:add_child(button(wb2, function()
+			hl.dispatch(hl.dsp.window.float({
+				action = "toggle",
+				window = window,
+			}))
 		end))
 		row:add_child(button(wb1, function()
 			hl.dispatch(hl.dsp.window.close({ window = window }))
@@ -112,11 +118,9 @@ hl.decoration.register("titlebar", {
 				title:set_text(w.title)
 			end
 		end)
-        deco:on("window.active", function(w, _)
-            title:rebuild()
-                :color(window == w and palette:text() or unfocused)
-                :commence()
-        end)
+		deco:on("window.active", function(w, _)
+			title:rebuild():color(window == w and palette:text() or unfocused):commence()
+		end)
 
 		-- focus the window when its bar is clicked
 		deco:on("decoration.pointer_button", function(w, name, _, pressed)

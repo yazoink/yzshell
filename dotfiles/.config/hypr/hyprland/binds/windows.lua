@@ -1,3 +1,51 @@
+-- move window to workspace
+for i = 1, 9 do
+	hl.bind(
+		"SUPER + SHIFT + " .. i,
+		hl.dsp.window.move({ workspace = i }),
+		{ description = "Move window to workspace " .. i }
+	)
+end
+
+for i = 1, 9 do
+	hl.bind(
+		"SUPER + SHIFT + CTRL + " .. i,
+		hl.dsp.window.move({ workspace = i, follow = false }),
+		{ description = "Move window to workspace " .. i .. " without following"}
+	)
+end
+
+-- move all windows to workspace
+local function moveWindowsCurrentWorkspace(ws, follow)
+    local cws = hl.get_active_special_workspace() or hl.get_active_workspace()
+    local windows = hl.get_windows({ workspace = cws })
+
+    for _, w in pairs(windows) do
+        hl.dispatch(
+            hl.dsp.window.move({
+                window = w,
+                workspace = ws,
+                follow = follow
+            }),
+			{description = "Move all windows to workspace " .. ws}
+        )
+    end
+end
+
+for i = 1, 10 do
+    local key = i % 10
+    hl.bind("SUPER + CTRL + " .. key, function()
+        moveWindowsCurrentWorkspace(i, true)
+    end, {description = "Move all windows to workspace " .. i .." without following"})
+end
+
+for i = 1, 10 do
+    local key = i % 10
+    hl.bind("SUPER + CTRL + ALT + " .. key, function()
+        moveWindowsCurrentWorkspace(i, false)
+    end, {description = "Move all windows to workspace without following"})
+end
+
 hl.bind("SUPER + Q", hl.dsp.window.close(), { description = "Close active window" })
 hl.bind("SUPER + CTRL + Q", hl.dsp.window.kill(), { description = "Kill active window" })
 hl.bind("SUPER + X", hl.dsp.window.pin({ action = "toggle" }), { description = "Pin active window" })
@@ -12,15 +60,6 @@ hl.bind(
 	hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }),
 	{ description = "Fullscreen active window" }
 )
-
--- move window to workspace
-for i = 1, 9 do
-	hl.bind(
-		"SUPER + SHIFT + " .. i,
-		hl.dsp.window.move({ workspace = i }),
-		{ description = "Switch to workspace " .. i }
-	)
-end
 
 -- move window to special workspace
 hl.bind(
