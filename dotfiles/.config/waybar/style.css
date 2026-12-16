@@ -199,13 +199,21 @@ menuitem:hover {
 }
 
 @keyframes expandWorkspace {
-  from {min-width: 16px;}
-  to {min-width: 32px;}
+  from {
+    min-width: 16px;
+  }
+  to {
+    min-width: 32px;
+  }
 }
 
 @keyframes contractWorkspace {
-  from {min-width: 32px;}
-  to {min-width: 16px;}
+  from {
+    min-width: 32px;
+  }
+  to {
+    min-width: 16px;
+  }
 }
 
 #workspaces {
@@ -218,7 +226,7 @@ menuitem:hover {
   font-size: 1px;
   background-color: @surface2;
   border-radius: 4px;
-  margin-right: 4px;
+  margin-right: 6px;
   animation-name: contractWorkspace;
   animation-duration: 0.2s;
   animation-timing-function: steps(6);
