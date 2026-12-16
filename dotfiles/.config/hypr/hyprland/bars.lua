@@ -5,10 +5,8 @@ local wb1 = ht.color(window_button1)
 local wb2 = ht.color(window_button2)
 local wb3 = ht.color(window_button3)
 local unfocused = ht.color(surface4)
-
-local palette = ht.Palette.empty()
-palette:set_color("background", ht.color(background))
-palette:set_color("text", ht.color(foreground))
+local bg = ht.color(background)
+local fg = ht.color(foreground)
 
 local BAR_HEIGHT = 40
 
@@ -37,7 +35,7 @@ end
 local function filler()
 	return ht.RectangleBuilder
 		.begin()
-		:color(palette:background())
+		:color(bg)
 		:size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, 6, 1))
 		:rounding(100)
 		:commence()
@@ -61,7 +59,7 @@ hl.decoration.register("titlebar", {
 				bottom_right = 0,
 			})
 			:size(fill())
-			:color(palette:background())
+			:color(bg)
 			:commence()
 
 		local row = ht.RowLayoutBuilder.begin():gap(8):size(fill()):commence()
@@ -119,7 +117,7 @@ hl.decoration.register("titlebar", {
 			end
 		end)
 		deco:on("window.active", function(w, _)
-			title:rebuild():color(window == w and palette:text() or unfocused):commence()
+			title:rebuild():color(window == w and fg or unfocused):commence()
 		end)
 
 		-- focus the window when its bar is clicked
