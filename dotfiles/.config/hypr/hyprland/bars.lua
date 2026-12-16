@@ -1,5 +1,4 @@
 local ht = require("hyprtoolkit")
---require("io"
 
 local wb1 = ht.color(window_button1)
 local wb2 = ht.color(window_button2)
