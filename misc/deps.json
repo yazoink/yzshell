@@ -1,5 +1,6 @@
 {
     "pacman": [
+        "gum",
         "adw-gtk-theme",
         "alsa-utils",
         "bc",
