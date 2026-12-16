@@ -8,7 +8,7 @@ local unfocused = ht.color(surface4)
 local bg = ht.color(background)
 local fg = ht.color(foreground)
 
-local BAR_HEIGHT = 40
+local bar_height = 40
 
 local function fill()
 	return ht.dynamic_size(ht.HT_SIZE_PERCENT, ht.HT_SIZE_PERCENT, 1, 1)
@@ -43,7 +43,7 @@ end
 
 hl.decoration.register("titlebar", {
 	edge = "top",
-	size = BAR_HEIGHT,
+	size = bar_height,
 	priority = 10001,
 	--layer = "over",
 
