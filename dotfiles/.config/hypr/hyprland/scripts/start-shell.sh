@@ -9,7 +9,7 @@ udiskie &
 hypridle &
 wayland-pipewire-idle-inhibit &
 /usr/lib/mate-polkit/polkit-mate-authentication-agent-1 &
-hyprctl plugin load /usr/lib/libhyprbars.so
+#hyprctl plugin load /usr/lib/libhyprbars.so
 #if [ ! -z /tmp/install_plugins ]; then
 #    terminal="$(yzconf get terminal)"
 #    (
