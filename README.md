@@ -220,38 +220,3 @@ Or for multiple destinations:
     ]
 }
 ```
-
-## Troubleshooting
-
-### Hyprbars won't work after updating
-
-There's probably a version mismatch between the AUR packages `hyprland-git`, and 
-`hyprland-plugin-hyprbars`. The only real way to fix it is to wait until the 
-`hyprland-plugin-hyprbars` package is updated.
-
-#### Temporary fix #1
-
-Switching to the version of Hyprland packaged in the main Arch repo may work as a 
-temporary solution -- just make sure to switch over all of the dependencies.
-
-To locate all of the dependencies, run `yay -Ss hypr | grep -i "installed"` --
-Remove every package that appears.
-
-To install Hyprland from the main repo, run 
-`sudo pacman -S hyprland hypridle hyprlock hyprpicker hyprland-qt-support xdg-desktop-portal-hyprland`.
-
-And, to re-install Hyprland from the AUR, remove all relevant packages, and run
-`yay -S hyprland-git hypridle-git hyprlock-git hyprpicker-git hyprqt6engine-git xdg-desktop-portal-hyprland-git`.
-
-#### Temporary fix #2
-
-Another option is to install Hyprbars with Hyprpm. Note that you will need to run
-`hyprpm reload` every time Hyprland is launched for them to appear.
-
-```
-yay -S hyprpm-git
-hyprpm update
-hyprpm add https://github.com/hyprwm/hyprland-plugins
-hyprpm enable hyprbars
-hyprpm reload
-```
