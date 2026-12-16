@@ -73,7 +73,6 @@ function main() {
     fi
 
     yzconf deploy_configs -r
-    touch /tmp/install_plugins
     pgrep --quiet Hyprland && exec yzshell reload >/dev/null 2>&1 &
     disown
 
