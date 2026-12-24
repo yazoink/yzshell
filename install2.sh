@@ -337,6 +337,8 @@ ${BIN_DIR}/${e} \"\${@}\"" \
     done
     echo ""
 
+    echo "??"
+
     echo "export YZSHELL_DATA_DIR=~/.local/share/yzshell
 export YZSHELL_ENV_FILE=~/.local/share/yzshell/env
 export YZSHELL_LIB_DIR=~/.local/share/yzshell/lib
@@ -356,6 +358,7 @@ export YZSHELL_TEMPLATE_CACHE_DIR=~/.cache/yzshell/built_templates
 export YZSHELL_WALLPAPER_CACHE_DIR=~/.cache/yzshell/wallpapers
 export YZSHELL_WALLPAPER_LOCKFILE=~/.cache/yzshell/wallpapers.lock
 export YZSHELL_REMINDERS_FILE=~/.config/yzshell/reminders.json" | tee "${ENV_FILE}" > /dev/null
+    echo "??"
 
     if ! $skip_configuration; then                                 # configuration 2
         [ ! -f "${SYS_ENV_FILE}" ] && sudo touch "${SYS_ENV_FILE}" # global env vars
@@ -382,8 +385,8 @@ user = \"greeter\"
 
 [initial_session]
 command = \"start-hyprland\"
-user = \"$(whoami)\"" |
-        sudo tee /etc/greetd/config.toml > /dev/null
+user = \"$(whoami)\"" | \
+            sudo tee /etc/greetd/config.toml > /dev/null
 
         echo ""
         for s in "${services_disable[@]}"; do # services
@@ -442,7 +445,9 @@ user = \"$(whoami)\"" |
         fi
     fi
 
+    echo "??"
     yzconf deploy_configs -r
+    echo "??"
     [[ "$(yzconf get profile_image)" == "none" ]] && \
         yzconf set profile_image "${HOME}/.local/share/yzshell/assets/images/profile_image.jpg"
     [[ "$(yzconf get screenshot_dir)" == "none" ]] && \
