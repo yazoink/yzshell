@@ -446,7 +446,6 @@ user = \"$(whoami)\"" | \
     fi
 
     echo "??"
-    yzconf deploy_configs -r
     echo "??"
     [[ "$(yzconf get profile_image)" == "none" ]] && \
         yzconf set profile_image "${HOME}/.local/share/yzshell/assets/images/profile_image.jpg"
@@ -458,6 +457,7 @@ user = \"$(whoami)\"" | \
         yzconf set music_dir "${HOME}/mu"
     [[ "$(yzconf get wallpaper_dir)" == "none" ]] && \
         yzconf set wallpaper_dir "${HOME}/.local/share/yzshell/assets/images/wallpapers"
+    yzconf deploy_configs -r
     pgrep --quiet Hyprland && exec yzshell reload >/dev/null 2>&1 & disown
     echo ""
     announce "Installation complete! Reboot to launch yzshell."
