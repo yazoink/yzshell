@@ -52,6 +52,7 @@ def format_data(data):
 
 
 def update_eww(var, val, string=False):
+    val = str(val)
     if string == True:
         val=f"\"{val.replace("\"", "\\\"")}\""
     #print(f"eww update {var}={val}")
@@ -83,20 +84,20 @@ def set_days(current_month, current_year):
         "June",
         "November"
     ]
-    days = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28]
-    inc = 0
+    max = 29
     if current_month == "February":
         if current_year % 4 == 0 and (current_year % 100 != 0 or current_year % 400 == 0):
-            days.append(29)
+            max += 1
     else:
         if current_month in days_30:
-            inc = 2
+            max += 2
         else:
-            inc = 3
-        for i in range(29, 29 + inc):
-            days.append(i)
-        
-    update_eww("reminder_days", json.dumps(days).strip(), string=True)
+            max += 3
+
+    update_eww("reminder_max_day", max, string=True)
+
+    if int(eww_get("reminder_day")) >= max:
+        update_eww("reminder_day", max - 1, string=True)
 
 
 def init_new_reminder():

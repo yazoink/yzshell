@@ -36,8 +36,14 @@
   }
 }
 .reminders-box {
+  button {
+    padding: $padding;
+  }
   .edit-reminder {
     padding: $padding;
+    .pseudo-input {
+      background-color: $surface2;
+    }
     .icon-button {
       margin-top: 0;
       margin-bottom: 0;
@@ -78,9 +84,9 @@
     .reminders-scroll {
       padding: 0;
       .icon-button {
-        background-color: transparent;
+        background-color: $surface2;
         &:hover {
-          background-color: $surface2;
+          background-color: $surface3;
         }
       }
       .reminders {

@@ -354,3 +354,18 @@ entry selection {
     }
   }
 }
+
+.inactive {
+  opacity: 0.4;
+}
+
+.pseudo-input {
+  background-color: $surface1;
+  border-radius: $inner-radius;
+  entry {
+    background-color: transparent;
+  }
+  .placeholder, .filler {
+    padding: $padding;
+  }
+}

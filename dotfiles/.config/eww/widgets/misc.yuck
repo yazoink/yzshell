@@ -105,3 +105,34 @@
         )
     )
 )
+
+; workaround for inputs smaller than minimum size
+(defwidget pseudo_input [value width ?font_size ?placeholder ?onaccept ?onchange]
+    (overlay
+        :class "pseudo-input"
+        (box 
+            :width width
+            :valign "fill"
+            :class "pseudo-input"
+            (label 
+                :text " " 
+                :class "filler"
+                :style {font_size != "" ? "font-size: ${font_size};" : ""}
+            )
+        )
+        (input
+            :halign "fill"
+            :value value
+            :onchange onchange
+            :onaccept onaccept
+            :style {font_size != "" ? "font-size: ${font_size};" : ""}
+        )
+        (label
+            :visible {value == "" ? true : false}
+            :class "placeholder not-found"
+            :text placeholder
+            :halign "start" 
+            :hexpand true
+        )
+    )
+)

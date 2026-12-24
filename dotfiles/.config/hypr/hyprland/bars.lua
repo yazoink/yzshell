@@ -128,6 +128,7 @@ hl.decoration.register("titlebar", {
 					:commence()
 			end
 		end)
+		
 		deco:on("window.update_state", function(w)
 			if w == window then
 				title:rebuild()

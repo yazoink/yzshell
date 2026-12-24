@@ -61,12 +61,12 @@
                 :variable "terminal"
             )
             (cmd_setting
-                :heading "Web Browser"
+                :heading "Web browser"
                 :value web_browser
                 :variable "web_browser"
             )
             (cmd_setting
-                :heading "File Manager"
+                :heading "File manager"
                 :value file_manager
                 :variable "file_manager"
             )
