@@ -74,7 +74,7 @@
         ;(label :text "Date: ")
         (pseudo_input
             :value reminder_day
-            :width 32
+            :width 36
             :onchange `$YZSHELL_EWW_SCRIPT_DIR/verify_num.py 'reminder_day' '{}' '1' '${reminder_max_day}'`
             :onaccept `$YZSHELL_EWW_SCRIPT_DIR/verify_num.py 'reminder_day' '{}' '0' '${reminder_max_day}' confirm`
         )
@@ -85,7 +85,7 @@
         )
         (pseudo_input
             :value reminder_year
-            :width 46
+            :width 50
             :onchange `$YZSHELL_EWW_SCRIPT_DIR/verify_num.py 'reminder_year' '{}' '0' '10000'`
             :onaccept `$YZSHELL_EWW_SCRIPT_DIR/verify_num.py 'reminder_year' '{}' '0' '10000' confirm`
         )
@@ -103,7 +103,7 @@
         ;(label :text "Time: ")
         (pseudo_input
             :value reminder_hour
-            :width 46
+            :width 36
             ;:font_size "19pt"
             :onchange `$YZSHELL_EWW_SCRIPT_DIR/verify_num.py 'reminder_hour' '{}' '0' '24'`
             :onaccept `$YZSHELL_EWW_SCRIPT_DIR/verify_num.py 'reminder_hour' '{}' '0' '24' confirm`
@@ -111,7 +111,7 @@
         (vertical_separator :size "small")
         (pseudo_input
             :value reminder_min
-            :width 46
+            :width 36
             ;:font_size "19pt"
             :onchange `$YZSHELL_EWW_SCRIPT_DIR/verify_num.py 'reminder_min' '{}' '0' '60'`
             :onaccept `$YZSHELL_EWW_SCRIPT_DIR/verify_num.py 'reminder_min' '{}' '0' '60' confirm`
