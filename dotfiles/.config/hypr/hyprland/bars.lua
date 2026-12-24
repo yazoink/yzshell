@@ -4,6 +4,7 @@ local wb1 = ht.color(window_button1)
 local wb2 = ht.color(window_button2)
 local wb3 = ht.color(window_button3)
 local unfocused = ht.color(surface4)
+local unfocused_btn = ht.color(surface2)
 local bg = ht.color(background)
 local fg = ht.color(foreground)
 
@@ -13,10 +14,10 @@ local function fill()
 	return ht.dynamic_size(ht.HT_SIZE_PERCENT, ht.HT_SIZE_PERCENT, 1, 1)
 end
 
-local function button(color, on_click)
+local function button(on_click)
 	local btn = ht.RectangleBuilder
 		.begin()
-		:color(color)
+		:color(unfocused_btn)
 		:size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, 16, 16))
 		:rounding(4)
 		:commence()
@@ -86,24 +87,28 @@ hl.decoration.register("titlebar", {
 		title:set_position_flag(ht.HT_POSITION_FLAG_VCENTER, true)
 		drag_area:add_child(title)
 
-		row:add_child(filler())
-		row:add_child(drag_area)
-		row:add_child(button(wb3, function()
+		local button_1 = button(function()
+			hl.dispatch(hl.dsp.window.float({
+				action = "toggle",
+				window = window,
+			}))
+		end)
+		local button_2 = button(function()
 			hl.dispatch(hl.dsp.window.fullscreen({
 				mode = "maximized",
 				action = "toggle",
 				window = window,
 			}))
-		end))
-		row:add_child(button(wb2, function()
-			hl.dispatch(hl.dsp.window.float({
-				action = "toggle",
-				window = window,
-			}))
-		end))
-		row:add_child(button(wb1, function()
+		end)
+		local button_3 = button(function()
 			hl.dispatch(hl.dsp.window.close({ window = window }))
-		end))
+		end)
+
+		row:add_child(filler())
+		row:add_child(drag_area)
+		row:add_child(button_1)
+		row:add_child(button_2)
+		row:add_child(button_3)
 		row:add_child(filler())
 
 		bar:add_child(row)
@@ -115,8 +120,13 @@ hl.decoration.register("titlebar", {
 				title:set_text(w.title)
 			end
 		end)
+
+		-- change title and button colours on focus
 		deco:on("window.active", function(w, _)
 			title:rebuild():color(window == w and fg or unfocused):commence()
+			button_1:rebuild():color(window == w and wb3 or unfocused_btn):commence()
+			button_2:rebuild():color(window == w and wb2 or unfocused_btn):commence()
+			button_3:rebuild():color(window == w and wb1 or unfocused_btn):commence()
 		end)
 
 		-- focus the window when its bar is clicked
