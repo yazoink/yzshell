@@ -95,26 +95,7 @@ hl.decoration.register("titlebar", {
 		drag_area:add_child(title)
 
 		local button_2 = button(window.active and wb2 or unfocused_btn, function()
-			-- Toggle floating
 			hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
-			-- Get active window
-			local w = hl.get_active_window()
-			if not w then return end
-			-- Handle list if returned
-			if w[1] then w = w[1] end
-			-- Get active monitor
-			local m = hl.get_active_monitor()
-			if not m then return end
-			-- Handle list if returned
-			if m[1] then m = m[1] end
-			-- Calculate half the screen size
-			local width = math.ceil((m.width) * 0.55)
-			local height = math.ceil((m.height) * 0.65)
-			-- If the window is floating now, resize and center it
-			if w.floating then
-				hl.dispatch(hl.dsp.window.resize({ x = width, y = height })) 
-				hl.dispatch(hl.dsp.window.center())
-			end
 		end)
 		local button_3 = button(window.active and wb3 or unfocused_btn, function()
 			hl.dispatch(hl.dsp.window.fullscreen({

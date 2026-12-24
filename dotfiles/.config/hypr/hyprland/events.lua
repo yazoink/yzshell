@@ -36,3 +36,13 @@ end)
 hl.on("config.reloaded", function()
 	hl.dsp.submap("reset")
 end)
+
+hl.on("window.update_state", function(w, s)
+	if w.floating == true then
+		local m = hl.get_active_monitor()
+		local width = math.ceil((m.width) * 0.55)
+    	local height = math.ceil((m.height) * 0.65)
+    	hl.dispatch(hl.dsp.window.resize({ window = w, x = width, y = height })) 
+    	hl.dispatch(hl.dsp.window.center({ window = w }))
+	end
+end)

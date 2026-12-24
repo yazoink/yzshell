@@ -49,28 +49,7 @@ end
 hl.bind("SUPER + Q", hl.dsp.window.close(), { description = "Close active window" })
 hl.bind("SUPER + CTRL + Q", hl.dsp.window.kill(), { description = "Kill active window" })
 hl.bind("SUPER + X", hl.dsp.window.pin({ action = "toggle" }), { description = "Pin active window" })
-hl.bind("SUPER + F", function()
-	 -- Toggle floating
-    hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
-    -- Get active window
-    local w = hl.get_active_window()
-    if not w then return end
-    -- Handle list if returned
-    if w[1] then w = w[1] end
-    -- Get active monitor
-    local m = hl.get_active_monitor()
-    if not m then return end
-    -- Handle list if returned
-    if m[1] then m = m[1] end
-    -- Calculate half the screen size
-    local width = math.ceil((m.width) * 0.55)
-    local height = math.ceil((m.height) * 0.65)
-    -- If the window is floating now, resize and center it
-    if w.floating then
-       hl.dispatch(hl.dsp.window.resize({ x = width, y = height })) 
-       hl.dispatch(hl.dsp.window.center())
-	end
-end, { description = "Float active window" })
+hl.bind("SUPER + F", hl.dsp.window.float({ action = "toggle" }), { description = "Float active window" })
 hl.bind(
 	"SUPER + M",
 	hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }),
