@@ -387,17 +387,17 @@ user = \"$(whoami)\"" | \
 
         echo ""
         for s in "${services_disable[@]}"; do # services
-            sudo systemctl disable --now "${s}"
+            sudo systemctl disable "${s}" > /dev/null 2>&1
             announce "Disabled service ${COL_ERR}${s}${COL_RESET}"
         done
 
         for s in "${services_enable[@]}"; do
-            sudo systemctl enable --now "${s}"
+            sudo systemctl enable "${s}" > /dev/null 2>&1
             announce "Enabled service ${COL_HLIGHT_1}${s}${COL_RESET}"
         done
 
         for s in "${services_enable_user[@]}"; do
-            systemctl enable --user --now "${s}"
+            systemctl enable --user "${s}" > /dev/null 2>&1
             announce "Enabled user service ${COL_HLIGHT_1}${s}${COL_RESET}"
         done
 
