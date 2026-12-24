@@ -25,7 +25,7 @@ PROMPT_END="${COL_HLIGHT_1}>>${COL_RESET}"
 function main() {
     declare -A global_env_vars
     deps=("networkmanager" "gum" "adw-gtk-theme" "alsa-utils" "bc" "blueman" "bluez" "bluez-utils" "brightnessctl" "cmake" "cpio" "curl" "dconf" "direnv" "eza" "ffmpegthumbnailer" "file-roller" "freetype2" "fzf" "gcc" "gnome-keyring" "grim" "gsettings-desktop-schemas" "gvfs" "gvfs-gphoto2" "gvfs-mtp" "gvfs-smb" "htop" "jq" "kvantum" "kvantum-qt5" "libgsf" "libnotify" "lm_sensors" "mako" "man-db" "mate-polkit" "meson" "mpc" "mpd" "ncmpcpp" "network-manager-applet" "ntfsprogs" "nvim" "otf-font-awesome" "papirus-icon-theme" "pbzip2" "pigz" "pkgconf" "playerctl" "polkit" "poppler-glib" "psmisc" "python-gobject" "python-pillow" "python-requests" "python-yaml" "p7zip" "qt5-wayland" "qt5ct" "qt6-wayland" "qt6ct" "slurp" "stow" "swaybg" "swayosd" "tex-gyre-fonts" "ttf-nerd-fonts-symbols" "tumbler" "udiskie" "udisks2" "vim" "waybar" "wdisplays" "webp-pixbuf-loader" "wget" "wlr-randr" "wl-clipboard" "wofi" "xdg-desktop-portal-gtk" "xdg-desktop-portal-wlr" "xdg-utils" "xorg-xwayland" "xz" "yazi" "neovim" "python-isort" "python-black" "prettier" "shfmt" "yamllint" "yamlfmt" "uncrustify" "typstyle" "stylua" "greetd" "noto-fonts-emoji" "noto-fonts-extra" "wf-recorder" "thunar" "thunar-archive-plugin" "thunar-media-tags-plugin" "thunar-shares-plugin" "alacritty" "pipewire" "wireplumber" "pipewire-pulse" "pipewire-alsa" "pipewire-jack" "alsa-utils")
-    aur_deps=("python-chevron" "eww-git" "papirus-folders" "poweralertd" "ttf-gabarito-git" "ttf-aporetic" "breezex-cursor-theme" "wayland-pipewire-idle-inhibit" "vesktop-bin" "ttf-twemoji-color" "ananicy-cpp" "irqbalance" "memavaild" "nohang" "preload" "prelockd" "uresourced" "hyprland-git" "hypridle-git" "hyprlock-git" "hyprpicker-git" "hyprqt6engine-git" "xdg-desktop-portal-hyprland-git" "hyprwayland-scanner-git" "hyprtoolkit-lua-git" "hyprland-protocols-git" "zen-browser-bin")
+    aur_deps=("python-chevron" "eww-git" "papirus-folders" "poweralertd" "ttf-gabarito-git" "ttf-aporetic" "breezex-cursor-theme" "wayland-pipewire-idle-inhibit" "ttf-twemoji-color" "ananicy-cpp" "irqbalance" "memavaild" "nohang" "preload" "prelockd" "uresourced" "hyprland-git" "hypridle-git" "hyprlock-git" "hyprpicker-git" "hyprqt6engine-git" "xdg-desktop-portal-hyprland-git" "hyprwayland-scanner-git" "hyprtoolkit-lua-git" "hyprland-protocols-git" "zen-browser-bin")
     opt_deps=(
         "android-tools"
         "cryptsetup"
@@ -43,6 +43,7 @@ function main() {
         "yt-dlp"
         "code"
     )
+    opt_aur_deps=("vesktop-bin")
     vscode_exts=(
         "pkief.material-icon-theme "
         "pkief.material-product-icons"
@@ -311,6 +312,7 @@ Include = /etc/pacman.d/chaotic-mirrorlist" | \
         echo ""
         heading_1 "Installing optional dependencies"
         install_pkgs "${opt_deps[@]}"
+        install_aur_pkgs "${opt_aur_deps[@]}"
     fi
 
     echo ""
@@ -335,7 +337,6 @@ ${BIN_DIR}/${e} \"\${@}\"" \
         rm "${tmp_file}"
         announce "Installed binary ${COL_HLIGHT_1}${e}${COL_RESET}"
     done
-    echo ""
 
     echo "export YZSHELL_DATA_DIR=${HOME}/.local/share/yzshell
 export YZSHELL_ENV_FILE=${HOME}/.local/share/yzshell/env
@@ -390,12 +391,11 @@ user = \"$(whoami)\"" | \
             sudo systemctl disable "${s}" > /dev/null 2>&1
             announce "Disabled service ${COL_ERR}${s}${COL_RESET}"
         done
-
+        echo ""
         for s in "${services_enable[@]}"; do
             sudo systemctl enable "${s}" > /dev/null 2>&1
             announce "Enabled service ${COL_HLIGHT_1}${s}${COL_RESET}"
         done
-
         for s in "${services_enable_user[@]}"; do
             systemctl enable --user "${s}" > /dev/null 2>&1
             announce "Enabled user service ${COL_HLIGHT_1}${s}${COL_RESET}"
