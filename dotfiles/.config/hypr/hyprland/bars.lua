@@ -115,7 +115,6 @@ hl.decoration.register("titlebar", {
 		buttons:add_child(button_1)
 		buttons:add_child(button_2)
 		buttons:add_child(button_3)
-		buttons:add_child(filler())
 
 		container:add_child(buttons)
 		container:add_child(drag_area)
