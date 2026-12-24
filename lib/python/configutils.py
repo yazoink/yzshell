@@ -5,8 +5,21 @@ import json
 from sys import exit, stderr
 
 def get_default_config():
+    null_vals = {
+        "profile_image": path.expanduser(
+            "~/.local/share/yzshell/assets/images/profile_image.jpg"
+        ),
+        "screenshot_dir": path.expanduser("~/pic/screenshots"),
+        "recording_dir": path.expanduser("~/vid/recordings"),
+        "music_dir": path.expanduser("~/mu"),
+        "wallpaper_dir": path.expanduser("~/.local/share/yzshell/assets/images/wallpapers")
+    }
+    r = None
     with open(environ["YZSHELL_DEFAULT_CONF_FILE"], "r") as f:
-        return json.load(f)
+        r = json.load(f)
+    for n in null_vals:
+        r[n] = null_vals[n]
+    return r
     # NOTE:
     # Commenting here instead of the file since json doesn't support comments 
     # lol
