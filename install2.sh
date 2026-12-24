@@ -443,7 +443,16 @@ user = \"$(whoami)\"" |
     fi
 
     yzconf deploy_configs -r
-    yzconf set profile_image "${HOME}/.local/share/yzshell/assets/images/profile_image.jpg"
+    [[ "$(yzconf get profile_image)" == "none" ]] && \
+        yzconf set profile_image "${HOME}/.local/share/yzshell/assets/images/profile_image.jpg"
+    [[ "$(yzconf get screenshot_dir)" == "none" ]] && \
+        yzconf set screenshot_dir "${HOME}/pic/screenshots"
+    [[ "$(yzconf get recording_dir)" == "none" ]] && \
+        yzconf set recording_dir "${HOME}/vid/recordings"
+    [[ "$(yzconf get music_dir)" == "none" ]] && \
+        yzconf set music_dir "${HOME}/mu"
+    [[ "$(yzconf get wallpaper_dir)" == "none" ]] && \
+        yzconf set wallpaper_dir "${HOME}/.local/share/yzshell/assets/images/wallpapers"
     pgrep --quiet Hyprland && exec yzshell reload >/dev/null 2>&1 & disown
     echo ""
     announce "Installation complete! Reboot to launch yzshell."
