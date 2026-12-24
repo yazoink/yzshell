@@ -418,7 +418,7 @@ user = \"$(whoami)\"" | \
         [ ! -d "${profile_dir}" ] && mkdir -p "${profile_dir}"
         for key in "${!zen_exts_enabled[@]}"; do
             if [[ "${zen_exts_enabled[$key]}" == true ]]; then
-                target="${profile_dir}/${zen_exts[$key]}.xpi"
+                target="${profile_dir}/extensions/${zen_exts[$key]}.xpi"
                 if [ ! -f "${target}" ]; then
                     wget -O "${target}" \
                         "https://addons.mozilla.org/firefox/downloads/latest/${zen_exts[$key]}/latest.xpi"
