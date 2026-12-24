@@ -58,14 +58,7 @@ https://github.com/user-attachments/assets/8f12eba6-c3d8-4633-8edc-7b0325386480
 
 ## Installation
 
-Prerequisites:
-
-- Fresh Arch install (I do not recommend installing on a system with any existing
-  configs, the installer will backup and override any conflicting files)
-- NetworkManager
-- Pipewire
-- Git
-- No AUR helper, or Yay
+Prerequisites: clean Arch install with an internet connection, and Git installed.
 
 ```bash
 git clone https://github.com/yazoink/yzshell
