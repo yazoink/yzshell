@@ -10,8 +10,8 @@ Run `yzbinds`, or press Super+B to view the keybinds.
 
 ## Showcase
 
-<img width="1366" height="768" alt="fetch+startmenu" src="https://github.com/user-attachments/assets/ac840ed3-7dfc-43fa-a76d-ace28d6012ad" />
-<img width="1366" height="768" alt="nvim+htop" src="https://github.com/user-attachments/assets/15f62199-538c-4e8a-b1d7-bcf03db157eb" />
+<img width="1366" height="768" alt="ff+menu" src="https://github.com/user-attachments/assets/4a7bf0d1-4a11-4063-8fb9-6dbadcc4d2ce" />
+<img width="1366" height="768" alt="nvi+fm+calc" src="https://github.com/user-attachments/assets/a34c3ace-7931-44fd-95e8-a7d50ad20cdb" />
 
 ### Start Menu
 
@@ -27,9 +27,9 @@ https://github.com/user-attachments/assets/8f12eba6-c3d8-4633-8edc-7b0325386480
 
 ### Application Themes
 
-<img width="1366" height="768" alt="gtk" src="https://github.com/user-attachments/assets/66f41eb5-5be3-479d-bbbe-e8f8230890dc" />
-<img width="1366" height="768" alt="web" src="https://github.com/user-attachments/assets/142071e2-9229-49dc-80b3-c816957ae1d4" />
-<img width="1366" height="768" alt="qt" src="https://github.com/user-attachments/assets/e7403703-4537-4b40-b329-36252bfc1be3" /><img width="1366" height="768" alt="vscode" src="https://github.com/user-attachments/assets/0b1e96fa-e567-4937-a0ea-7e09a582b877" />
+<img width="1366" height="768" alt="gtk+qt" src="https://github.com/user-attachments/assets/5e4a9ad8-0a7f-49cc-b89a-f4f13a04d4c7" /><img width="1366" height="768" alt="zen" src="https://github.com/user-attachments/assets/df24f9bb-2325-4a6c-8a03-8a9474f4516c" />
+<img width="1366" height="768" alt="code" src="https://github.com/user-attachments/assets/45eacbb4-40a5-4f2b-8ddb-80154305c4bc" />
+<img width="1366" height="768" alt="vim+yazi" src="https://github.com/user-attachments/assets/0f14690d-ba90-4775-aad1-7a741a59880c" />
 
 ### Lockscreen
 
