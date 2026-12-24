@@ -148,6 +148,7 @@ def deploy_configs(cfg, copy_static=True):
 
     subprocess.Popen(
         f"""    
+        gsettings set org.gnome.desktop.wm.preferences button-layout 'icon:minimize,maximize,close'
         gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3
         gsettings set org.gnome.desktop.interface font-name "sans 11"
         gsettings set org.gnome.desktop.interface color-scheme prefer-{data["polarity"]}

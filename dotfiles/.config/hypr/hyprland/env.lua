@@ -9,6 +9,10 @@ hl.env("HYPRCURSOR_SIZE", "32")
 hl.env("GTK_THEME", "adw-gtk3")
 hl.env("GDK_SCALE", 1)
 
+hl.env("LD_PRELOAD", "/opt/gtk-nocsd/libgtk-nocsd.so")
+hl.env("GTK_NOCSD_CSD_PADDING", 1)
+hl.env("GTK_NOCSD_CSD_MENU", 1)
+
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", 1)
