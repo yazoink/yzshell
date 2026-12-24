@@ -7,7 +7,7 @@
             :orientation "v"
             :halign "fill"
             :space-evenly false
-            :class "reminder"
+            :class "reminder ${r.expired ? "inactive" : ""}"
             (label
                 :text {r.date}
                 :halign "start"

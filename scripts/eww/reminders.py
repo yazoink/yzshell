@@ -8,10 +8,20 @@ from sys import argv, exit
 
 
 def sort_data(data):
-    return sorted(
+    now = datetime.now().strftime("%Y-%m-%d %H:%M")
+    r = sorted(
         data, 
         key=lambda d: d["date"]
     )
+    i = 0
+    for _ in range(0, len(r)):
+        if r[i]["date"] <= now:
+            n = r[i]
+            r.pop(i)
+            r.append(n)
+        else:
+            i += 1
+    return r
 
 
 def write_data(data):
@@ -37,15 +47,20 @@ def get_data():
 
 
 def format_data(data):
+    expired = False
+    now = datetime.now().strftime("%Y-%m-%d %H:%M")
     r = []
     i = 0
     for d in data:
+        if d["date"] <= now:
+            expired = True
         date_obj = datetime.strptime(d["date"], "%Y-%m-%d %H:%M")
         r.append({
             "index": i,
             "date": date_obj.strftime("%A %B %d, %Y"),
             "time": date_obj.strftime("%I:%M %p"),
             "content": d["content"],
+            "expired": expired
         })
         i += 1
     return r

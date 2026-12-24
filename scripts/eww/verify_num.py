@@ -21,7 +21,7 @@ def update_eww(var, val, confirm=False):
 
 def update_current_year():
     from datetime import datetime
-    year = datetime.now().strftime("%Y")
+    year = datetime.now().year
     update_eww(var, year)
     exit(0)
 
