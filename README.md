@@ -122,8 +122,7 @@ stuff.
 To apply any changes, run:
 
 ```bash
-./install.sh --skip-deps
-yzshell reload
+./install.sh --skip-deps --skip-configuration
 ```
 
 from the repo directory. This will re-copy all the necessary files.
