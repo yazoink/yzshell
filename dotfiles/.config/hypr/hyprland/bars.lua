@@ -128,6 +128,13 @@ hl.decoration.register("titlebar", {
 					:commence()
 			end
 		end)
+		deco:on("window.update_state", function(w)
+			if w == window then
+				title:rebuild()
+					:clamp_size(get_title_size())
+					:commence()
+			end
+		end)
 
 		-- change title and button colours on focus
 		deco:on("window.active", function(w, _)
