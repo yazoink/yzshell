@@ -1,11 +1,21 @@
 # prettifies json
-function prttyjson () {
+function prttyjson() {
     f=$1
     j="$(cat $f | jq)"
     if ! echo "${j}" > "${f}"; then
         echo "Error: could not write file."
         return 1
     fi
+}
+
+function clean() {
+	pkgs="$(pacman -Qtdq)"
+	if [[ "${pkgs}" != "" ]]; then
+		sudo pacman -Rns $pkgs
+	else
+		echo "No orphaned packages found."
+	fi
+	yay -Yc
 }
 
 function extr() {
