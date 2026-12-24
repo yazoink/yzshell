@@ -337,28 +337,25 @@ ${BIN_DIR}/${e} \"\${@}\"" \
     done
     echo ""
 
-    echo "??"
-
-    echo "export YZSHELL_DATA_DIR=~/.local/share/yzshell
-export YZSHELL_ENV_FILE=~/.local/share/yzshell/env
-export YZSHELL_LIB_DIR=~/.local/share/yzshell/lib
-export YZSHELL_PYTHON_LIB_DIR=~/.local/share/yzshell/lib/python
-export YZSHELL_BASH_LIB_DIR=~/.local/share/yzshell/lib/bash
-export YZSHELL_STOW_DIR=~/.dotfiles
-export YZSHELL_CONF_DIR=~/.config/yzshell
-export YZSHELL_CONF_FILE=~/.config/yzshell/config.json
-export YZSHELL_DEFAULT_CONF_FILE=~/.local/share/yzshell/misc/default-config.json
-export YZSHELL_EWW_DIR=~/.config/eww
-export YZSHELL_SCRIPT_DIR=~/.local/share/yzshell/scripts
-export YZSHELL_EWW_SCRIPT_DIR=~/.local/share/yzshell/scripts/eww
-export YZSHELL_COLOURS_DIR=~/.local/share/yzshell/colourschemes
-export YZSHELL_TEMPLATES_DIR=~/.local/share/yzshell/templates
-export YZSHELL_CACHE_DIR=~/.cache/yzshell
-export YZSHELL_TEMPLATE_CACHE_DIR=~/.cache/yzshell/built_templates
-export YZSHELL_WALLPAPER_CACHE_DIR=~/.cache/yzshell/wallpapers
-export YZSHELL_WALLPAPER_LOCKFILE=~/.cache/yzshell/wallpapers.lock
-export YZSHELL_REMINDERS_FILE=~/.config/yzshell/reminders.json" | tee "${ENV_FILE}" > /dev/null
-    echo "??"
+    echo "export YZSHELL_DATA_DIR=${HOME}/.local/share/yzshell
+export YZSHELL_ENV_FILE=${HOME}/.local/share/yzshell/env
+export YZSHELL_LIB_DIR=${HOME}/.local/share/yzshell/lib
+export YZSHELL_PYTHON_LIB_DIR=${HOME}/.local/share/yzshell/lib/python
+export YZSHELL_BASH_LIB_DIR=${HOME}/.local/share/yzshell/lib/bash
+export YZSHELL_STOW_DIR=${HOME}/.dotfiles
+export YZSHELL_CONF_DIR=${HOME}/.config/yzshell
+export YZSHELL_CONF_FILE=${HOME}/.config/yzshell/config.json
+export YZSHELL_DEFAULT_CONF_FILE=${HOME}/.local/share/yzshell/misc/default-config.json
+export YZSHELL_EWW_DIR=${HOME}/.config/eww
+export YZSHELL_SCRIPT_DIR=${HOME}/.local/share/yzshell/scripts
+export YZSHELL_EWW_SCRIPT_DIR=${HOME}/.local/share/yzshell/scripts/eww
+export YZSHELL_COLOURS_DIR=${HOME}/.local/share/yzshell/colourschemes
+export YZSHELL_TEMPLATES_DIR=${HOME}/.local/share/yzshell/templates
+export YZSHELL_CACHE_DIR=${HOME}/.cache/yzshell
+export YZSHELL_TEMPLATE_CACHE_DIR=${HOME}/.cache/yzshell/built_templates
+export YZSHELL_WALLPAPER_CACHE_DIR=${HOME}/.cache/yzshell/wallpapers
+export YZSHELL_WALLPAPER_LOCKFILE=${HOME}/.cache/yzshell/wallpapers.lock
+export YZSHELL_REMINDERS_FILE=${HOME}/.config/yzshell/reminders.json" | tee "${ENV_FILE}" > /dev/null
 
     if ! $skip_configuration; then                                 # configuration 2
         [ ! -f "${SYS_ENV_FILE}" ] && sudo touch "${SYS_ENV_FILE}" # global env vars
@@ -445,8 +442,6 @@ user = \"$(whoami)\"" | \
         fi
     fi
 
-    echo "??"
-    echo "??"
     [[ "$(yzconf get profile_image)" == "none" ]] && \
         yzconf set profile_image "${HOME}/.local/share/yzshell/assets/images/profile_image.jpg"
     [[ "$(yzconf get screenshot_dir)" == "none" ]] && \
@@ -457,6 +452,7 @@ user = \"$(whoami)\"" | \
         yzconf set music_dir "${HOME}/mu"
     [[ "$(yzconf get wallpaper_dir)" == "none" ]] && \
         yzconf set wallpaper_dir "${HOME}/.local/share/yzshell/assets/images/wallpapers"
+
     yzconf deploy_configs -r
     pgrep --quiet Hyprland && exec yzshell reload >/dev/null 2>&1 & disown
     echo ""
