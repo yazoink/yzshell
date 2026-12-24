@@ -283,7 +283,7 @@ function main() {
             [chaotic-aur]
             Include = /etc/pacman.d/chaotic-mirrorlist" |
             sudo tee -a /etc/pacman.conf
-            pacman -Syu --noconfirm
+            sudo pacman -Syu --noconfirm
         fi
 
         if ! pkg_installed "zsh"; then # install omz
@@ -304,6 +304,7 @@ function main() {
         install_pkgs "${opt_deps[@]}"
     fi
 
+    echo ""
     heading_1 "Copying files"
     # copy files
     [ -d "${TARGET_DIR}" ] && rm -rf "${TARGET_DIR}"
@@ -458,8 +459,8 @@ function install_aur_pkgs() {
     for pkg in "${@}"; do
         ! pkg_installed "${pkg}" && pkgs+=("${pkg}")
     done
-    [ "${#pkgs[@]}" -gt 0 ] &&
-    sudo pacman -S --needed --noconfirm "${pkgs[@]}"
+    [ "${#pkgs[@]}" -gt 0 ] && \
+        yay -S --needed --noconfirm --norebuild --noredownload "${pkgs[@]}"
 }
 
 # -- FORMATTING -- #
