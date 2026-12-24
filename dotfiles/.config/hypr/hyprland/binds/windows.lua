@@ -62,7 +62,7 @@ hl.bind("SUPER + F", function()
     if not m then return end
     -- Handle list if returned
     if m[1] then m = m[1] end
-    -- Calculate half the screen size minus top bar and gaps
+    -- Calculate half the screen size
     local width = math.ceil((m.width) * 0.55)
     local height = math.ceil((m.height) * 0.65)
     -- If the window is floating now, resize and center it
