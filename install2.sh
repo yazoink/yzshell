@@ -24,7 +24,7 @@ PROMPT_END="${COL_HLIGHT_1}>>${COL_RESET}"
 
 function main() {
     declare -A global_env_vars
-    deps=("gum" "adw-gtk-theme" "alsa-utils" "bc" "blueman" "bluez" "bluez-utils" "brightnessctl" "cmake" "cpio" "curl" "dconf" "direnv" "eza" "ffmpegthumbnailer" "file-roller" "freetype2" "fzf" "gcc" "gnome-keyring" "grim" "gsettings-desktop-schemas" "gvfs" "gvfs-gphoto2" "gvfs-mtp" "gvfs-smb" "htop" "jq" "kvantum" "kvantum-qt5" "libgsf" "libnotify" "lm_sensors" "mako" "man-db" "mate-polkit" "meson" "mpc" "mpd" "ncmpcpp" "network-manager-applet" "ntfsprogs" "nvim" "otf-font-awesome" "papirus-icon-theme" "pbzip2" "pigz" "pkgconf" "playerctl" "polkit" "poppler-glib" "psmisc" "python-gobject" "python-pillow" "python-requests" "python-yaml" "p7zip" "qt5-wayland" "qt5ct" "qt6-wayland" "qt6ct" "slurp" "stow" "swaybg" "swayosd" "tex-gyre-fonts" "ttf-nerd-fonts-symbols" "tumbler" "udiskie" "udisks2" "vim" "waybar" "wdisplays" "webp-pixbuf-loader" "wget" "wlr-randr" "wl-clipboard" "wofi" "xdg-desktop-portal-gtk" "xdg-desktop-portal-wlr" "xdg-utils" "xorg-xwayland" "xz" "yazi" "neovim" "python-isort" "python-black" "prettier" "shfmt" "yamllint" "yamlfmt" "uncrustify" "typstyle" "stylua" "greetd" "noto-fonts-emoji" "noto-fonts-extra" "wf-recorder" "thunar" "thunar-archive-plugin" "thunar-media-tags-plugin" "thunar-shares-plugin" "alacritty" "pipewire" "wireplumber" "pipewire-pulse" "pipewire-alsa" "pipewire-jack" "alsa-utils")
+    deps=("networkmanager" "gum" "adw-gtk-theme" "alsa-utils" "bc" "blueman" "bluez" "bluez-utils" "brightnessctl" "cmake" "cpio" "curl" "dconf" "direnv" "eza" "ffmpegthumbnailer" "file-roller" "freetype2" "fzf" "gcc" "gnome-keyring" "grim" "gsettings-desktop-schemas" "gvfs" "gvfs-gphoto2" "gvfs-mtp" "gvfs-smb" "htop" "jq" "kvantum" "kvantum-qt5" "libgsf" "libnotify" "lm_sensors" "mako" "man-db" "mate-polkit" "meson" "mpc" "mpd" "ncmpcpp" "network-manager-applet" "ntfsprogs" "nvim" "otf-font-awesome" "papirus-icon-theme" "pbzip2" "pigz" "pkgconf" "playerctl" "polkit" "poppler-glib" "psmisc" "python-gobject" "python-pillow" "python-requests" "python-yaml" "p7zip" "qt5-wayland" "qt5ct" "qt6-wayland" "qt6ct" "slurp" "stow" "swaybg" "swayosd" "tex-gyre-fonts" "ttf-nerd-fonts-symbols" "tumbler" "udiskie" "udisks2" "vim" "waybar" "wdisplays" "webp-pixbuf-loader" "wget" "wlr-randr" "wl-clipboard" "wofi" "xdg-desktop-portal-gtk" "xdg-desktop-portal-wlr" "xdg-utils" "xorg-xwayland" "xz" "yazi" "neovim" "python-isort" "python-black" "prettier" "shfmt" "yamllint" "yamlfmt" "uncrustify" "typstyle" "stylua" "greetd" "noto-fonts-emoji" "noto-fonts-extra" "wf-recorder" "thunar" "thunar-archive-plugin" "thunar-media-tags-plugin" "thunar-shares-plugin" "alacritty" "pipewire" "wireplumber" "pipewire-pulse" "pipewire-alsa" "pipewire-jack" "alsa-utils")
     aur_deps=("python-chevron" "eww-git" "papirus-folders" "poweralertd" "ttf-gabarito-git" "ttf-aporetic" "breezex-cursor-theme" "wayland-pipewire-idle-inhibit" "vesktop-bin" "ttf-twemoji-color" "ananicy-cpp" "irqbalance" "memavaild" "nohang" "preload" "prelockd" "uresourced" "hyprland-git" "hypridle-git" "hyprlock-git" "hyprpicker-git" "hyprqt6engine-git" "xdg-desktop-portal-hyprland-git" "hyprwayland-scanner-git" "hyprtoolkit-lua-git" "hyprland-protocols-git" "zen-browser-bin")
     opt_deps=(
         "android-tools"
@@ -79,8 +79,17 @@ function main() {
     )
     declare -A zen_exts_enabled
     essential_deps=(coreutils python git wget)
-    services_disable=("systemd-oomd.socket" "systemd-oomd")
+    services_disable=(
+        "systemd-oomd.socket" 
+        "systemd-oomd" 
+        "systemd-networkd" 
+        "systemd-resolved"
+        "iwd"
+        "dhcpcd"
+        "netctl"
+    )
     services_enable=(
+        "NetworkManager"
         "greetd"
         "ananicy-cpp"
         "irqbalance"
@@ -280,9 +289,9 @@ function main() {
             sudo pacman -U --noconfirm 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst'
             sudo pacman -U --noconfirm 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst'
             echo "
-            [chaotic-aur]
-            Include = /etc/pacman.d/chaotic-mirrorlist" |
-            sudo tee -a /etc/pacman.conf
+[chaotic-aur]
+Include = /etc/pacman.d/chaotic-mirrorlist" | \
+                sudo tee -a /etc/pacman.conf > /dev/null
             sudo pacman -Syu --noconfirm
         fi
 
@@ -328,25 +337,25 @@ ${BIN_DIR}/${e} \"\${@}\"" \
     done
     echo ""
 
-    echo "export YZSHELL_DATA_DIR=${HOME}/.local/share/yzshell
-export YZSHELL_ENV_FILE=${HOME}/.local/share/yzshell/env
-export YZSHELL_LIB_DIR=${HOME}/.local/share/yzshell/lib
-export YZSHELL_PYTHON_LIB_DIR=${HOME}/.local/share/yzshell/lib/python
-export YZSHELL_BASH_LIB_DIR=${HOME}/.local/share/yzshell/lib/bash
-export YZSHELL_STOW_DIR=${HOME}/.dotfiles
-export YZSHELL_CONF_DIR=${HOME}/.config/yzshell
-export YZSHELL_CONF_FILE=${HOME}/.config/yzshell/config.json
-export YZSHELL_DEFAULT_CONF_FILE=${HOME}/.local/share/yzshell/misc/default-config.json
-export YZSHELL_EWW_DIR=${HOME}/.config/eww
-export YZSHELL_SCRIPT_DIR=${HOME}/.local/share/yzshell/scripts
-export YZSHELL_EWW_SCRIPT_DIR=${HOME}/.local/share/yzshell/scripts/eww
-export YZSHELL_COLOURS_DIR=${HOME}/.local/share/yzshell/colourschemes
-export YZSHELL_TEMPLATES_DIR=${HOME}/.local/share/yzshell/templates
-export YZSHELL_CACHE_DIR=${HOME}/.cache/yzshell
-export YZSHELL_TEMPLATE_CACHE_DIR=${HOME}/.cache/yzshell/built_templates
-export YZSHELL_WALLPAPER_CACHE_DIR=${HOME}/.cache/yzshell/wallpapers
-export YZSHELL_WALLPAPER_LOCKFILE=${HOME}/.cache/yzshell/wallpapers.lock
-export YZSHELL_REMINDERS_FILE=${HOME}/.config/yzshell/reminders.json" >"${ENV_FILE}"
+    echo "export YZSHELL_DATA_DIR=~/.local/share/yzshell
+export YZSHELL_ENV_FILE=~/.local/share/yzshell/env
+export YZSHELL_LIB_DIR=~/.local/share/yzshell/lib
+export YZSHELL_PYTHON_LIB_DIR=~/.local/share/yzshell/lib/python
+export YZSHELL_BASH_LIB_DIR=~/.local/share/yzshell/lib/bash
+export YZSHELL_STOW_DIR=~/.dotfiles
+export YZSHELL_CONF_DIR=~/.config/yzshell
+export YZSHELL_CONF_FILE=~/.config/yzshell/config.json
+export YZSHELL_DEFAULT_CONF_FILE=~/.local/share/yzshell/misc/default-config.json
+export YZSHELL_EWW_DIR=~/.config/eww
+export YZSHELL_SCRIPT_DIR=~/.local/share/yzshell/scripts
+export YZSHELL_EWW_SCRIPT_DIR=~/.local/share/yzshell/scripts/eww
+export YZSHELL_COLOURS_DIR=~/.local/share/yzshell/colourschemes
+export YZSHELL_TEMPLATES_DIR=~/.local/share/yzshell/templates
+export YZSHELL_CACHE_DIR=~/.cache/yzshell
+export YZSHELL_TEMPLATE_CACHE_DIR=~/.cache/yzshell/built_templates
+export YZSHELL_WALLPAPER_CACHE_DIR=~/.cache/yzshell/wallpapers
+export YZSHELL_WALLPAPER_LOCKFILE=~/.cache/yzshell/wallpapers.lock
+export YZSHELL_REMINDERS_FILE=~/.config/yzshell/reminders.json" | tee "${ENV_FILE}" > /dev/null
 
     if ! $skip_configuration; then                                 # configuration 2
         [ ! -f "${SYS_ENV_FILE}" ] && sudo touch "${SYS_ENV_FILE}" # global env vars
@@ -374,7 +383,7 @@ user = \"greeter\"
 [initial_session]
 command = \"start-hyprland\"
 user = \"$(whoami)\"" |
-        sudo tee /etc/greetd/config.toml
+        sudo tee /etc/greetd/config.toml > /dev/null
 
         echo ""
         for s in "${services_disable[@]}"; do # services
@@ -434,8 +443,10 @@ user = \"$(whoami)\"" |
     fi
 
     yzconf deploy_configs -r
-    pgrep --quiet Hyprland && exec yzshell reload >/dev/null 2>&1 &
-    disown
+    yzconf set profile_image "${HOME}/.local/share/yzshell/assets/images/profile_image.jpg"
+    pgrep --quiet Hyprland && exec yzshell reload >/dev/null 2>&1 & disown
+    echo ""
+    announce "Installation complete! Reboot to launch yzshell."
 }
 
 function pkg_installed() {
