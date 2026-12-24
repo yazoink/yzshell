@@ -63,11 +63,11 @@ function y() {
 }
 
 function add() {
-	sudo pacman -S --needed "$@"
+	sudo pacman -S --needed --noconfirm "$@"
 }
 
 function auradd() {
-	yay -S --needed "$@"
+	yay -S --needed --norebuild --noredownload --noconfirm "$@"
 }
 
 function del() {
