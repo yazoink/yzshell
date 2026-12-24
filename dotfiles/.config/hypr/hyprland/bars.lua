@@ -155,9 +155,9 @@ hl.decoration.register("titlebar", {
 				:commence()
 			if window == w then
 				title:rebuild():color(fg):commence()
-				button_1:rebuild():color(wb3):commence()
+				button_1:rebuild():color(wb1):commence()
 				button_2:rebuild():color(wb2):commence()
-				button_3:rebuild():color(wb1):commence()
+				button_3:rebuild():color(wb3):commence()
 			else
 				title:rebuild():color(unfocused):commence()
 				button_1:rebuild():color(unfocused_btn):commence()
