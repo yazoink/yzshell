@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 
 # todo:
-# - install zen extensions
-# - install optional dependencies
 # - silence echo to file outputs
 # - general clean-up
 
@@ -26,8 +24,25 @@ PROMPT_END="${COL_HLIGHT_1}>>${COL_RESET}"
 
 function main() {
     declare -A global_env_vars
-    deps=("gum" "adw-gtk-theme" "alsa-utils" "bc" "blueman" "bluez" "bluez-utils" "brightnessctl" "cmake" "cpio" "curl" "dconf" "direnv" "eza" "ffmpegthumbnailer" "file-roller" "freetype2" "fzf" "gcc" "gnome-keyring" "grim" "gsettings-desktop-schemas" "gvfs" "gvfs-gphoto2" "gvfs-mtp" "gvfs-smb" "htop" "jq" "kvantum" "kvantum-qt5" "libgsf" "libnotify" "lm_sensors" "mako" "man-db" "mate-polkit" "meson" "mpc" "mpd" "ncmpcpp" "network-manager-applet" "ntfsprogs" "nvim" "otf-font-awesome" "papirus-icon-theme" "pbzip2" "pigz" "pkgconf" "playerctl" "polkit" "poppler-glib" "psmisc" "python-gobject" "python-pillow" "python-requests" "python-yaml" "p7zip" "qt5-wayland" "qt5ct" "qt6-wayland" "qt6ct" "slurp" "stow" "swaybg" "swayosd" "tex-gyre-fonts" "ttf-nerd-fonts-symbols" "tumbler" "udiskie" "udisks2" "vim" "waybar" "wdisplays" "webp-pixbuf-loader" "wget" "wlr-randr" "wl-clipboard" "wofi" "xdg-desktop-portal-gtk" "xdg-desktop-portal-wlr" "xdg-utils" "xorg-xwayland" "xz" "yazi" "neovim" "python-isort" "python-black" "prettier" "shfmt" "yamllint" "yamlfmt" "uncrustify" "typstyle" "stylua" "code" "greetd" "noto-fonts-emoji" "noto-fonts-extra" "wf-recorder" "thunar" "thunar-archive-plugin" "thunar-media-tags-plugin" "thunar-shares-plugin" "alacritty")
+    deps=("gum" "adw-gtk-theme" "alsa-utils" "bc" "blueman" "bluez" "bluez-utils" "brightnessctl" "cmake" "cpio" "curl" "dconf" "direnv" "eza" "ffmpegthumbnailer" "file-roller" "freetype2" "fzf" "gcc" "gnome-keyring" "grim" "gsettings-desktop-schemas" "gvfs" "gvfs-gphoto2" "gvfs-mtp" "gvfs-smb" "htop" "jq" "kvantum" "kvantum-qt5" "libgsf" "libnotify" "lm_sensors" "mako" "man-db" "mate-polkit" "meson" "mpc" "mpd" "ncmpcpp" "network-manager-applet" "ntfsprogs" "nvim" "otf-font-awesome" "papirus-icon-theme" "pbzip2" "pigz" "pkgconf" "playerctl" "polkit" "poppler-glib" "psmisc" "python-gobject" "python-pillow" "python-requests" "python-yaml" "p7zip" "qt5-wayland" "qt5ct" "qt6-wayland" "qt6ct" "slurp" "stow" "swaybg" "swayosd" "tex-gyre-fonts" "ttf-nerd-fonts-symbols" "tumbler" "udiskie" "udisks2" "vim" "waybar" "wdisplays" "webp-pixbuf-loader" "wget" "wlr-randr" "wl-clipboard" "wofi" "xdg-desktop-portal-gtk" "xdg-desktop-portal-wlr" "xdg-utils" "xorg-xwayland" "xz" "yazi" "neovim" "python-isort" "python-black" "prettier" "shfmt" "yamllint" "yamlfmt" "uncrustify" "typstyle" "stylua" "greetd" "noto-fonts-emoji" "noto-fonts-extra" "wf-recorder" "thunar" "thunar-archive-plugin" "thunar-media-tags-plugin" "thunar-shares-plugin" "alacritty")
     aur_deps=("python-chevron" "eww-git" "papirus-folders" "poweralertd" "ttf-gabarito-git" "ttf-aporetic" "breezex-cursor-theme" "wayland-pipewire-idle-inhibit" "vesktop-bin" "ttf-twemoji-color" "ananicy-cpp" "irqbalance" "memavaild" "nohang" "preload" "prelockd" "uresourced" "hyprland-git" "hypridle-git" "hyprlock-git" "hyprpicker-git" "hyprqt6engine-git" "xdg-desktop-portal-hyprland-git" "hyprwayland-scanner-git" "hyprtoolkit-lua-git" "hyprland-protocols-git" "zen-browser-bin")
+    opt_deps=(
+        "android-tools"
+        "cryptsetup"
+        "fastfetch"
+        "galculator"
+        "gimp"
+        "keepassxc"
+        "kruler"
+        "libreoffice-still"
+        "nicotine+"
+        "pluma"
+        "prismlauncher"
+        "qbittorrent"
+        "tree"
+        "yt-dlp"
+        "code"
+    )
     vscode_exts=(
         "pkief.material-icon-theme "
         "pkief.material-product-icons"
@@ -46,7 +61,24 @@ function main() {
         ["sumneko.lua"]=true
         ["imgildev.vscode-mustache-snippets"]=true
     )
-    essential_deps=(coreutils python git)
+    declare -A zen_exts=(
+        ["uBlock Origin"]="uBlock0@raymondhill.net"
+        ["SponsorBlock"]="sponsorBlocker@ajay.app"
+        ["Stylus"]="{7a7a4a92-a2a0-41d1-9fd7-1e92480d612d}"
+        ["Violentmonkey"]="{aecec67f-0d10-4fa7-b7c7-609a2db280cf}"
+        ["LocalCDN"]="{b86e4813-687a-43e6-ab65-0bde4ab75758}"
+        ["ClearURLs"]="{74145f27-f039-47ce-a470-a662b129930a}"
+        ["Floccus"]="floccus@handmadeideas.org"
+        ["Control Panel for Twitter"]="{5cce4ab5-3d47-41b9-af5e-8203eea05245}"
+        ["Control Panel for YouTube"]="control-panel-for-youtube@jbscript.dev"
+        ["KeePassXC-Browser"]="keepassxc-browser@keepassxc.org"
+        ["I Still Don't Care About Cookies"]="idcac-pub@guus.ninja"
+        ["enhanced-h264ify"]="{9a41dee2-b924-4161-a971-7fb35c053a4a}"
+        ["SleepyTabs"]="sleepytabs@spicykatsu.dev"
+        ["LibRedirect"]="7esoorv3@alefvanoon.anonaddy.me"
+    )
+    declare -A zen_exts_enabled
+    essential_deps=(coreutils python git wget)
     services_disable=("systemd-oomd.socket" "systemd-oomd")
     services_enable=(
         "greetd"
@@ -150,8 +182,47 @@ function main() {
                 ;;
             *) ;;
         esac
+
+        for key in "${!zen_exts[@]}"; do # zen exts
+            zen_exts_enabled[$key]=true
+        done
+        zen_exts_enabled["enhanced-h264ify"]=false
+
+        while true; do
+            opts=()
+            for key in "${!zen_exts_enabled[@]}"; do
+                s="${key}"
+                if ${zen_exts_enabled[$key]}; then
+                    s+=" $(parenthesis "selected")"
+                fi
+                opts+=("${s}")
+            done
+            opts+=("${COL_HLIGHT_1}Confirm${COL_RESET}")
+
+            echo ""
+            heading_2 "Zen browser extensions"
+            echo -e "Select to toggle installation status\n"
+            print_numbered_list "${opts[@]}"
+            choose $?
+            result=$?
+
+            [[ $result -eq ${#opts[@]} ]] && break
+
+            i=1
+            for key in "${!zen_exts_enabled[@]}"; do
+                if [[ $i -eq $result ]]; then
+                    if ${zen_exts_enabled[$key]}; then
+                        zen_exts_enabled[$key]=false
+                    else
+                        zen_exts_enabled[$key]=true
+                    fi
+                    break
+                fi
+                ((i += 1))
+            done
+        done
         if $install_opt_deps; then
-            while true; do
+            while true; do # vscode exts
                 opts=()
                 for key in "${!opt_vscode_exts[@]}"; do
                     s="${key}"
@@ -225,6 +296,12 @@ function main() {
 
         install_pkgs "${deps[@]}"
         install_aur_pkgs "${aur_deps[@]}"
+    fi
+
+    if $install_opt_deps; then
+        echo ""
+        heading_1 "Installing optional dependencies"
+        install_pkgs "${opt_deps[@]}"
     fi
 
     heading_1 "Copying files"
@@ -326,13 +403,33 @@ user = \"$(whoami)\"" |
         fi
 
         echo ""
-        heading_1 "Installing VsCodium extensions"
-        for key in "${!opt_vscode_exts[@]}"; do # vscode extensions
-            ${opt_vscode_exts[$key]} && vscode_exts+=("$key")
+        heading_1 "Installing Zen browser extensions"
+        profile_dir="${HOME}/.config/zen/${ZEN_PROFILE}"
+        [ ! -d "${profile_dir}" ] && mkdir -p "${profile_dir}"
+        for key in "${!zen_exts_enabled[@]}"; do
+            if [[ "${zen_exts_enabled[$key]}" == true ]]; then
+                target="${profile_dir}/${zen_exts[$key]}.xpi"
+                if [ ! -f "${target}" ]; then
+                    wget -O "${target}" \
+                        "https://addons.mozilla.org/firefox/downloads/latest/${zen_exts[$key]}/latest.xpi"
+                    [[ $? -ne 0 ]] && \
+                        announce "Error: could not install extension ${COL_ERR}${key}${COL_RESET}!"
+                else
+                    announce "Extension ${COL_HLIGHT_1}${key}${COL_RESET} already installed, skipping."
+                fi
+            fi
         done
-        for ext in "${vscode_exts[@]}"; do
-            code --install-extension "${ext}"
-        done
+
+        if $install_opt_deps; then
+            echo ""
+            heading_1 "Installing VsCodium extensions"
+            for key in "${!opt_vscode_exts[@]}"; do # vscode extensions
+                ${opt_vscode_exts[$key]} && vscode_exts+=("$key")
+            done
+            for ext in "${vscode_exts[@]}"; do
+                code --install-extension "${ext}"
+            done
+        fi
     fi
 
     yzconf deploy_configs -r
