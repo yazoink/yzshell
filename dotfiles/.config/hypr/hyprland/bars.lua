@@ -33,8 +33,7 @@ local function button(colour, on_click)
 end
 
 local function filler()
-	return ht.RectangleBuilder
-		.begin()
+	return ht.RectangleBuilder.begin()
 		:color(bg)
 		:size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, 6, 1))
 		:rounding(100)
@@ -62,10 +61,13 @@ hl.decoration.register("titlebar", {
 			:color(bg)
 			:commence()
 
-		local row = ht.RowLayoutBuilder.begin():gap(8):size(fill()):commence()
+		local container = ht.NullBuilder.begin():size(fill()):commence()
+		container:set_grow(true)
+
+		local buttons = ht.RowLayoutBuilder.begin():gap(8):size(fill()):commence()
 
 		-- everything left of the buttons: shows the title, drags the window
-		local drag_area = ht.NullBuilder.begin():commence()
+		local drag_area = ht.NullBuilder.begin():size(fill()):commence()
 		drag_area:set_grow(true)
 		drag_area:set_receives_mouse(true)
 		drag_area:set_mouse_button(function(mouse_button, pressed)
@@ -73,19 +75,23 @@ hl.decoration.register("titlebar", {
 				deco:drag()
 			end
 		end)
+		--drag_area:set_position_flag(ht.HT_POSITION_FLAG_HCENTER, true)
 
-		local title = ht
-			.TextBuilder
-			.begin()
+		local function get_title_size()
+			return ht.vec2(math.floor(window.size.x * 0.3), window.size.y)
+		end
+
+		local title = ht.TextBuilder.begin()
 			:text(window.title)
-			--:color(unfocused)
 			:font_size(ht.font_size(ht.HT_FONT_ABSOLUTE, 11))
 			--:font_family("sans")
 			:font_family("sans Bold")
 			:color(window.active and fg or unfocused)
-			:size(ht.dynamic_size(ht.HT_SIZE_PERCENT, ht.HT_SIZE_PERCENT, 0.3, 1))
+			:size(fill())
+			:clamp_size(ht.vec2(math.floor(window.size.x * 0.3), window.size.y))
 			:commence()
-		title:set_position_flag(ht.HT_POSITION_FLAG_VCENTER, true)
+		--title:set_grow(true)
+		title:set_position_flag(ht.HT_POSITION_FLAG_CENTER, true)
 		drag_area:add_child(title)
 
 		local button_1 = button(window.active and wb3 or unfocused_btn, function()
@@ -105,25 +111,33 @@ hl.decoration.register("titlebar", {
 			hl.dispatch(hl.dsp.window.close({ window = window }))
 		end)
 
-		row:add_child(filler())
-		row:add_child(drag_area)
-		row:add_child(button_1)
-		row:add_child(button_2)
-		row:add_child(button_3)
-		row:add_child(filler())
+		buttons:add_child(filler())
+		buttons:add_child(button_1)
+		buttons:add_child(button_2)
+		buttons:add_child(button_3)
+		buttons:add_child(filler())
 
-		bar:add_child(row)
+		container:add_child(buttons)
+		container:add_child(drag_area)
+
+		bar:add_child(container)
 		deco.root:add_child(bar)
 
 		-- keep the title up to date
 		deco:on("window.title", function(w)
 			if w == window then
 				title:set_text(w.title)
+				title:rebuild()
+					:clamp_size(get_title_size())
+					:commence()
 			end
 		end)
 
 		-- change title and button colours on focus
-		deco:on("window.active", function(w, _)timeout = 3000
+		deco:on("window.active", function(w, _)
+			title:rebuild()
+				:clamp_size(get_title_size())
+				:commence()
 			if window == w then
 				title:rebuild():color(fg):commence()
 				button_1:rebuild():color(wb3):commence()

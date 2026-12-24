@@ -1,13 +1,11 @@
 -- performance mode on fullscreen
-hl.on("window.fullscreen", function()
+hl.on("window.fullscreen", function(w)
 	local game_mode = (hl.get_config("animations.enabled") == false)
 
-	if game_mode then
-		hl.exec_cmd("hyprctl reload")
-		return
-	end
-
 	hl.exec_cmd("hyprctl reload")
+
+	if game_mode or w.fullscreen ~= 2 then return end
+
 	hl.config({
 		general = {
 			gaps_in = 0,
