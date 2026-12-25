@@ -121,6 +121,7 @@
                     :active {reminder_editing == -1 ? false : true}
                     :class {reminder_editing == -1 ? "inactive" : ""}
                     :visible {edit_reminder ? true : false}
+                    :tooltip "Delete reminder"
                     "Delete"
                 )
                 (button
