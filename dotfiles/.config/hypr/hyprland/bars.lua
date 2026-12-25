@@ -35,7 +35,7 @@ end
 local function filler()
 	return ht.RectangleBuilder.begin()
 		:color(bg)
-		:size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, 6, 0))
+		:size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, 8, 0))
 		:rounding(100)
 		:commence()
 end
@@ -52,8 +52,8 @@ hl.decoration.register("titlebar", {
 		local bar = ht.RectangleBuilder
 			.begin()
 			:rounding({
-				top_left = 19, -- set to 19 instead of 16 bc rounding_power doesn't apply
-				top_right = 19,
+				top_left = 16, -- set to 19 instead of 16 if rounding power is 4
+				top_right = 16,
 				bottom_left = 0,
 				bottom_right = 0,
 			})

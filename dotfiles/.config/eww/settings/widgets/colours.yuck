@@ -33,7 +33,13 @@
         :hexpand true
         :spacing 8
         (for b in {scheme.window_buttons}
-            (label :text "" :style "color: #${scheme[b]};")
+            (box 
+              :class "window-button" 
+              :width 15 
+              :height 15 
+              :spacing 8
+              :style "background-color: #${scheme[b]};"
+            )
         )
       )
       (label 

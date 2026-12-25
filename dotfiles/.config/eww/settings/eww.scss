@@ -64,9 +64,8 @@
           .window-buttons {
             padding: $padding * 1.5;
           }
-          .window-buttons label {
-            font-family: "Font Awesome 7 Free";
-            font-size: 15px;
+          .window-button {
+            border-radius: 4px;
           }
         }
         .body {
@@ -90,10 +89,9 @@
             font-weight: normal;
           }
           .scheme-colours {
-            //border-radius: $inner-radius;
             //padding: $padding;
             .colour {
-              border-radius: 0px;
+              border-radius: 4px;
               background-image: none;
             }
           }
