@@ -345,7 +345,6 @@ export YZSHELL_BASH_LIB_DIR=${HOME}/.local/share/yzshell/lib/bash
 export YZSHELL_STOW_DIR=${HOME}/.dotfiles
 export YZSHELL_CONF_DIR=${HOME}/.config/yzshell
 export YZSHELL_CONF_FILE=${HOME}/.config/yzshell/config.json
-export YZSHELL_DEFAULT_CONF_FILE=${HOME}/.local/share/yzshell/misc/default-config.json
 export YZSHELL_EWW_DIR=${HOME}/.config/eww
 export YZSHELL_SCRIPT_DIR=${HOME}/.local/share/yzshell/scripts
 export YZSHELL_EWW_SCRIPT_DIR=${HOME}/.local/share/yzshell/scripts/eww
