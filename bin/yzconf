@@ -9,8 +9,13 @@ from sys import path as sys_path
 from sys import stderr
 
 sys_path.append(environ["YZSHELL_PYTHON_LIB_DIR"])
-from configutils import (get_colourscheme, get_config, get_default_config,
-                         get_mustache_data, set_config_option, write_config)
+from configutils import \
+    get_colourscheme, \
+    get_config, \
+    get_default_config, \
+    get_mustache_data, \
+    set_config_option, \
+    write_config
 from miscutils import delete_if_exists
 
 
