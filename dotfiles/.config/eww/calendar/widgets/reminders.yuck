@@ -69,7 +69,7 @@
         :orientation "h"
         :spacing 4
         :space-evenly false
-        :halign "start"
+        :halign "end"
         :hexpand true
         ;(label :text "Date: ")
         (pseudo_input
@@ -97,7 +97,7 @@
         :orientation "h"
         :spacing 4
         :space-evenly false
-        :halign "end"
+        :halign "start"
         :class "edit-time"
         :hexpand true
         ;(label :text "Time: ")
@@ -108,7 +108,6 @@
             :onchange `$YZSHELL_EWW_SCRIPT_DIR/verify_num.py 'reminder_hour' '{}' '0' '24'`
             :onaccept `$YZSHELL_EWW_SCRIPT_DIR/verify_num.py 'reminder_hour' '{}' '0' '24' confirm`
         )
-        (vertical_separator :size "small")
         (pseudo_input
             :value reminder_min
             :width 36
@@ -180,6 +179,7 @@
                     :space-evenly false
                     :halign "fill"
                     (edit_date)
+                    (vertical_separator :size "small")
                     (edit_time)
                 )
                 (box
