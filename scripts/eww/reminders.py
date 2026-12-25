@@ -170,6 +170,9 @@ if __name__ == "__main__":
                 write_data(data)
                 reminders = format_data(data)
                 update_eww("reminders", json.dumps(reminders), string=True)
+                update_eww("edit_reminder", "false", string=True)
+                update_eww("reminder_editing", "-1")
+                update_eww("reminder_content", "", string=True)
             case "edit":
                 i = int(argv[2])
                 update_eww("reminder_editing", str(i))
