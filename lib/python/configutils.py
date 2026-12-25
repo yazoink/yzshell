@@ -5,21 +5,38 @@ import json
 from sys import exit, stderr
 
 def get_default_config():
-    null_vals = {
-        "profile_image": path.expanduser(
-            "~/.local/share/yzshell/assets/images/profile_image.jpg"
+    return {
+        "sans_font": "Gabarito",
+        "mono_font": "Aporetic Serif Mono",
+        "serif_font": "TeX Gyre Schola",
+        "terminal_font_size": 12,
+        "colourscheme": "camellia",
+        "bar_show_battery": True,
+        "bar_show_backlight": True,
+        "profile_image": path.join(
+            environ["YZSHELL_DATA_DIR"], 
+            "assets/images/profile_image.jpg"
         ),
         "screenshot_dir": path.expanduser("~/pic/screenshots"),
         "recording_dir": path.expanduser("~/vid/recordings"),
         "music_dir": path.expanduser("~/mu"),
-        "wallpaper_dir": path.expanduser("~/.local/share/yzshell/assets/images/wallpapers")
+        "wallpaper_dir": path.join(
+            environ["YZSHELL_DATA_DIR"], 
+            "assets/images/wallpapers"
+        ),
+        "wallpaper_image": "dolphins-tile.png",
+        "wallpaper_mode": "tile",
+        "zen_profile": "yzshell",
+        "file_manager": "thunar",
+        "web_browser": "zen-browser",
+        "terminal": "alacritty",
+        "touchpad_scroll_factor": 0.15,
+        "oh_my_zsh_theme": "robbyrussell",
+        "papirus_folders_colour": "palebrown",
+        "weather_unit": "celsius",
+        "weather_location": "default",
+        "editor_cmd": "$TERM -e nvim"
     }
-    r = None
-    with open(environ["YZSHELL_DEFAULT_CONF_FILE"], "r") as f:
-        r = json.load(f)
-    for n in null_vals:
-        r[n] = null_vals[n]
-    return r
     # NOTE:
     # Commenting here instead of the file since json doesn't support comments 
     # lol
