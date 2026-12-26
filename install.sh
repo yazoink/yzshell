@@ -172,7 +172,7 @@ function main() {
                 ;;
             2) # intel legacy
                 deps+=(
-                    "mesa-amber"
+                    "mesa-amber" # FIX
                     "libva-intel-driver"
                     "intel-media-sdk"
                 )

@@ -18,7 +18,7 @@ def refresh_vars(config):
         python {path.join(environ["YZSHELL_EWW_SCRIPT_DIR"], "wallpapers.py")} --page=0 --directory='{config["wallpaper_dir"]}' &
         python {path.join(environ["YZSHELL_EWW_SCRIPT_DIR"], "schemes_background.py")} &
         python {path.join(environ["YZSHELL_EWW_SCRIPT_DIR"], "schemes.py")} --page=0 --polarity=dark --refresh &
-        bash {path.join(environ["YZSHELL_EWW_SCRIPT_DIR"], "get_os_version.sh")}
+        bash {path.join(environ["YZSHELL_EWW_SCRIPT_DIR"], "get_os_version.sh")} &
         eww poll weather_data
         eww update username="$(whoami)"
         eww update hostname="$(cat /etc/hostname)"
