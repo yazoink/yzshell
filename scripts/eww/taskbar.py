@@ -52,7 +52,13 @@ if __name__ == "__main__":
 
     clients = get_hyprctl("clients")
     if len(clients) < 1:
-        print("[]")
+        subprocess.run(
+            f"""
+            eww -c {environ["YZSHELL_BAR_DIR"]} \\
+                update windows="[]"
+            """,
+            shell=True,
+        )
         exit(0)
     active_win = get_hyprctl("activewindow")["address"]
     for c in clients:
