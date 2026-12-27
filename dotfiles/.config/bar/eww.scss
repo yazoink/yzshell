@@ -117,6 +117,8 @@ menuitem {
             font-weight: bold;
             padding: $padding;
         }
+        .volume scale highlight { background-color: $red; }
+        .backlight scale highlight { background-color: $yellow; }
     }
     .workspaces {
         padding: $padding;
