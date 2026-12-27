@@ -17,7 +17,7 @@ function open_all() {
     monitors=$(hyprctl monitors -j | jq '[.[] | .id]')
     #echo "${monitors[@]}"
     for m in "${monitors[@]}"; do
-        open_new "${m}"
+        open_new $m
     done
     if [[ "$(yzconf get bar_show_backlight)" == "true" ]]; then
         eww_cmd update show_backlight=true
@@ -30,12 +30,12 @@ function open_all() {
 }
 
 function open_new() {
-    monitor="${1}"
+    monitor=$1
     [[ -n "${monitor}" ]] \
         && monitor=$(hyprctl activeworkspace -j | jq -r '.monitor')
     eww_cmd open bar \
-        --id "bar-${monitor}" \
-        --screen "${monitor}"
+        --id "bar-"$monitor \
+        --screen $monitor
 }
 
 function close_bar() {
