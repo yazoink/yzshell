@@ -4,6 +4,7 @@
         :orientation "h"
         :space-evenly false
         :valign "fill"
+        :spacing 4
         (eventbox
             :class "collapsible-arrow"
             :onclick {collapsible_state 
@@ -18,7 +19,7 @@
             :duration "700ms"
             (box
                 :class "collapsible-content"
-                :spacing 8
+                :spacing 4
                 :space-evenly false
                 (volume)
                 (backlight)
@@ -35,8 +36,9 @@
         :spacing 8
         (eventbox
             :class "volume-icon"
-            :tooltip "Click to toggle mute"
+            :tooltip "Click to toggle mute, right click to open mixer"
             :onclick "amixer sset Master toggle; ${EWW_CMD} poll volume_icon &"
+            :onrightclick "$(yzconf get terminal) -e alsamixer & disown"
             (label :class "icon" :text volume_icon)
         )
         (scale

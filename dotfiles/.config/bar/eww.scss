@@ -108,10 +108,8 @@ menuitem {
     .collapsible {
         .collapsible-arrow {
             opacity: 0.4;
-            padding-left: $padding;
-            padding-right: $padding;
+            padding: $padding;
         }
-        .volume { margin-left: $padding; }
         .tray { min-width: 20px; }
         .volume, .backlight, .tray {
             border-radius: $rounding;

@@ -15,7 +15,6 @@ function do_cmd() {
 
 function open_all() {
     eww_cmd daemon
-    do_cmd "update_windows"
     if [[ "$(yzconf get bar_show_backlight)" == "true" ]]; then
         eww_cmd update show_backlight=true
     else
@@ -26,6 +25,7 @@ function open_all() {
         open_new "${m}"
     done
     do_cmd poll volume_icon
+    do_cmd "update_windows"
     do_cmd "update_workspaces"
 }
 
