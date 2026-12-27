@@ -4,6 +4,7 @@
         :orientation "h"
         :spacing 4
         :space-evenly true
+        :visible {windows == "[]" ? false : true}
         (for win in windows
             (button
                 :class "taskbar-button ${win.active ? "selected" : ""}"
