@@ -218,18 +218,11 @@ function configure_bar() {
     if [[ "${selection}" == *"Show backlight module"* ]]; then
         if ! $light_enabled; then
             yzconf set bar_show_backlight true
-            reload=true
         fi
     else
         if $light_enabled; then
             yzconf set bar_show_backlight false
-            reload=true
         fi
-    fi
-
-    if $reload; then
-        reconf
-        notice "Bar reconfigured!"
     fi
 }
 
