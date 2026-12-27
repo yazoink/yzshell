@@ -47,7 +47,7 @@ def init_widgets(config):
 
 def get_screen():
     return subprocess.run(
-        "hyprctl activewindow -j | jq -r '.monitor'", 
+        "hyprctl activeworkspace -j | jq -r '.monitor'", 
         shell=True, text=True, capture_output=True
     ).stdout.strip()
 
