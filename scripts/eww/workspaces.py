@@ -30,12 +30,16 @@ wspaces = sorted(
     key=lambda d: d["name"],
 )
 
-active_wspace = subprocess.run(
-    "hyprctl activeworkspace -j | jq -r '.name'",
-    shell=True,
-    text=True,
-    capture_output=True,
-).stdout.strip()
+active_wspace = None
+try:
+    active_wspace = subprocess.run(
+        "hyprctl activeworkspace -j | jq -r '.name'",
+        shell=True,
+        text=True,
+        capture_output=True,
+    ).stdout.strip()
+except:
+    active_wspace = wspaces[0]["name"]
 
 keep = [
     "name",
