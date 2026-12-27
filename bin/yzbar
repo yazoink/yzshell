@@ -15,7 +15,7 @@ function do_cmd() {
 
 function open_all() {
     monitors=$(hyprctl monitors -j | jq '[.[] | .id]')
-    echo "${monitors[@]}"
+    #echo "${monitors[@]}"
     for m in "${monitors[@]}"; do
         open_new "${m}"
     done
@@ -32,7 +32,7 @@ function open_all() {
 function open_new() {
     monitor="${1}"
     [[ -n "${monitor}" ]] \
-        && monitor=$(hyprctl activewindow -j | jq -r '.monitor')
+        && monitor=$(hyprctl activeworkspace -j | jq -r '.monitor')
     eww_cmd open bar \
         --id "bar-${monitor}" \
         --screen "${monitor}"
