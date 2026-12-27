@@ -92,8 +92,7 @@ changing any of the first three.
 
 ### Misc. notable options
 
-- Show/hide the battery/backlight modules on the bar: `bar_show_battery`,
-  `bar_show_backlight`.
+- Show/hide the backlight module on the bar: `bar_show_backlight`.
 - Profile image: `profile_image`.
 - Screenshot / screen recording directories: `screenshot_dir`, `recording_dir`.
 - Music directory for MPD: `music_dir`.
