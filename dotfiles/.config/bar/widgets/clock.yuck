@@ -1,7 +1,7 @@
 (defwidget clock []
     (button
         :class "module clock"
-        :onclick "yzwidgets toggle calendar"
+        :onclick "yzwidgets open calendar &"
         :tooltip "Open calendar"
         time
     )
