@@ -10,6 +10,19 @@ window#osd #container {
     padding: 16px 24px;
 }
 
-window#osd progress {
+progressbar,
+segmentedprogress, 
+trough {
+    min-height: 16px;
+    border-radius: 4px;
+}
+
+trough,
+segment {
+    background-color: #{{surface1}};
+}
+
+progress,
+segment.active {
     background-color: #{{accent}};
 }
