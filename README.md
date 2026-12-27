@@ -10,8 +10,8 @@ Run `yzbinds`, or press Super+B to view the keybinds.
 
 ## Showcase
 
-<img width="1366" height="768" alt="20261225_00:01:02" src="https://github.com/user-attachments/assets/2cc78402-c2af-4b5f-8b18-920c34c0be71" />
-<img width="1366" height="768" alt="20261225_00:02:21" src="https://github.com/user-attachments/assets/12bab1df-b994-45a3-aea5-13650c4116ad" />
+<img width="1366" height="768" alt="20261227_22:49:00" src="https://github.com/user-attachments/assets/41586e16-c78c-497c-b8c2-08712da80fc5" />
+<img width="1366" height="768" alt="20261227_23:05:25" src="https://github.com/user-attachments/assets/a7586fb9-8bc0-4f1a-a5dd-18bfe8b58df8" />
 
 ### Start Menu
 
@@ -27,9 +27,9 @@ https://github.com/user-attachments/assets/8f12eba6-c3d8-4633-8edc-7b0325386480
 
 ### Application Themes
 
-<img width="1366" height="768" alt="20261225_00:03:43" src="https://github.com/user-attachments/assets/c37bf93c-04d3-4a4b-bc04-058bedf684a8" />
-<img width="1366" height="768" alt="20261225_00:01:23" src="https://github.com/user-attachments/assets/2afc413f-4b2d-4012-a7e8-1b74e9e936ed" />
-<img width="1366" height="768" alt="20261225_00:04:18" src="https://github.com/user-attachments/assets/1ca04d38-a46a-419e-88b9-f04f0e96518e" />
+<img width="1366" height="768" alt="20261227_22:50:01" src="https://github.com/user-attachments/assets/7e3db9b8-1867-4dc0-b4e4-da0005aeafd6" />
+<img width="1366" height="768" alt="20261227_22:45:20" src="https://github.com/user-attachments/assets/94ee10d6-ed01-4cee-8b75-7451942c3b95" />
+<img width="1366" height="768" alt="20261227_23:02:51" src="https://github.com/user-attachments/assets/5e021b5d-08a9-405f-987a-480a08220b5c" />
 
 ### Lockscreen
 
@@ -39,11 +39,10 @@ https://github.com/user-attachments/assets/8f12eba6-c3d8-4633-8edc-7b0325386480
 
 - Window manager: Hyprland
 - Shell: Zsh
-- Widgets: EWW
+- Widgets & bar: EWW
 - Run launcher: Wofi
 - Notifications: Mako/SwayOSD
 - Lockscreen: Hyprlock
-- Bar: Waybar
 - IDE: VsCodium/Nvim
 - Browser: Zen
 
