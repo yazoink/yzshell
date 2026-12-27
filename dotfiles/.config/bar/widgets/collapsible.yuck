@@ -94,24 +94,13 @@
                 :tooltip "Battery: ${battery_value}% ${battery_charging ? "(charging)" : "(discharging)"}"
             )
             (label 
-                :class "icon charging-icon"
-                :text "" 
-                :visible battery_charging
+                :class "${battery_charging ? "icon charging-icon" : "charging-percent"}"
+                :text {battery_charging ? "" : battery_value}
                 :halign "center"
                 :hexpand true
                 :valign "center"
                 :vexpand true
                 :tooltip "Battery: ${battery_value}% ${battery_charging ? "(charging)" : "(discharging)"}"
-            )
-            (label
-                :class "charging-percent"
-                :visible {battery_charging ? false : true}
-                :halign "center"
-                :hexpand true
-                :valign "center"
-                :vexpand true
-                :tooltip "Battery: ${battery_value}% ${battery_charging ? "(charging)" : "(discharging)"}"
-                :text battery_value
             )
         )
         (box
