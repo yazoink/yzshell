@@ -10,7 +10,10 @@ import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk
 
-ICON_TITLE_REMAP = { "zen": "zen-browser" }
+ICON_TITLE_REMAP = { 
+    "zen": "zen-browser",
+    "thunar": "folder"
+}
 
 
 def get_hyprctl(cmd):
