@@ -86,6 +86,7 @@
         :class "battery"
         :space-evenly false
         :orientation "h"
+        :visible show_battery
         (overlay
             (progress
                 :value battery_value
