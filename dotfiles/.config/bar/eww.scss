@@ -119,6 +119,34 @@ menuitem {
         }
         //.volume scale highlight { background-color: $cyan; }
         .backlight scale highlight { background-color: $yellow; }
+        .battery {
+            margin-right: 4px;
+            .charging-icon { color: $background; }
+            .charging-percent {
+                color: $background;
+                font-weight: bold;
+                font-size: 13pt;
+            }
+            progressbar trough { 
+                min-height: 16px;
+                background-color: $surface1;
+                margin: 4px;
+                margin-right: 2px;
+                border-radius: $rounding;
+                min-width: 48px; 
+                min-height: 26px; 
+            }
+            progress { 
+                min-height: 26px;
+                border-radius: $rounding;
+                background-color: $green; 
+            }
+            .battery-end {
+                border-top-right-radius: $rounding;
+                border-bottom-right-radius: $rounding;
+                background-color: $surface1;
+            }
+        }
     }
     .workspaces {
         padding: $padding;

@@ -21,6 +21,7 @@
                 :class "collapsible-content"
                 :spacing 4
                 :space-evenly false
+                (battery)
                 (volume)
                 (backlight)
                 (systray :class "tray" :spacing 8 :icon-size 14)
@@ -76,6 +77,46 @@
             :vexpand true
             :tooltip "Brightness: ${backlight_value}%"
             :onchange "brightnessctl -s set {}"
+        )
+    )
+)
+
+(defwidget battery []
+    (box
+        :class "battery"
+        :space-evenly false
+        :orientation "h"
+        (overlay
+            (progress
+                :value battery_value
+                :valign "fill"
+            )
+            (label 
+                :class "icon charging-icon"
+                :text "" 
+                :visible battery_charging
+                :halign "center"
+                :hexpand true
+                :valign "center"
+                :vexpand true
+                :tooltip "Battery: ${battery_value}%"
+            )
+            (label
+                :class "charging-percent"
+                :visible {battery_charging ? false : true}
+                :halign "center"
+                :hexpand true
+                :valign "center"
+                :vexpand true
+                :text battery_value
+            )
+        )
+        (box
+            :class "battery-end"
+            :width 4
+            :height 14
+            :valign "center"
+            :vexpand true
         )
     )
 )

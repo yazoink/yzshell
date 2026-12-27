@@ -4,6 +4,15 @@
 (defvar collapsible_state false)
 (defvar volume_value 0)
 (defvar show_backlight true)
+(defvar show_battery true)
+(defvar battery_charging false)
+
+(defpoll battery_value
+    :interval "3s"
+    :initial 0
+    :run-while collapsible_state
+    `$YZSHELL_EWW_SCRIPT_DIR/battery.sh`
+)
 
 (defpoll backlight_value
     :interval "3s"
