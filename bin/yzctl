@@ -200,16 +200,10 @@ function configure_option() {
 
 function configure_bar() {
     o=(
-        "Show battery module"
         "Show backlight module"
     )
-    bat_enabled=false
     light_enabled=false
     enabled=","
-    if [ "$(yzconf get bar_show_battery)" == "true" ]; then
-        enabled+="Show battery module,"
-        bat_enabled=true
-    fi
     if [ "$(yzconf get bar_show_backlight)" == "true" ]; then
         enabled+="Show backlight module,"
         light_enabled=true
@@ -221,17 +215,6 @@ function configure_bar() {
         "${o[@]}")"
 
     reload=false
-    if [[ "${selection}" == *"Show battery module"* ]]; then
-        if ! $bat_enabled; then
-            yzconf set bar_show_battery true
-            reload=true
-        fi
-    else
-        if $bat_enabled; then
-            yzconf set bar_show_battery false
-            reload=true
-        fi
-    fi
     if [[ "${selection}" == *"Show backlight module"* ]]; then
         if ! $light_enabled; then
             yzconf set bar_show_backlight true

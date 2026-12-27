@@ -1,8 +1,0 @@
-{
-    "clock": {
-        "format": "{:%I:%M %p}",
-        "on-click": "yzwidgets open calendar",
-        "tooltip": true,
-        "tooltip-format": "Open calendar (Mod+Shift+C)"
-    }
-}

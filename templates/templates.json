@@ -19,7 +19,6 @@
     "kvantum.kvconfig.mustache": ".config/Kvantum/KvRecolour/KvRecolour.kvconfig",
     "kvantum.svg.mustache": ".config/Kvantum/KvRecolour/KvRecolour.svg",
     "mako.mustache": ".config/mako/config",
-    "waybar.css.mustache": ".config/waybar/colours.css",
     "wofi.css.mustache": ".config/wofi/style.css",
     "yazi.toml.mustache": ".config/yazi/theme.toml",
     "swayosd.css.mustache": ".config/swayosd/style.css",
@@ -40,8 +39,6 @@
     "cava.mustache": ".config/cava/config",
     "fontconfig.conf.mustache": ".config/fontconfig/fonts.conf",
     "gtkrc.mustache": ".gtkrc-2.0",
-    "waybar_quick_access.jsonc.mustache": ".config/waybar/modules/quick-access.jsonc",
-    "waybar.jsonc.mustache": ".config/waybar/config.jsonc",
     "newtcols.mustache": ".config/newtcols",
     "zen_userchrome.css.mustache": ".config/zen/yzshell/chrome/userChrome.css",
     "zen_usercontent.css.mustache": ".config/zen/yzshell/chrome/userContent.css"
