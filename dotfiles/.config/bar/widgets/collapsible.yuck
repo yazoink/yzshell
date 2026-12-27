@@ -1,0 +1,79 @@
+(defwidget collapsible []
+    (box
+        :class "collapsible"
+        :orientation "h"
+        :space-evenly false
+        :valign "fill"
+        (eventbox
+            :class "collapsible-arrow"
+            :onclick {collapsible_state 
+                ? "${EWW_CMD} update collapsible_state=false"
+                : "${EWW_CMD} poll volume_icon; ${EWW_CMD} update collapsible_state=true"
+            }
+            (label :text "" :class "icon")
+        )
+        (revealer
+            :reveal collapsible_state
+            :transition "slideleft"
+            :duration "700ms"
+            (box
+                :class "collapsible-content"
+                :spacing 8
+                :space-evenly false
+                (volume)
+                (backlight)
+                (systray :class "tray" :spacing 8 :icon-size 14)
+            )
+        )
+    )
+)
+
+(defwidget volume []
+    (box
+        :class "volume"
+        :space-evenly false
+        :spacing 8
+        (eventbox
+            :class "volume-icon"
+            :tooltip "Click to toggle mute"
+            :onclick "amixer sset Master toggle; ${EWW_CMD} poll volume_icon &"
+            (label :class "icon" :text volume_icon)
+        )
+        (scale
+            :class "volume-scale"
+            :value volume_value
+            :min 0
+            :max 100
+            :valign "center"
+            :orientation "h"
+            :vexpand true
+            :tooltip "Volume: ${volume_value}%"
+            :onchange "amixer sset Master {}%; ${EWW_CMD} poll volume_icon &"
+        )
+    )
+)
+
+(defwidget backlight []
+    (box
+        :class "backlight"
+        :space-evenly false
+        :spacing 8
+        :visible show_backlight
+        (label 
+            :class "icon" 
+            :text ""
+            :tooltip "Screen brightness"
+        )
+        (scale
+            :class "backlight-scale"
+            :value backlight_value
+            :min 0
+            :max 100
+            :valign "center"
+            :orientation "h"
+            :vexpand true
+            :tooltip "Brightness: ${backlight_value}%"
+            :onchange "brightnessctl -s set {}"
+        )
+    )
+)

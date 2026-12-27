@@ -1,0 +1,21 @@
+(defwidget taskbar []
+    (box
+        :class "module taskbar"
+        :orientation "h"
+        :spacing 4
+        :space-evenly true
+        (for win in windows
+            (button
+                :class "taskbar-button ${win.active ? "selected" : ""}"
+                :onclick `hyprctl dispatch \
+                    'hl.dsp.focus({ window = "address:${win.address}" })'`
+                :tooltip {win.title}
+                (image
+                    :class "taskbar-button-image"
+                    :icon {win.icon}
+                    :icon-size "large-toolbar"
+                )
+            )
+        )
+    )
+)

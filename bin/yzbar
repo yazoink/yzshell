@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+
+
+function eww_cmd() {
+    eww -c "${YZSHELL_BAR_DIR}" "${@}"
+}
+
+function do_cmd() {
+    case "${1}" in
+        "update_workspaces") $YZSHELL_EWW_SCRIPT_DIR/workspaces.py ;;
+        "update_windows") $YZSHELL_EWW_SCRIPT_DIR/taskbar.py ;;
+        "update_backlight") eww_cmd poll backlight_value ;;
+    esac
+}
+
+function open_all() {
+    eww_cmd daemon
+    do_cmd "update_windows"
+    if [[ "$(yzconf get bar_show_backlight)" == "true" ]]; then
+        eww_cmd update show_backlight=true
+    else
+        eww_cmd update show_backlight=false
+    fi
+    monitors=$(hyprctl monitors -j | jq '[.[] | .id]')
+    for m in "${monitors[@]}"; do
+        open_new "${m}"
+    done
+    do_cmd poll volume_icon
+    do_cmd "update_workspaces"
+}
+
+function open_new() {
+    monitor="${1}"
+    [[ -n "${monitor}" ]] \
+        && monitor=$(hyprctl activewindow -j | jq -r '.monitor')
+    eww_cmd open bar \
+        --id "bar-${monitor}" \
+        --screen "${monitor}"
+}
+
+function close_bar() {
+    monitor="${1}"
+    [[ -n "${monitor}" ]] \
+        && monitor=$(hyprctl activewindow -j | jq -r '.monitor')
+    eww_cmd close "bar-${monitor}"
+}
+
+function main() {
+    case "${1}" in
+        "open_new") open_new "${@:2}" ;;
+        "open") open_all ;;
+        "close") eww_cmd close-all ;;
+        "close_all") eww_cmd close-all; eww_cmd kill ;;
+        "cmd") do_cmd "${@:2}" ;;
+    esac
+}
+
+main "${@}"

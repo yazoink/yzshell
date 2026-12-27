@@ -1,0 +1,8 @@
+(defwidget menu_button []
+    (button
+        :class "module menu-button"
+        :onclick "yzwidgets toggle control_center"
+        :tooltip "Open menu"
+        (label :class "icon" :text "" :width 20)
+    )
+)

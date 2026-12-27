@@ -24,7 +24,7 @@ PROMPT_END="${COL_HLIGHT_1}>>${COL_RESET}"
 
 function main() {
     declare -A global_env_vars
-    deps=("networkmanager" "gum" "adw-gtk-theme" "alsa-utils" "bc" "blueman" "bluez" "bluez-utils" "brightnessctl" "cmake" "cpio" "curl" "dconf" "direnv" "eza" "ffmpegthumbnailer" "file-roller" "freetype2" "fzf" "gcc" "gnome-keyring" "grim" "gsettings-desktop-schemas" "gvfs" "gvfs-gphoto2" "gvfs-mtp" "gvfs-smb" "htop" "jq" "kvantum" "kvantum-qt5" "libgsf" "libnotify" "lm_sensors" "mako" "man-db" "mate-polkit" "meson" "mpc" "mpd" "ncmpcpp" "network-manager-applet" "ntfsprogs" "nvim" "otf-font-awesome" "papirus-icon-theme" "pbzip2" "pigz" "pkgconf" "playerctl" "polkit" "poppler-glib" "psmisc" "python-gobject" "python-pillow" "python-requests" "python-yaml" "p7zip" "qt5-wayland" "qt5ct" "qt6-wayland" "qt6ct" "slurp" "stow" "swaybg" "swayosd" "tex-gyre-fonts" "ttf-nerd-fonts-symbols" "tumbler" "udiskie" "udisks2" "vim" "waybar" "wdisplays" "webp-pixbuf-loader" "wget" "wlr-randr" "wl-clipboard" "wofi" "xdg-desktop-portal-gtk" "xdg-desktop-portal-wlr" "xdg-utils" "xorg-xwayland" "xz" "yazi" "neovim" "python-isort" "python-black" "prettier" "shfmt" "yamllint" "yamlfmt" "uncrustify" "typstyle" "stylua" "greetd" "noto-fonts-emoji" "noto-fonts-extra" "wf-recorder" "thunar" "thunar-archive-plugin" "thunar-media-tags-plugin" "thunar-shares-plugin" "alacritty" "pipewire" "wireplumber" "pipewire-pulse" "pipewire-alsa" "pipewire-jack" "alsa-utils")
+    deps=("cbatticon" "networkmanager" "gum" "adw-gtk-theme" "alsa-utils" "bc" "blueman" "bluez" "bluez-utils" "brightnessctl" "cmake" "cpio" "curl" "dconf" "direnv" "eza" "ffmpegthumbnailer" "file-roller" "freetype2" "fzf" "gcc" "gnome-keyring" "grim" "gsettings-desktop-schemas" "gvfs" "gvfs-gphoto2" "gvfs-mtp" "gvfs-smb" "htop" "jq" "kvantum" "kvantum-qt5" "libgsf" "libnotify" "lm_sensors" "mako" "man-db" "mate-polkit" "meson" "mpc" "mpd" "ncmpcpp" "network-manager-applet" "ntfsprogs" "nvim" "otf-font-awesome" "papirus-icon-theme" "pbzip2" "pigz" "pkgconf" "playerctl" "polkit" "poppler-glib" "psmisc" "python-gobject" "python-pillow" "python-requests" "python-yaml" "p7zip" "qt5-wayland" "qt5ct" "qt6-wayland" "qt6ct" "slurp" "stow" "swaybg" "swayosd" "tex-gyre-fonts" "ttf-nerd-fonts-symbols" "tumbler" "udiskie" "udisks2" "vim" "waybar" "wdisplays" "webp-pixbuf-loader" "wget" "wlr-randr" "wl-clipboard" "wofi" "xdg-desktop-portal-gtk" "xdg-desktop-portal-wlr" "xdg-utils" "xorg-xwayland" "xz" "yazi" "neovim" "python-isort" "python-black" "prettier" "shfmt" "yamllint" "yamlfmt" "uncrustify" "typstyle" "stylua" "greetd" "noto-fonts-emoji" "noto-fonts-extra" "wf-recorder" "thunar" "thunar-archive-plugin" "thunar-media-tags-plugin" "thunar-shares-plugin" "alacritty" "pipewire" "wireplumber" "pipewire-pulse" "pipewire-alsa" "pipewire-jack" "alsa-utils")
     aur_deps=("gtk-nocsd" "python-chevron" "eww-git" "papirus-folders" "poweralertd" "ttf-gabarito-git" "ttf-aporetic" "breezex-cursor-theme" "wayland-pipewire-idle-inhibit" "ttf-twemoji-color" "ananicy-cpp" "irqbalance" "memavaild" "nohang" "preload" "prelockd" "uresourced" "hyprland-git" "hypridle-git" "hyprlock-git" "hyprpicker-git" "hyprqt6engine-git" "xdg-desktop-portal-hyprland-git" "hyprwayland-scanner-git" "hyprtoolkit-lua-git" "hyprland-protocols-git" "zen-browser-bin")
     opt_deps=(
         "android-tools"
@@ -123,6 +123,7 @@ function main() {
         "yzshot"
         "yzctl"
         "yzbinds"
+        "yzbar"
         "base16-to-yzshell-scheme"
         "base16-to-yzshell-template"
     )
@@ -346,6 +347,7 @@ export YZSHELL_STOW_DIR=${HOME}/.dotfiles
 export YZSHELL_CONF_DIR=${HOME}/.config/yzshell
 export YZSHELL_CONF_FILE=${HOME}/.config/yzshell/config.json
 export YZSHELL_EWW_DIR=${HOME}/.config/eww
+export YZSHELL_BAR_DIR=${HOME}/.config/bar
 export YZSHELL_SCRIPT_DIR=${HOME}/.local/share/yzshell/scripts
 export YZSHELL_EWW_SCRIPT_DIR=${HOME}/.local/share/yzshell/scripts/eww
 export YZSHELL_COLOURS_DIR=${HOME}/.local/share/yzshell/colourschemes

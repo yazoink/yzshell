@@ -46,3 +46,11 @@ hl.on("window.update_state", function(w, s)
     	hl.dispatch(hl.dsp.window.center({ window = w }))
 	end
 end)
+
+hl.on("workspace.active", function()
+	hl.exec_cmd("yzbar cmd update_workspaces")
+end)
+
+hl.on("window.active", function()
+	hl.exec_cmd("yzbar cmd update_windows")
+end)

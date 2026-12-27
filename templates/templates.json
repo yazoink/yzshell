@@ -1,5 +1,8 @@
 {
-    "eww.scss.mustache": ".config/eww/scss/_colours.scss",
+    "eww.scss.mustache": [
+        ".config/eww/scss/_colours.scss",
+        ".config/bar/colours.scss"
+    ],
     "foot.ini.mustache": ".config/foot/foot.ini",
     "gtk.css.mustache": [
         ".config/gtk-3.0/gtk.css",

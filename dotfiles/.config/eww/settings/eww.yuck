@@ -95,7 +95,7 @@
       :selected settings_menu_item
       :class "settings-content"
       :same-size false
-      :transition stack_transition
+      :transition "slidedown"
       (wallpaper)
       (colourschemes)
       (font_settings)

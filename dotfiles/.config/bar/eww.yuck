@@ -1,0 +1,63 @@
+(include "vars.yuck")
+(include "widgets/menu.yuck")
+(include "widgets/workspaces.yuck")
+(include "widgets/taskbar.yuck")
+(include "widgets/collapsible.yuck")
+(include "widgets/clock.yuck")
+
+; todo: battery, backlight, volume, tray, taskbar drag(?), minimize(?), transitions
+
+(defwindow bar
+    :monitor 0
+    :geometry (geometry
+        :anchor "bottom center"
+        :width "100%"
+        :x "0%"
+        :y "0%"
+        ;:height "51px"
+    )
+    :stacking "fg"
+    :exclusive true
+    (centerbox
+        :class "bar"
+        :orientation "h"
+        (bar_modules_left)
+        (bar_modules_center)
+        (bar_modules_right)
+    )
+)
+
+(defwidget bar_modules_left []
+    (box
+        :orientation "h"
+        :space-evenly false
+        :spacing 8
+        :halign "start"
+        :hexpand true
+        (menu_button)
+        (workspaces)
+    )
+)
+
+(defwidget bar_modules_center []
+    (box
+        :orientation "h"
+        :space-evenly false
+        :spacing 8
+        :halign "center"
+        :hexpand true
+        (taskbar)
+    )
+)
+
+(defwidget bar_modules_right []
+    (box
+        :orientation "h"
+        :space-evenly false
+        :spacing 8
+        :halign "end"
+        :hexpand true
+        (collapsible)
+        (clock)
+    )
+)

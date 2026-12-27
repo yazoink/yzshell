@@ -1,0 +1,148 @@
+* { all: unset; }
+
+@import "colours.scss";
+
+$padding: 8px;
+$rounding: 8px;
+
+@keyframes expandWorkspace {
+  from {
+    min-width: 16px;
+  }
+  to {
+    min-width: 32px;
+  }
+}
+
+@keyframes contractWorkspace {
+  from {
+    min-width: 32px;
+  }
+  to {
+    min-width: 16px;
+  }
+}
+
+tooltip {
+    padding: $padding;
+    border-radius: $rounding;
+    background: $background;
+    border: 1px solid $border;
+    font-family: "sans";
+    font-size: 11pt;
+    color: $foreground;
+}
+
+menu {
+    color: $foreground;
+    background-color: $background;
+    padding: $padding;
+    border-radius: $rounding * 2;
+    border: 1px solid $surface1;
+    font-family: "sans";
+    font-size: 11pt;
+    color: $foreground;
+    font-weight: normal;
+}
+
+menuitem {
+    padding: $padding * 0.75;
+    border-radius: $rounding;
+    color: $foreground;
+    font-weight: normal;
+    separator {
+        background-color: $border;
+        min-height: 1px;
+        margin: $padding / 2;
+    }
+    arrow.left, arrow.right {
+        color: $foreground;
+        opacity: 0.3;
+    }
+    &:hover {
+        background-color: $surface1;
+    }
+    &:disabled {
+        opacity: 0.3;
+        &:hover { background-color: transparent; }
+    }
+}
+
+.bar {
+    font-family: "sans";
+    font-size: 11pt;
+    color: $foreground;
+    background-color: $background;
+    padding: $padding;
+    border-top: 1px solid $border;
+    button {
+        padding: $padding;
+        background-color: $surface1;
+        border-radius: $rounding;
+        font-weight: bold;
+        &:hover { background-color: $surface2; }
+        &.selected { 
+            color: $background;
+            background-color: $accent;
+        }
+    }
+    scale {
+        trough {
+            min-height: 16px;
+            min-width: 50px;
+            background-color: $surface2;
+            border-radius: $rounding / 2;
+            highlight { 
+                border-radius: $rounding / 2;
+                background-color: $accent; 
+            }
+        }
+    }
+    .icon {
+        font-family: "Font Awesome 7 Free";
+        font-weight: bold;
+        font-size: 11pt;
+    }
+    .menu-button .icon { color: $accent; }
+    .taskbar-button { padding: 4px 5px; }
+    .collapsible {
+        .collapsible-arrow {
+            opacity: 0.4;
+            padding-left: $padding;
+            padding-right: $padding;
+        }
+        .volume { margin-left: $padding; }
+        .tray { min-width: 20px; }
+        .volume, .backlight, .tray {
+            border-radius: $rounding;
+            background-color: $surface1;
+            font-weight: bold;
+            padding: $padding;
+        }
+    }
+    .workspaces {
+        padding: $padding;
+        background-color: $surface1;
+        border-radius: $rounding;
+        font-weight: bold;
+        .workspace { 
+            min-width: 16px;
+            padding: 0;
+            border-radius: $rounding / 2;
+            background-color: $surface2;
+            animation-name: contractWorkspace;
+            animation-duration: 0.2s;
+            animation-timing-function: steps(6);
+            animation-direction: alternate;
+            &:hover { background-color: $surface3; }
+            &.selected { 
+                min-width: 32px;
+                background-color: $accent; 
+                animation-name: expandWorkspace;
+                animation-duration: 0.2s;
+                animation-timing-function: steps(6);
+                animation-direction: alternate;
+            }
+        }
+    }
+}

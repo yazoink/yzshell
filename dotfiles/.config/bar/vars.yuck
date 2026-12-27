@@ -1,0 +1,26 @@
+(defvar show_workspaces false)
+(defvar workspace_data "[]")
+(defvar windows "[]")
+(defvar collapsible_state false)
+(defvar volume_value 0)
+(defvar show_backlight true)
+
+(defpoll backlight_value
+    :interval "3s"
+    :initial 0
+    :run-while collapsible_state
+    "brightnessctl get"
+)
+
+(defpoll volume_icon
+    :interval "3s"
+    :initial ""
+    :run-while collapsible_state
+    `$YZSHELL_EWW_SCRIPT_DIR/volume.sh update`
+)
+
+(defpoll time
+    :interval "30s"
+    :initial ""
+    `date '+%I:%M %p'`
+)

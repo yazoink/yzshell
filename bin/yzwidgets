@@ -46,14 +46,10 @@ def init_widgets(config):
 
 
 def get_screen():
-    monitors = json.loads(
-        subprocess.run(
-            "hyprctl monitors -j", shell=True, text=True, capture_output=True
-        ).stdout.strip()
-    )
-    for m in monitors:
-        if m["focused"] == True:
-            return str(m["id"])
+    return subprocess.run(
+        "hyprctl activewindow -j | jq -r '.monitor'", 
+        shell=True, text=True, capture_output=True
+    ).stdout.strip()
 
 
 def open_control_center(screen, config):

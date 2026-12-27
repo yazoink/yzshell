@@ -1,0 +1,28 @@
+(defwidget workspaces []
+    (revealer
+        :transition "slideright"
+        :reveal show_workspaces
+        (box
+            :class "module workspaces"
+            :spacing 8
+            :space-evenly false
+            :orientation "h"
+            :valign "fill"
+            (for w in workspace_data
+                (button
+                    :onclick `hyprctl dispatch \
+                        'hl.dsp.focus({ workspace = ${w.name} })'`
+                    :class "workspace ${w.active ? "selected" : ""}"
+                    :tooltip "Workspace ${w.name}, monitor ${w.monitor}"
+                    :valign "center"
+                    :vexpand true
+                    (box
+                        :orientation "h"
+                        :space-evenly true
+                        :height 16
+                    )
+                )
+            )
+        )
+    )
+)

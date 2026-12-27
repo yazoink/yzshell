@@ -6,9 +6,9 @@
         :class "outer-box bar-settings"
         :halign "fill"
         :valign "end"
-        :vexpand true
+        ;:vexpand true
         :width 400
-        (heading :size "large" :text "Bar Modules")
+        (heading :size "large" :text "Bar")
         ;(box
         ;    :orientation "h"
         ;    :space-evenly false
@@ -29,17 +29,17 @@
             :orientation "v"
             ;:spacing 8
             :space-evenly false
-            (box
-                :orientation "h"
-                :spacing 8
-                :space-evenly false
-                (checkbox 
-                    :checked bar_show_battery
-                    :onchecked "$YZSHELL_EWW_SCRIPT_DIR/bar_settings.sh battery true &"
-                    :onunchecked "$YZSHELL_EWW_SCRIPT_DIR/bar_settings.sh battery false &"
-                )
-                (label :text "Enable battery module")
-            )
+            ;(box
+            ;    :orientation "h"
+            ;    :spacing 8
+            ;    :space-evenly false
+            ;    (checkbox 
+            ;        :checked bar_show_battery
+            ;        :onchecked "$YZSHELL_EWW_SCRIPT_DIR/bar_settings.sh battery true &"
+            ;        :onunchecked "$YZSHELL_EWW_SCRIPT_DIR/bar_settings.sh battery false &"
+            ;    )
+            ;    (label :text "Enable battery module")
+            ;)
             (box
                 :orientation "h"
                 :spacing 8

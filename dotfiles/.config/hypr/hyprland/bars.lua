@@ -8,7 +8,7 @@ local unfocused_btn = ht.color(surface2)
 local bg = ht.color(background)
 local fg = ht.color(foreground)
 
-local bar_height = 44
+local bar_height = 40
 
 local function fill()
 	return ht.dynamic_size(ht.HT_SIZE_PERCENT, ht.HT_SIZE_PERCENT, 1, 1)
@@ -35,7 +35,7 @@ end
 local function filler()
 	return ht.RectangleBuilder.begin()
 		:color(bg)
-		:size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, 7, 0))
+		:size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, 5, 0))
 		:rounding(100)
 		:commence()
 end

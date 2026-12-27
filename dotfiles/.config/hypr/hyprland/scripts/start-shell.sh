@@ -8,4 +8,5 @@ poweralertd &
 udiskie &
 hypridle &
 wayland-pipewire-idle-inhibit &
+[[ "$(ls /sys/class/power_supply)" != "" ]] && cbatticon &
 /usr/lib/mate-polkit/polkit-mate-authentication-agent-1 &

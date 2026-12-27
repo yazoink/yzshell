@@ -1,24 +1,17 @@
 #!/usr/bin/env bash
 
-BAR_LOG_FILE="/tmp/waybar.log"
 EWW_LOG_FILE="/tmp/eww.log"
 OSD_LOG_FILE="/tmp/swayosd.log"
 
 function kill_yzshell() {
-    killall waybar
+    #killall waybar
     killall swayosd-server
     [ "$1" != "--no-wallpaper" ] && killall swaybg
     killall eww
 }
 
-function launch_waybar() {
-    exec waybar >$BAR_LOG_FILE 2>&1 &
-    disown
-    echo ">> Bar logs: ${BAR_LOG_FILE}"
-}
-
 function launch_widgets() {
-    exec yzwidgets init >$EWW_LOG_FILE 2>&1 &
+    (yzbar open; yzwidgets init) >$EWW_LOG_FILE 2>&1 &
     disown
     echo ">> Widget logs: ${EWW_LOG_FILE}"
 }
@@ -36,16 +29,14 @@ function launch_wallpaper() {
 
 function launch_yzshell() {
     [ "$1" != "--no-wallpaper" ] && launch_wallpaper
-    launch_waybar
-    launch_widgets
     launch_osd
     makoctl reload
+    launch_widgets
     # python "${YZSHELL_SCRIPT_DIR}/remind.py" &
 }
 
 function get_logs() {
     case "$1" in
-        "bar") tail -f $BAR_LOG_FILE ;;
         "widgets") tail -f $EWW_LOG_FILE ;;
         "osd") tail -f $OSD_LOG_FILE ;;
         *)
@@ -96,7 +87,6 @@ function help() {
     Options:
         logs <COMPONENT>: view logs for yzshell component
             Components:
-                bar
                 widgets
                 osd
         cmd <COMMAND>: IPC commands
@@ -107,13 +97,11 @@ function help() {
         run <COMMAND>: run command with yzshell environment variables
         launch [COMPONENT] (default): launch shell
             Components:
-                bar
                 widgets
                 osd
                 wallpaper
         kill [COMPONENT]: kill shell
             Components:
-                bar
                 widgets
                 osd
                 wallpaper
@@ -138,7 +126,6 @@ function main() {
             ;;
         "kill")
             case "${2}" in
-                "bar") killall waybar ;;
                 "osd") killall swayosd-server ;;
                 "widgets") killall eww ;;
                 "wallpaper") killall swaybg ;;
@@ -147,10 +134,6 @@ function main() {
             ;;
         "reload")
             case "${2}" in
-                "bar")
-                    killall waybar
-                    launch_waybar
-                    ;;
                 "osd")
                     killall swayosd-server
                     launch_osd
@@ -178,7 +161,7 @@ function main() {
             ;;
         "logs") get_logs "$2" ;;
         "cmd") yzshell_cmd "$2" ;;
-        "bar" | "osd" | "widgets" | "wallpaper" | "launch")
+        "osd" | "widgets" | "wallpaper" | "launch")
             arg2=""
             if [ "${1}" == "launch" ]; then
                 arg2="${2}"
@@ -186,7 +169,6 @@ function main() {
                 arg2="${1}"
             fi
             case "${arg2}" in
-                "bar") launch_waybar ;;
                 "widgets") launch_widgets ;;
                 "osd") launch_osd ;;
                 "wallpaper") launch_wallpaper ;;
