@@ -3,6 +3,7 @@
 import json
 import subprocess
 from os import environ
+from sys import exit
 
 
 def get_screen():
@@ -54,10 +55,15 @@ for i in range(0, len(wspaces)):
         if key not in keep:
             wspaces[i].pop(key)
 
-show_wspaces = "true"
-
 if len(wspaces) < 2:
-    show_wspaces = "false"
+    subprocess.run(
+        """
+        eww -c {environ["YZSHELL_BAR_DIR"]} \\
+            update show_workspaces=false
+        """,
+        shell=True
+    )
+    exit(0)
 
 #print("wspaces: " + str(len(wspaces)))
 
@@ -66,7 +72,7 @@ subprocess.run(
     eww -c {environ["YZSHELL_BAR_DIR"]} \\
         update workspace_data="{json.dumps(wspaces).replace("\"", "\\\"")}"
     eww -c {environ["YZSHELL_BAR_DIR"]} \\
-        update show_workspaces={show_wspaces}
+        update show_workspaces=true
     """,
     shell=True,
 )
