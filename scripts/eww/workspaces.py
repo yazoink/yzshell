@@ -57,7 +57,7 @@ for i in range(0, len(wspaces)):
 
 if len(wspaces) < 2:
     subprocess.run(
-        """
+        f"""
         eww -c {environ["YZSHELL_BAR_DIR"]} \\
             update show_workspaces=false
         """,
