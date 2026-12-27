@@ -10,13 +10,13 @@ $rounding: 8px;
     min-width: 16px;
   }
   to {
-    min-width: 32px;
+    min-width: 50px;
   }
 }
 
 @keyframes contractWorkspace {
   from {
-    min-width: 32px;
+    min-width: 50px;
   }
   to {
     min-width: 16px;
@@ -134,7 +134,7 @@ menuitem {
             animation-direction: alternate;
             &:hover { background-color: $surface3; }
             &.selected { 
-                min-width: 32px;
+                min-width: 50px;
                 background-color: $accent; 
                 animation-name: expandWorkspace;
                 animation-duration: 0.2s;
