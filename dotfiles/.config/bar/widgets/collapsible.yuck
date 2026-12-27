@@ -91,6 +91,7 @@
             (progress
                 :value battery_value
                 :valign "fill"
+                :tooltip "Battery: ${battery_value}% ${battery_charging ? "(charging)" : "(discharging)"}"
             )
             (label 
                 :class "icon charging-icon"
@@ -100,7 +101,7 @@
                 :hexpand true
                 :valign "center"
                 :vexpand true
-                :tooltip "Battery: ${battery_value}%"
+                :tooltip "Battery: ${battery_value}% ${battery_charging ? "(charging)" : "(discharging)"}"
             )
             (label
                 :class "charging-percent"
@@ -109,6 +110,7 @@
                 :hexpand true
                 :valign "center"
                 :vexpand true
+                :tooltip "Battery: ${battery_value}% ${battery_charging ? "(charging)" : "(discharging)"}"
                 :text battery_value
             )
         )

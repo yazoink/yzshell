@@ -129,22 +129,22 @@ menuitem {
             }
             progressbar trough { 
                 min-height: 16px;
-                background-color: $surface1;
+                background-color: $surface2;
                 margin: 4px;
                 margin-right: 2px;
-                border-radius: $rounding;
+                border-radius: $rounding * 0.75;
                 min-width: 48px; 
                 min-height: 26px; 
             }
             progress { 
                 min-height: 26px;
-                border-radius: $rounding;
+                border-radius: $rounding * 0.75;
                 background-color: $green; 
             }
             .battery-end {
                 border-top-right-radius: $rounding;
                 border-bottom-right-radius: $rounding;
-                background-color: $surface1;
+                background-color: $surface2;
             }
         }
     }
