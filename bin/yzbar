@@ -10,6 +10,7 @@ function do_cmd() {
         "update_workspaces") $YZSHELL_EWW_SCRIPT_DIR/workspaces.py ;;
         "update_windows") $YZSHELL_EWW_SCRIPT_DIR/taskbar.py ;;
         "update_backlight") eww_cmd poll backlight_value ;;
+        "update_volume") eww_cmd poll volume_icon ;;
     esac
 }
 
