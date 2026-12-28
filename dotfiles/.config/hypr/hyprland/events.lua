@@ -29,11 +29,11 @@ hl.on("window.fullscreen", function(w)
 end)
 
 hl.on("monitor.added", function(m)
-	hl.exec_cmd("yzbar open " .. tostring(m.id))
+	hl.exec_cmd("yzbar open " .. tostring(m.name))
 end)
 
 hl.on("monitor.removed", function(m)
-	hl.exec_cmd("yzbar close " .. tostring(m.id))
+	hl.exec_cmd("yzbar close " .. tostring(m.name))
 end)
 
 -- reset submap on reload
