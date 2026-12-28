@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 EWW_LOG_FILE="/tmp/eww.log"
+BAR_LOG_FILE="/tmp/bar.log"
 OSD_LOG_FILE="/tmp/swayosd.log"
 
 function kill_yzshell() {
@@ -11,14 +12,22 @@ function kill_yzshell() {
 }
 
 function launch_widgets() {
-    (yzbar open; yzwidgets init) >$EWW_LOG_FILE 2>&1 &
-    disown
+    exec yzwidgets init > "${EWW_LOG_FILE}" 2>&1 & disown
     echo ">> Widget logs: ${EWW_LOG_FILE}"
 }
 
+function kill_eww() {
+    eww -c "${1}" close-all
+    eww -c "${1}" kill
+}
+
+function launch_bar() {
+    exec yzbar open > "${BAR_LOG_FILE}" 2>&1 & disown
+    echo ">> Bar logs: ${BAR_LOG_FILE}"
+}
+
 function launch_osd() {
-    exec swayosd-server >$OSD_LOG_FILE 2>&1 &
-    disown
+    exec swayosd-server > "${OSD_LOG_FILE}" 2>&1 & disown
     echo ">> OSD logs: ${OSD_LOG_FILE}"
 }
 
@@ -31,14 +40,16 @@ function launch_yzshell() {
     [ "$1" != "--no-wallpaper" ] && launch_wallpaper
     launch_osd
     makoctl reload
+    launch_bar
     launch_widgets
     # python "${YZSHELL_SCRIPT_DIR}/remind.py" &
 }
 
 function get_logs() {
     case "$1" in
-        "widgets") tail -f $EWW_LOG_FILE ;;
-        "osd") tail -f $OSD_LOG_FILE ;;
+        "widgets") tail -f "${EWW_LOG_FILE}" ;;
+        "bar") tail -f "${BAR_LOG_FILE}" ;;
+        "osd") tail -f "${OSD_LOG_FILE}" ;;
         *)
             echo "Error: invalid argument to 'yzshell logs': ${1}"
             exit 1
@@ -87,6 +98,7 @@ function help() {
     Options:
         logs <COMPONENT>: view logs for yzshell component
             Components:
+                bar
                 widgets
                 osd
         cmd <COMMAND>: IPC commands
@@ -97,11 +109,13 @@ function help() {
         run <COMMAND>: run command with yzshell environment variables
         launch [COMPONENT] (default): launch shell
             Components:
+                bar
                 widgets
                 osd
                 wallpaper
         kill [COMPONENT]: kill shell
             Components:
+                bar
                 widgets
                 osd
                 wallpaper
@@ -119,15 +133,16 @@ function help() {
 function main() {
     case "$1" in
         "") launch_yzshell ;;
-        "env") cat $YZSHELL_ENV_FILE ;;
+        "env") cat "${YZSHELL_ENV_FILE}" ;;
         "run")
-            source $YZSHELL_ENV_FILE
+            source "${YZSHELL_ENV_FILE}"
             bash -c "${@:2}"
             ;;
         "kill")
             case "${2}" in
                 "osd") killall swayosd-server ;;
-                "widgets") killall eww ;;
+                "widgets") kill_eww ~/.config/eww ;;
+                "bar") kill_eww "${YZSHELL_BAR_DIR}" ;;
                 "wallpaper") killall swaybg ;;
                 *) kill_yzshell ;;
             esac
@@ -139,7 +154,11 @@ function main() {
                     launch_osd
                     ;;
                 "widgets")
-                    killall eww
+                    kill_eww ~/.config/eww
+                    launch_widgets
+                    ;;
+                "bar")
+                    kill_eww ~/.config/eww
                     launch_widgets
                     ;;
                 "wallpaper")
@@ -161,7 +180,7 @@ function main() {
             ;;
         "logs") get_logs "$2" ;;
         "cmd") yzshell_cmd "$2" ;;
-        "osd" | "widgets" | "wallpaper" | "launch")
+        "osd" | "widgets" | "wallpaper" | "launch" | "bar")
             arg2=""
             if [ "${1}" == "launch" ]; then
                 arg2="${2}"
@@ -172,6 +191,7 @@ function main() {
                 "widgets") launch_widgets ;;
                 "osd") launch_osd ;;
                 "wallpaper") launch_wallpaper ;;
+                "bar") launch_bar ;;
                 *) launch_yzshell ;;
             esac
             ;;
