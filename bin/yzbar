@@ -2,11 +2,8 @@
 
 import json
 import subprocess
-from sys import argv, path, exit
+from sys import argv, exit
 from os import environ
-
-path.append(environ["YZSHELL_PYTHON_LIB_DIR"])
-from configutils import get_config
 
 
 def get_monitors():
@@ -54,14 +51,7 @@ def open_all():
     ])
     for m in monitors:
         open_single(m)
-    show_backlight = "false"
-    if get_config()["bar_show_backlight"] == True:
-        show_backlight = "true"
-    subprocess.run(
-        f"""eww -c "{environ["YZSHELL_BAR_DIR"]}" \
-            update show_backlight={show_backlight}""", 
-        shell=True
-    )
+    #do_cmd("update_backlight")
     do_cmd("update_volume")
     do_cmd("update_workspaces")
     do_cmd("update_windows")

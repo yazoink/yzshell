@@ -19,7 +19,7 @@
     :interval "3s"
     :initial 0
     :run-while collapsible_state
-    "brightnessctl get"
+    "$YZSHELL_EWW_SCRIPT_DIR/backlight.sh"
 )
 
 (defpoll volume_icon
