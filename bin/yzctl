@@ -11,7 +11,6 @@ Flags:
     opts=(
         "Change colourscheme"
         "Configure wallpaper"
-        "Configure bar"
         "Configure fonts"
         "Set profile image"
         "View full config"
@@ -26,7 +25,6 @@ Flags:
         case "${selected}" in
             "Change colourscheme") change_colourscheme ;;
             "Configure wallpaper") configure_wallpaper ;;
-            "Configure bar") configure_bar ;;
             "Configure fonts") configure_fonts ;;
             "Set profile image") set_profile_image ;;
             "View full config") gum pager "$(yzconf get | jq)" ;;
@@ -194,33 +192,6 @@ function configure_option() {
             yzconf set "${opt}" "${val}"
             reconf
             notice "Set configuration option '${opt}' to '${val}'!"
-        fi
-    fi
-}
-
-function configure_bar() {
-    o=(
-        "Show backlight module"
-    )
-    light_enabled=false
-    enabled=","
-    if [ "$(yzconf get bar_show_backlight)" == "true" ]; then
-        enabled+="Show backlight module,"
-        light_enabled=true
-    fi
-    selection="$(gum choose \
-        --no-limit \
-        --selected "${enabled}" \
-        --header "Configure bar..." \
-        "${o[@]}")"
-
-    if [[ "${selection}" == *"Show backlight module"* ]]; then
-        if ! $light_enabled; then
-            yzconf set bar_show_backlight true
-        fi
-    else
-        if $light_enabled; then
-            yzconf set bar_show_backlight false
         fi
     fi
 }
