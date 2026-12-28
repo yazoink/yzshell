@@ -7,7 +7,7 @@
         :visible {windows == "[]" ? false : true}
         (for win in windows
             (button
-                :class "taskbar-button ${win.active ? "selected" : ""}"
+                :class "taskbar-button ${win.index == active_window ? "selected" : ""}"
                 :onclick `hyprctl dispatch \
                     'hl.dsp.focus({ window = "address:${win.address}" })'`
                 :tooltip {win.title}

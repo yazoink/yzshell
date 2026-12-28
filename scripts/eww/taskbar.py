@@ -63,20 +63,29 @@ if __name__ == "__main__":
             shell=True,
         )
         exit(0)
-    active_win = get_hyprctl("activewindow")["address"]
+
+    active_win_index = -1
+    try:
+        active_win_addr = get_hyprctl("activewindow")["address"]
+    except:
+        active_win_addr = None
+
+    i = 0
     for c in clients:
-        active = False
-        if c["address"] == active_win:
-            active = True
+        if c["address"] == active_win_addr:
+            active_win_index = i
         data.append({
+            "index": i,
             "title": c["title"],
             "icon": validate_icon_name(c["initialClass"]),
             "address": c["address"],
-            "active": active
         })
+        i += 1
 
     subprocess.run(
         f"""
+        eww -c {environ["YZSHELL_BAR_DIR"]} \\
+            update active_window={active_win_index}
         eww -c {environ["YZSHELL_BAR_DIR"]} \\
             update windows="{json.dumps(data).replace("\"", "\\\"")}"
         """,
