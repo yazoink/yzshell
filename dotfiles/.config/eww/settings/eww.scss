@@ -13,6 +13,7 @@
   border-radius: $outer-radius;
   background: $background;
   border: 1px solid $border;
+  //.horizontal-separator { border-color: transparent; }
   button { padding: $padding; }
   .next-prev-buttons button { margin: $padding; }
   .wp-box .next-prev-buttons button, 
@@ -26,7 +27,7 @@
     border-radius: $inner-radius;
     scrollbar { 
       margin: $padding * 1.5 $padding / 2; 
-      margin-left: $padding;
+      margin-left: $padding * 0.75;
     }
     //scrollbar, scrollbar trough, scrollbar slider { border-radius: $inner-radius; }
     margin-top: 59px;
@@ -38,7 +39,7 @@
       //padding-top: $padding;
       padding-right: $padding;
       .colourschemes { // colourschemes
-        .next-prev-buttons { margin-right: 22px; }
+        .next-prev-buttons { margin-right: 14px; }
         .colours-box-outer {
           border-radius: $inner-radius;
           background-repeat: repeat;
