@@ -23,19 +23,20 @@
   }
   .settings-scroll {
     padding-right: $padding;
-    padding-left: $padding * 2;
+    padding-left: $padding;
     border-radius: $inner-radius;
     scrollbar { 
-      margin: $padding * 1.5 $padding / 2; 
+      margin: $padding * 2 $padding / 2; 
       margin-left: $padding * 0.75;
     }
     //scrollbar, scrollbar trough, scrollbar slider { border-radius: $inner-radius; }
-    margin-top: 59px;
+    margin-top: 59px - $padding;
     .settings-scroll-inner {
       scrollbar { margin: $padding / 2; }
       border-radius: $inner-radius;
-      padding: $padding * 2 0;
+      padding: $padding 0;
       padding-right: $padding;
+      padding-top: $padding * 2;
       .colourschemes { // colourschemes
         .next-prev-buttons { margin-right: 22px; }
         scrollbar trough, .next-prev-buttons button { 
