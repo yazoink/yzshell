@@ -11,6 +11,7 @@
             :orientation "h"
             :spacing 8
             :space-evenly false
+            :halign "fill"
             (box
                 :class "profile-image"
                 :vexpand false 
@@ -22,9 +23,9 @@
                 :orientation "v"
                 :space-evenly false
                 :valign "center"
-                :halign "start"
+                :halign "fill"
                 :vexpand true
-                :hexpand true
+                :hexpand false
                 :spacing 8
                 (label 
                     :text "Current: ${profile_image}"

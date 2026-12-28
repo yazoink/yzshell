@@ -33,13 +33,15 @@
     margin-top: 59px;
     .settings-scroll-inner {
       scrollbar { margin: $padding / 2; }
-      //scrollbar, scrollbar trough, scrollbar slider { border-radius: $inner-radius / 2; }
       border-radius: $inner-radius;
       padding: $padding * 2 0;
-      //padding-top: $padding;
       padding-right: $padding;
       .colourschemes { // colourschemes
         .next-prev-buttons { margin-right: 22px; }
+        scrollbar trough, .next-prev-buttons button { 
+          background-color: $surface2; 
+          box-shadow: 0 0 $padding rgba(0, 0, 0, 0.4);
+        }
         .colours-box-outer {
           border-radius: $inner-radius;
           background-repeat: repeat;
@@ -61,7 +63,7 @@
             margin-left: $padding * 2;
             margin-right: $padding * 2;
             border-radius: $outer-radius;
-            box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 $padding / 2 rgba(0, 0, 0, 0.4);
             .header {
               label {
                 font-weight: bold;
