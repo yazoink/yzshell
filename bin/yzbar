@@ -1,60 +1,150 @@
-#!/usr/bin/env bash
+#!/usr/bin/env python
+
+import json
+import subprocess
+from sys import argv, path, exit
+from os import environ
+
+path.append(environ["YZSHELL_PYTHON_LIB_DIR"])
+from configutils import get_config
 
 
-function eww_cmd() {
-    eww -c "${YZSHELL_BAR_DIR}" "${@}"
-}
+def get_monitors():
+    data = json.loads(subprocess.run(
+        "hyprctl monitors -j",
+        shell=True,
+        text=True,
+        capture_output=True
+    ).stdout.strip())
+    return [d.get("id") for d in data if "id" in d]
 
-function do_cmd() {
-    case "${1}" in
-        "update_workspaces") $YZSHELL_EWW_SCRIPT_DIR/workspaces.py ;;
-        "update_windows") $YZSHELL_EWW_SCRIPT_DIR/taskbar.py ;;
-        "update_backlight") eww_cmd poll backlight_value ;;
-        "update_volume") eww_cmd poll volume_icon ;;
-    esac
-}
 
-function open_all() {
-    monitors=$(hyprctl monitors -j | jq '[.[] | .id]')
-    #echo "${monitors[@]}"
-    for m in "${monitors[@]}"; do
-        id="bar=${m}"
-        ! grep -q $id && open_new $m
-    done
-    if [[ "$(yzconf get bar_show_backlight)" == "true" ]]; then
-        eww_cmd update show_backlight=true
-    else
-        eww_cmd update show_backlight=false
-    fi
-    do_cmd poll volume_icon
-    do_cmd "update_workspaces"
-    do_cmd "update_windows"
-}
+def get_active_monitor():
+    return json.loads(subprocess.run(
+        "hyprctl activeworkspace -j",
+        shell=True,
+        text=True,
+        capture_output=True
+    ).stdout.strip())["monitor"]
 
-function open_new() {
-    monitor=$1
-    [[ -n "${monitor}" ]] \
-        && monitor=$(hyprctl activeworkspace -j | jq -r '.monitor')
-    eww_cmd open bar \
-        --id "bar-"$monitor \
-        --screen $monitor
-}
 
-function close_bar() {
-    monitor="${1}"
-    [[ -n "${monitor}" ]] \
-        && monitor=$(hyprctl activewindow -j | jq -r '.monitor')
-    eww_cmd close "bar-${monitor}"
-}
+def open_single(monitor=None):
+    if monitor == None:
+        monitor = get_active_monitor()
+    id = f"bar-{str(monitor)}"
+    active_bars = subprocess.run([
+        "eww", "-c", 
+        environ["YZSHELL_BAR_DIR"],
+        "active-windows"
+    ], capture_output=True, text=True).stdout.strip()
+    if id not in active_bars:
+        subprocess.run(f"""
+            eww -c "{environ["YZSHELL_BAR_DIR"]}" open bar \
+                --id "{id}" \
+                --screen {monitor}
+        """, shell=True)
 
-function main() {
-    case "${1}" in
-        "open_new") open_new "${@:2}" ;;
-        "open") open_all ;;
-        "close") close_bar "${@:2}" ;;
-        "close_all") eww_cmd close-all; eww_cmd kill ;;
-        "cmd") do_cmd "${@:2}" ;;
-    esac
-}
 
-main "${@}"
+def open_all():
+    monitors = get_monitors()
+    subprocess.run([
+        "eww", "-c", 
+        environ["YZSHELL_BAR_DIR"], 
+        "daemon"
+    ])
+    for m in monitors:
+        open_single(m)
+    show_backlight = "false"
+    if get_config()["bar_show_backlight"] == True:
+        show_backlight = "true"
+    subprocess.run(
+        f"""eww -c "{environ["YZSHELL_BAR_DIR"]}" \
+            update show_backlight={show_backlight}""", 
+        shell=True
+    )
+    do_cmd("update_volume")
+    do_cmd("update_workspaces")
+    do_cmd("update_windows")
+
+
+def close_all():
+    subprocess.run([
+        "eww", "-c", 
+        environ["YZSHELL_BAR_DIR"], 
+        "close-all"
+    ])
+    subprocess.run([
+        "eww", "-c", 
+        environ["YZSHELL_BAR_DIR"], 
+        "kill"
+    ])
+
+
+def close_single(monitor=None):
+    if monitor == None:
+        monitor = get_active_monitor()
+    id = f"bar-{str(monitor)}"
+    active_bars = subprocess.run([
+        "eww", "-c", 
+        environ["YZSHELL_BAR_DIR"],
+        "active-windows"
+    ], capture_output=True, text=True).stdout.strip()
+    if id in active_bars:
+        subprocess.run([
+            "eww", "-c",
+            environ["YZSHELL_BAR_DIR"],
+            "close", id
+        ])
+
+
+def do_cmd(cmd):
+    match cmd:
+        case "update_workspaces":
+            subprocess.run([
+                f"{environ["YZSHELL_EWW_SCRIPT_DIR"]}/workspaces.py"
+            ])
+        case "update_windows":
+            subprocess.run([
+                f"{environ["YZSHELL_EWW_SCRIPT_DIR"]}/taskbar.py"
+            ])
+        case "update_backlight":
+            subprocess.run([
+                "eww", "-c", 
+                environ["YZSHELL_BAR_DIR"],
+                "poll", "backlight_value"
+            ])
+        case "update_volume":
+            subprocess.run([
+                "eww", "-c", 
+                environ["YZSHELL_BAR_DIR"],
+                "poll", "volume_icon"
+            ])
+        case _:
+            print(f"Command '{cmd}' not recognised.")
+            exit(1)
+
+
+if __name__ == "__main__":
+    argc = len(argv)
+    if argc < 2:
+        open_all()
+    match argv[1]:
+        case "open":
+            open_all()
+        case "open_new":
+            monitor = None
+            if argc > 2:
+                monitor = argv[2]
+            open_single(monitor)
+        case "close_all":
+            close_all()
+        case "close":
+            monitor = None
+            if argc > 2:
+                monitor = argv[2]
+            close_single(monitor)
+        case "cmd":
+            if argc > 2:
+                print("No command specified.")
+                exit(1)
+            do_cmd(argv[2])
