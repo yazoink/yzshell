@@ -5,21 +5,20 @@ import json
 from sys import exit, stderr
 
 def get_default_config():
+    music_dir = path.expanduser("~/mu")
     return {
         "sans_font": "Gabarito",
         "mono_font": "Aporetic Serif Mono",
         "serif_font": "TeX Gyre Schola",
         "terminal_font_size": 12,
         "colourscheme": "camellia",
-        "bar_show_battery": True,
-        "bar_show_backlight": True,
         "profile_image": path.join(
             environ["YZSHELL_DATA_DIR"], 
             "assets/images/profile_image.jpg"
         ),
         "screenshot_dir": path.expanduser("~/pic/screenshots"),
         "recording_dir": path.expanduser("~/vid/recordings"),
-        "music_dir": path.expanduser("~/mu"),
+        "music_dir": music_dir,
         "wallpaper_dir": path.join(
             environ["YZSHELL_DATA_DIR"], 
             "assets/images/wallpapers"
@@ -35,7 +34,15 @@ def get_default_config():
         "papirus_folders_colour": "palebrown",
         "weather_unit": "celsius",
         "weather_location": "default",
-        "editor_cmd": "$TERM -e nvim"
+        "editor_cmd": "$TERM -e nvim",
+        "xdg_desktop_dir": path.expanduser("~/desk"),
+        "xdg_download_dir": path.expanduser("~/dl"),
+        "xdg_templates_dir": path.expanduser("~/tmpl"),
+        "xdg_publicshare_dir": path.expanduser("~/pub"),
+        "xdg_documents_dir": path.expanduser("~/doc"),
+        "xdg_pictures_dir": path.expanduser("~/pic"),
+        "xdg_music_dir": music_dir,
+        "xdg_videos_dir": path.expanduser("~/vid"),
     }
     # NOTE:
     # Commenting here instead of the file since json doesn't support comments 

@@ -40,6 +40,7 @@
     "fontconfig.conf.mustache": ".config/fontconfig/fonts.conf",
     "gtkrc.mustache": ".gtkrc-2.0",
     "newtcols.mustache": ".config/newtcols",
+    "xdg-dirs.mustache": ".config/user-dirs.dirs",
     "zen_userchrome.css.mustache": ".config/zen/yzshell/chrome/userChrome.css",
     "zen_usercontent.css.mustache": ".config/zen/yzshell/chrome/userContent.css"
 }
