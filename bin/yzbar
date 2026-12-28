@@ -123,7 +123,7 @@ if __name__ == "__main__":
             open_all()
         case "open_new":
             monitor = None
-            if argc > 2:
+            if argc < 2:
                 monitor = argv[2]
             open_single(monitor)
         case "close_all":
@@ -134,7 +134,7 @@ if __name__ == "__main__":
                 monitor = argv[2]
             close_single(monitor)
         case "cmd":
-            if argc > 2:
+            if argc < 2:
                 print("No command specified.")
                 exit(1)
             do_cmd(argv[2])
