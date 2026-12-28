@@ -372,7 +372,7 @@ entry selection {
 
 .horizontal-separator { 
   border-bottom: 2px dashed $surface1; 
-  margin-bottom: $padding;
+  margin: $padding 0;
 }
 
 scrollbar {
