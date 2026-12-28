@@ -50,7 +50,7 @@ function main() {
     case "${1}" in
         "open_new") open_new "${@:2}" ;;
         "open") open_all ;;
-        "close") eww_cmd close-all ;;
+        "close") close_bar "${@:2}" ;;
         "close_all") eww_cmd close-all; eww_cmd kill ;;
         "cmd") do_cmd "${@:2}" ;;
     esac

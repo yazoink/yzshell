@@ -28,8 +28,12 @@ hl.on("window.fullscreen", function(w)
 	})
 end)
 
-hl.on("monitor.added", function(w)
-	hl.exec_cmd("yzshell reload widgets")
+hl.on("monitor.added", function(m)
+	hl.exec_cmd("yzbar open " .. tostring(m.id))
+end)
+
+hl.on("monitor.removed", function(m)
+	hl.exec_cmd("yzbar close " .. tostring(m.id))
 end)
 
 -- reset submap on reload
