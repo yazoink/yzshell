@@ -1,297 +1,139 @@
+.settings-heading { 
+  padding: $padding; 
+  background-color: $surface1;
+  border-radius: $inner-radius;
+  margin: $padding;
+  margin-bottom: $padding * 2;
+  entry { background-color: $surface2; }
+  box-shadow: 0 $padding / 2 $padding / 2 rgba(0, 0, 0, 0.2);
+}
+
 .settings-box {
-  //padding: $padding;
-  //border-radius: $outer-radius;
-  //background: $bg;
-  //border: 1px solid $border;
-  button {
-    label, image {
-      padding: $padding;
-    }
+  //padding-left: $padding;
+  border-radius: $outer-radius;
+  background: $background;
+  border: 1px solid $border;
+  button { padding: $padding; }
+  .next-prev-buttons button { margin: $padding; }
+  .wp-box .next-prev-buttons button, 
+  .font-settings .next-prev-buttons button { 
+    background-color: $surface2;
+    &:hover { background-color: $surface3; }
   }
-  .settings-menu {
-    .icon-button {
-      padding: 0;
-    }
-  }
-  .fill-buttons {
-    //margin: $padding;
-    button {
-      //background-color: $surface2;
-    }
-  }
-  .colourschemes {
-    /*.search-bar {
-      margin: $padding;
-      border: 1px solid $surface2;
-      box-shadow: $image-shadow;
-    }*/
-    .polarity-button {
-      &.selected {
-        background-color: $accent;
-        background-image: none;
-        label {
-          color: $background;
-        }
-      }
-    }
-    .colours-box-outer {
+  .settings-scroll {
+    padding-right: $padding;
+    padding-left: $padding * 2;
+    border-radius: $inner-radius;
+    scrollbar { margin: $padding * 1.5 $padding / 2; }
+    //scrollbar, scrollbar trough, scrollbar slider { border-radius: $inner-radius; }
+    margin-top: 59px;
+    .settings-scroll-inner {
+      scrollbar { margin: $padding / 2; }
+      //scrollbar, scrollbar trough, scrollbar slider { border-radius: $inner-radius / 2; }
       border-radius: $inner-radius;
-      background-color: $surface1;
-      background-repeat: repeat;
-      background-size: auto;
-      border: 1px solid $surface2;
-    }
-    .colours-scroller {
-      .colours-box {
-        padding: $padding * 2;
-        margin-bottom: 32px;
-        //margin-top: 8px;
-      }
-      .not-found {
-        text-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
-        opacity: 1.0;
-      }
-      .scheme-preview {
-        //border: 1px solid $surface3;
-        margin-left: 46px;
-        margin-right: 46px;
-        border-radius: $outer-radius;
-        box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
-        .header {
-          label {
-            font-weight: bold;
-          }
-          .window-buttons {
-            padding: $padding * 1.5;
-          }
-          .window-button {
-            border-radius: 4px;
-          }
+      padding: $padding * 2 0;
+      //padding-top: $padding;
+      padding-right: $padding;
+      .colourschemes { // colourschemes
+        .next-prev-buttons { margin-right: 22px; }
+        .colours-box-outer {
+          border-radius: $inner-radius;
+          background-repeat: repeat;
+          background-size: auto;
+          border: 1px solid $surface2;
         }
-        .body {
-          padding: $padding;
-          .info-box {
-            padding: $padding * 1.5;
-            border-radius: $inner-radius;
+        .colours-scroller {
+          .colours-box {
+            padding: $padding * 2;
+            margin-bottom: 32px;
+            //margin-top: 8px;
           }
-          .selected-text {
-            font-style: italic;
-            padding: $padding;
+          .not-found {
+            text-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+            opacity: 1.0;
           }
-          .title {
-            font-weight: bold;
-            font-size: 13pt;
-          }
-          .author-name {
-            font-weight: normal;
-            //opacity: 0.4;
-            //font-style: italic;
-            font-weight: normal;
-          }
-          .scheme-colours {
-            //padding: $padding;
-            .colour {
-              border-radius: 4px;
-              background-image: none;
+          .scheme-preview {
+            //border: 1px solid $surface3;
+            margin-left: $padding * 2;
+            margin-right: $padding * 2;
+            border-radius: $outer-radius;
+            box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+            .header {
+              label {
+                font-weight: bold;
+              }
+              .window-buttons {
+                padding: $padding * 1.5;
+              }
+              .window-button {
+                border-radius: 4px;
+              }
+            }
+            .body {
+              padding: $padding;
+              .info-box {
+                padding: $padding * 1.5;
+                border-radius: $inner-radius;
+              }
+              .selected-text {
+                font-style: italic;
+                padding: $padding;
+              }
+              .title {
+                font-weight: bold;
+                font-size: 13pt;
+              }
+              .author-name {
+                font-weight: normal;
+                //opacity: 0.4;
+                //font-style: italic;
+                font-weight: normal;
+              }
+              .scheme-colours {
+                //padding: $padding;
+                //button { padding: 0; }
+                .colour {
+                  border-radius: $inner-radius / 2;
+                  background-image: none;
+                }
+              }
             }
           }
         }
       }
-    }
-    .next-prev-buttons {
-      padding: $padding;
-      button {
-        box-shadow: $image-shadow;
-        border: 1px solid $surface2;
-        label {
-          padding: 0;
-          margin: 0;
-        }
-      }
-    }
-  }
-
-  .wp-scroller {
-    min-height: 300px;
-    background-color: $surface1;
-    border-radius: $inner-radius;
-    
-    .wp-button-box {
-      padding: $padding;
-      margin-bottom: 46px;
-      button {
-        label {
-          padding-top: 0;
-        }
-        image {
-          padding-bottom: 0;
-        }
-      }
-    }
-  }
-  .wp-box {
-    padding: $padding;
-    border-radius: $outer-radius;
-    background: $bg;
-    border: 1px solid $border;
-    button {
-      padding: 0;
-      &:hover {
-        background: $surface2;
-      }
-      &.selected {
-        background-color: $accent;
-        color: $bg;
+      .wp-scroller {
+        scrollbar trough { background-color: $surface2; }
+        background-color: $surface1;
         border-radius: $inner-radius;
-        label {
-          color: $bg;
+        .wp-button-box {
+          padding: $padding;
         }
       }
-    }
-    .next-prev-buttons {
-      padding: $padding;
-      button {
-        background-color: $surface2;
-        padding: $padding;
-        &:hover {
-          background-color: $surface3;
-        }
-        label {
-          padding: 0;
-          margin: 0;
+      .font-scroller { // fonts
+        scrollbar trough { background-color: $surface2; }
+        border-radius: $inner-radius;
+        background-color: $surface1;
+        .font-list {
+          padding: $padding;
         }
       }
+      .pfp-settings { // pfp
+        .icon-button { margin: $padding; }
+          .profile-image {
+            background-size: cover;
+            background-position: center;
+            min-height: 70px;
+            box-shadow: $image-shadow;
+            min-width: 70px;
+            border-radius: $inner-radius;
+            border: 1px solid $surface3;
+          }
+        }
     }
   }
-}
-.bar-settings {
-  padding: $padding;
-  border-radius: $outer-radius;
-  background: $background;
-  border: 1px solid $border;
-  /*button {
-    padding: 0;
-  }
-  .icon-button {
-    margin: $padding;
-  }*/
-  .bar-settings-box {
-    padding: $padding;
-    border-radius: $inner-radius;
-    background: $surface1;
-  }
-}
-
-.pfp-settings {
-  padding: $padding;
-  border-radius: $outer-radius;
-  background: $background;
-  border: 1px solid $border;
-  button {
-    background-color: $surface2;
-    &:hover { 
-      background-color: $surface3; 
-    }
-  }
-  .icon-button {
-    margin: $padding;
-  }
-  .pfp-settings-box {
-    padding: $padding;
-    border-radius: $inner-radius;
-    background: $surface1;
-  }
-  .profile-image {
-    background-size: cover;
-    background-position: center;
-    min-height: 70px;
-    box-shadow: $image-shadow;
-    min-width: 70px;
-    border-radius: $inner-radius;
-    border: 1px solid $surface4;
-  }
-}
-
-.weather-settings {
-  button {
-    padding: 0;
-  }
-  .placeholder {
-    padding: $padding;
-  }
-  .selected, .selected:hover {
-    background-color: $accent;
+  .selected { 
+    background-color: $accent; 
     color: $background;
-    label {
-      color: $background;
-    }
-  }
-}
-
-.dir-settings {
-  padding: $padding;
-  border-radius: $outer-radius;
-  background: $background;
-  border: 1px solid $border;
-  button {
-    padding: 0;
-    background-color: $surface2;
-    &:hover { 
-      background-color: $surface3; 
-    }
-  }
-  .dir-settings-box {
-    padding: $padding;
-    border-radius: $inner-radius;
-    background: $surface1;
-    .heading {
-      padding: 0;
-      padding-bottom: 8px;
-    }
-  }
-  entry {
-    background-color: $surface2;
-    border-radius: $inner-radius;
-  }
-  .placeholder {
-    font-style: italic;
-    opacity: 0.4;
-    padding: $padding;
-  }
-}
-
-.font-settings {
-  padding: $padding;
-  border-radius: $outer-radius;
-  background: $background;
-  border: 1px solid $border;
-  .icon-button {
-    padding: 0;
-  }
-  .next-prev-buttons .icon-button {
-    background-color: $surface2;
-    margin: $padding;
-    &:hover {
-      background-color: $surface3;
-    }
-  }
-  .font-scroller {
-    border-radius: $inner-radius;
-    background: $surface1;
-    .font-list {
-      padding: $padding;
-      margin-bottom: 44px;
-    }
-  }
-  .combo-box, .combo-box button, .combo-box label {
-    color: transparent;
-    background-color: transparent;
-    background-image: none;
-  }
-  .selected, .selected:hover {
-    background-color: $accent;
-    label {
-      color: $background;
-    }
+    label { color: $background; }
   }
 }

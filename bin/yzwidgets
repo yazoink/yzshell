@@ -250,6 +250,7 @@ def help(exitcode=0):
 
 
 if __name__ == "__main__":
+    environ["GTK_OVERLAY_SCROLLING"] = "0"
     argc = len(argv)
     if argc > 1:
         match argv[1]:

@@ -44,14 +44,11 @@
         :orientation "v"
         :spacing 8
         :space-evenly false
-        :class "outer-box dir-settings"
+        :class "dir-settings"
         :halign "fill"
-        :valign "end"
-        :vexpand true
-        :width 400
         (heading :size "large" :text "Commands")
         (box
-            :class "dir-settings-box"
+            :class "inner-box dir-settings-box"
             :orientation "v"
             :spacing 8
             :space-evenly false

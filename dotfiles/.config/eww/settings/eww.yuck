@@ -11,88 +11,118 @@
   :geometry (geometry
     :x 4
     :y 4
+    :height "65%"
+    :width "575px"
     :anchor "bottom left"
   )
   :stacking "fg"
   :exclusive false
   :focusable "ondemand"
+  (overlay
   (box
     ;:visible settings_visible
-    :orientation "h"
+    :orientation "v"
     :class "settings-box"
     :space-evenly false
-    :vexpand false
-    :spacing 8
-    (box
-      :class "settings-menu outer-box"
-      :orientation "v"
-      :halign "start"
-      :valign "end"
+    :vexpand true
+    :hexpand true
+    :halign "fill"
+    :valign "fill"
+    ;:spacing 8
+    ;(horizontal_separator)
+    (scroll
+      :class "settings-scroll"
+      :hscroll false
+      :vscroll true
+      :hexpand true
       :vexpand true
-      :space-evenly false
-      :spacing 8
-      (icon_button
-        :icon ""
-        :tooltip "Wallpaper settings"
-        :size "medium"
-        :colour "red"
-        :command "$YZSHELL_EWW_SCRIPT_DIR/slide.py ${settings_menu_item} 0 settings_menu_item vertical"
-        :class {settings_menu_item == 0 ? "selected" : ""}
-      )
-      (icon_button
-        :icon ""
-        :tooltip "Colourscheme"
-        :size "medium"
-        :colour "yellow"
-        :command "$YZSHELL_EWW_SCRIPT_DIR/slide.py ${settings_menu_item} 1 settings_menu_item vertical"
-        :class {settings_menu_item == 1 ? "selected" : ""}
-      )
-      (icon_button
-        :icon ""
-        :tooltip "Fonts"
-        :size "medium"
-        :colour "green"
-        :command "$YZSHELL_EWW_SCRIPT_DIR/slide.py ${settings_menu_item} 2 settings_menu_item vertical"
-        :class {settings_menu_item == 2 ? "selected" : ""}
-      )
-      (icon_button
-        :icon ""
-        :tooltip "Weather Preferences"
-        :size "medium"
-        :colour "blue"
-        :command "$YZSHELL_EWW_SCRIPT_DIR/slide.py ${settings_menu_item} 3 settings_menu_item vertical"
-        :class {settings_menu_item == 3 ? "selected" : ""}
-      )
-      (icon_button
-        :icon ""
-        :tooltip "Misc."
-        :size "medium"
-        :colour "purple"
-        :command "$YZSHELL_EWW_SCRIPT_DIR/slide.py ${settings_menu_item} 4 settings_menu_item vertical"
-        :class {settings_menu_item == 4 ? "selected" : ""}
+      ;:height 800
+      (stack
+        :selected {settings_no_results ? 1 : 0}
+        :transition "crossfade"
+        (box
+          :orientation "v"
+          :class "settings-scroll-inner"
+          :space-evenly false
+          :vexpand false
+          :spacing 8
+          :halign "fill"
+          :valign "fill"
+          (box
+            :spacing 8
+            :space-evenly false
+            :orientation "v"
+            :visible settings_show_wallpapers
+            (wallpaper)
+            (horizontal_separator)
+          )
+          (box
+            :spacing 8
+            :space-evenly false
+            :orientation "v"
+            :visible settings_show_colourschemes
+            (colourschemes)
+            (horizontal_separator)
+          )
+          (box
+            :spacing 8
+            :space-evenly false
+            :orientation "v"
+            :visible settings_show_fonts
+            (font_settings)
+            (horizontal_separator)
+          )
+          (box
+            :spacing 8
+            :space-evenly false
+            :orientation "v"
+            :visible settings_show_weather
+            (weather_settings)
+            (horizontal_separator)
+          )
+          (box
+            :spacing 8
+            :space-evenly false
+            :orientation "v"
+            :visible settings_show_pfp
+            (pfp_settings)
+            (horizontal_separator)
+          )
+          (box
+            :spacing 8
+            :space-evenly false
+            :orientation "v"
+            :visible settings_show_dirs
+            (directories)
+            (horizontal_separator)
+          )
+          (box
+            :spacing 8
+            :space-evenly false
+            :orientation "v"
+            :visible settings_show_cmds
+            (commands)
+            (horizontal_separator)
+          ) 
+        )
+        (label :class "not-found" :text "No results found...")
       )
     )
-    (stack
-      :selected settings_menu_item
-      :class "settings-content"
-      :same-size false
-      :transition stack_transition_vertical
-      (wallpaper)
-      (colourschemes)
-      (font_settings)
-      (weather_settings)
-      (box
-        :spacing 4
-        :space-evenly false
-        :orientation "h"
-        (box
-          :spacing 4
-          :space-evenly false
-          :orientation "v"
-          (pfp_settings)
-          (directories)
-          (commands)
-        )
+  )
+  (box
+      :class "settings-heading"
+      :orientation "h"
+      :valign "start"
+      :vexpand true
+      (heading :size "large" :text "Settings")
+      (search_bar
+          :halign "end"
+          :valign "center"
+          :value settings_query
+          :icon ""
+          :width 50
+          :placeholder "Search..."
+          :onchange "${EWW_CMD} update settings_query='{}'; $YZSHELL_EWW_SCRIPT_DIR/settings_search.py '{}'"
       )
     )
   )

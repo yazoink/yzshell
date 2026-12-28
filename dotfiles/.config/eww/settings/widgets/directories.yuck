@@ -12,6 +12,8 @@
             :hexpand true
             (input
                 :value value
+                :valign "center"
+                :vexpand true
                 :style {setting_dirs ? "opacity: 0.4" : ""}
                 ;:width 250
                 :active {setting_dirs ? false : true}
@@ -48,14 +50,11 @@
         :orientation "v"
         :spacing 8
         :space-evenly false
-        :class "outer-box dir-settings"
+        :class "dir-settings"
         :halign "fill"
-        :valign "end"
-        :vexpand true
-        :width 400
         (heading :size "large" :text "Directories")
         (box
-            :class "dir-settings-box"
+            :class "inner-box dir-settings-box"
             :orientation "v"
             :spacing 8
             :space-evenly false

@@ -30,7 +30,6 @@
     :orientation "v"
     :space-evenly false
     :spacing 8
-    :width 300
     :valign "fill"
     (box ; results
       :halign "fill"
@@ -38,6 +37,7 @@
       :valign "end"
       (scroll
         :class "search-results-scroll inner-box"
+        :width 300
         (stack
           :selected {search_results == "[]" ? 0 : 1}
           (label 
@@ -66,23 +66,30 @@
                     :orientation "v"
                     :space-evenly false
                     :valign "center"
+                    :halign "fill"
                     (label 
                       :class "name" 
                       :halign "start"
                       :hexpand true
                       :text {app["name"]} 
-                      ;:truncate true 
+                      :truncate true 
                       :show-truncated false 
-                      :limit-width 28
+                      :wrap true
+                      :lines 1
+                      :wrap-mode "char"
+                      ;:limit-width 22
                     )
                     (label 
                       :class "desc" 
                       :halign "start"
                       :hexpand true
                       :text {app["desc"]}
-                      ;:truncate true 
+                      :truncate true 
                       :show-truncated true
-                      :limit-width 22
+                      :wrap true
+                      :lines 1
+                      :wrap-mode "char"
+                      ;:limit-width 22
                     )
                   )
                   (label :text "" :halign "end" :hexpand true :class "arrow")

@@ -32,8 +32,7 @@ function launch_osd() {
 }
 
 function launch_wallpaper() {
-    exec yzwallpaper >/dev/null 2>&1 &
-    disown
+    exec yzwallpaper > /dev/null 2>&1 & disown
 }
 
 function launch_yzshell() {

@@ -51,10 +51,8 @@
         :orientation "v"
         :spacing 8
         :space-evenly false
-        :class "outer-box font-settings"
+        :class "font-settings"
         :halign "fill"
-        :valign "end"
-        :vexpand false
         :width 450
         (box
             :orientation "h"
@@ -75,6 +73,7 @@
         )
         (font_picker)
         (box
+            :class ""
             :orientation "h"
             :space-evenly false
             :spacing 4

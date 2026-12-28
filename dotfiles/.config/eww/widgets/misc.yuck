@@ -11,6 +11,14 @@
     )
 )
 
+(defwidget horizontal_separator []
+    (box
+        :width 2
+        :halign "fill"
+        :class "horizontal-separator"
+    )
+)
+
 ; size should be "small", "medium", or "large"
 (defwidget heading [size text ?class]
     (label
@@ -22,7 +30,7 @@
     )
 )
 
-(defwidget search_bar [width icon value onchange onaccept halign valign placeholder]
+(defwidget search_bar [width icon value halign valign placeholder ?onchange ?onaccept]
     (box
         :orientation "h"
         :space-evenly "false"

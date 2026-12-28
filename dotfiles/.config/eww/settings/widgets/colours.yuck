@@ -1,12 +1,12 @@
 (defwidget colour [hex]
-  (button
+  (eventbox
     :onclick "wl-copy '${hex}'; notify-send '${hex}' 'Copied to clipboard.'"
     :class "colour"
     :style "background-color: ${hex}"
     :tooltip "${hex} (click to copy)"
     (box
-      :width 24
-      :height 24
+      :width 22
+      :height 22
     )
   )
 )
@@ -18,7 +18,6 @@
     :orientation "v"
     :halign "center"
     :hexpand true
-    :width 300
     :style `
       background-color: #${scheme["background"]}; 
       border: 1px solid transparentize(#${scheme["foreground"]}, 0.9);
@@ -36,7 +35,7 @@
             (box 
               :class "window-button" 
               :width 16
-              :height 16 
+              :height 16
               :spacing 8
               :style "background-color: #${scheme[b]};"
             )
@@ -123,10 +122,9 @@
           :text {scheme.author}
           :style "color: #${scheme["foreground"]}; "
           :wrap-mode "char"
-          :limit-width 40
+          :limit-width 35
           :lines 10
           :wrap true
-          :truncate true
         )
       )
       (box
@@ -173,7 +171,6 @@
       :hscroll false
       :vscroll true
       :class "colours-scroller"
-      :width 530
       :height 450
       (stack
         :selected {colourschemes == "[]" ? 0 : 1}
@@ -214,13 +211,11 @@
 
 (defwidget colourschemes []
   (box
-    :class "colourschemes outer-box"
+    :class "colourschemes"
     :orientation "v"
     :space-evenly false
     :spacing 8
     :halign "fill"
-    :valign "end"
-    :vexpand true
     (box
       :orientation "h"
       :space-evenly false

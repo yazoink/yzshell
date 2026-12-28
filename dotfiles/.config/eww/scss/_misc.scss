@@ -369,3 +369,29 @@ entry selection {
     padding: $padding;
   }
 }
+
+.horizontal-separator { 
+  border-bottom: 2px dashed $surface1; 
+  margin: $padding;
+}
+
+scrollbar {
+  margin: $padding / 2;
+  margin-left: $padding;
+  background-color: $surface1;
+  border-radius: $inner-radius / 2;
+  min-width: 16px;
+  trough {
+    background-color: $surface1;
+    border-radius: $inner-radius / 2;
+    min-width: 16px;
+  }
+  slider {
+    background-color: $disabled;
+    border-radius: $inner-radius / 2;
+    min-width: 16px;
+  }
+  &:hover slider { background-color: $accent; }
+}
+
+.inner-box scrollbar trough { background-color: $surface2; }

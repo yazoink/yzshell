@@ -140,7 +140,6 @@
 (defvar screenshot_output "")
 
 ; settings
-(defvar settings_menu_item 0)
 (defvar colourschemes `[]`)
 (defvar colourschemes_page "0")
 (defvar schemes_selected 0)
@@ -182,6 +181,15 @@
 (defvar terminal "")
 (defvar web_browser "")
 (defvar file_manager "")
+(defvar settings_show_wallpapers true)
+(defvar settings_show_colourschemes true)
+(defvar settings_show_fonts true)
+(defvar settings_show_weather true)
+(defvar settings_show_pfp true)
+(defvar settings_show_dirs true)
+(defvar settings_show_cmds true)
+(defvar settings_query "")
+(defvar settings_no_results false)
 
 (defwindow closer
   :monitor 0

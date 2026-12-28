@@ -280,7 +280,7 @@ function main() {
                 rm -rf "${tmp_dir}"
             fi
             git clone "https://aur.archlinux.org/yay.git" "${tmp_dir}"
-            (cd "${tmp_dir}" && makepkg -si)
+            (cd "${tmp_dir}" && echo "y" | makepkg -si)
         fi
 
         if ! grep -q "chaotic-aur" "/etc/pacman.conf"; then
@@ -461,8 +461,8 @@ function install_pkgs() {
     for pkg in "${@}"; do
         ! pkg_installed "${pkg}" && pkgs+=("${pkg}")
     done
-    [ "${#pkgs[@]}" -gt 0 ] &&
-    sudo pacman -S --needed --noconfirm "${pkgs[@]}"
+    [ "${#pkgs[@]}" -gt 0 ] && \
+        echo "y" | sudo pacman -S --needed --noconfirm "${pkgs[@]}"
 }
 
 function install_aur_pkgs() {

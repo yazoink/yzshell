@@ -2,9 +2,9 @@
     (box
         :orientation "h"
         :space-evenly false
-        :halign "start"
+        :halign "fill"
         :valign "start"
-        :hexpand true
+        ;:hexpand true
         :vexpand true
         :spacing 8
         (label :text "Unit:")
@@ -44,13 +44,13 @@
             )
         )
         ;(vertical_separator :size "small")
-        (label :text "Location:")
+        (label :text "Location:" :halign "end" :hexpand true)
         (box
             :orientation "h"
             :space-evenly false
-            :halign "start"
-            :valign "start"
-            :hexpand true
+            ;:halign "start"
+            :valign "center"
+            ;:hexpand true
             :vexpand true
             :spacing 4
             (overlay
@@ -109,10 +109,8 @@
         :orientation "v"
         :spacing 8
         :space-evenly false
-        :class "outer-box weather-settings"
+        :class "weather-settings"
         :halign "fill"
-        :valign "end"
-        :vexpand true
         :width 450
         (heading :size "large" :text "Weather Preferences")
         (weather_location_types)

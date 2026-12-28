@@ -33,38 +33,6 @@
     }
   }
 
-  .apps-box {
-    background: $surface1;
-    border-radius: $inner-radius;
-    padding: $padding;
-    min-width: 250px;
-    .apps-label {
-      font-family: "sans", "Font Awesome 7 Free";
-      font-weight: bold;
-      font-size: 14pt;
-    }
-    .arrow {
-      opacity: 0.4;
-      padding: $padding;
-    }
-    .app-button {
-      border-radius: $inner-radius;
-      .icon {
-        padding: calc($padding / 2);
-        padding-right: 0;
-      }
-      .name {
-        font-weight: bold;
-      }
-      .desc {
-        opacity: 0.4;
-      }
-      &:hover {
-        background: $surface1;
-      }
-    }
-  }
-
   .launchers-box {
     background-color: $surface1;
     border-radius: $inner-radius;
@@ -257,15 +225,17 @@
   // border: 1px solid $border;
   .search-results-scroll {
     padding: 0;
-    min-width: 300px;
     min-height: 305px;
-    .search-results-box {
-      padding: $padding;
+    scrollbar trough { background-color: $surface2; }
+    .search-results-box { 
+      padding: $padding; 
+      padding-right: 0;
     }
     .entry {
       min-height: 70px;
       border-radius: $inner-radius;
       padding: 0 $padding / 2;
+      padding-right: 0;
       background-color: transparent;
       .app-icon {
         margin: 0;
