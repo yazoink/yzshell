@@ -18,7 +18,8 @@ function open_all() {
     monitors=$(hyprctl monitors -j | jq '[.[] | .id]')
     #echo "${monitors[@]}"
     for m in "${monitors[@]}"; do
-        open_new $m
+        id="bar=${m}"
+        ! grep -q $id && open_new $m
     done
     if [[ "$(yzconf get bar_show_backlight)" == "true" ]]; then
         eww_cmd update show_backlight=true
