@@ -1,29 +1,10 @@
 (include "settings/widgets/wallpaper.yuck")
 (include "settings/widgets/colours.yuck")
-(include "settings/widgets/bar.yuck")
 (include "settings/widgets/fonts.yuck")
 (include "settings/widgets/profile_image.yuck")
 (include "settings/widgets/weather.yuck")
 (include "settings/widgets/directories.yuck")
 (include "settings/widgets/commands.yuck")
-
-(defwidget settings_menu_button [index icon tooltip text class]
-    (button
-      :onclick "${EWW_CMD} update settings_menu_item=${index}"
-      :tooltip tooltip
-      :class "${class} ${settings_menu_item == index ? "selected" : ""}"
-      (box
-        :orientation "h"
-        :space-evenly false
-        (label :text icon :class "icon")
-        (revealer
-          :transition stack_transition
-          :reveal {settings_menu_item == index ? true : false}
-          (label :text text)
-        )
-      )
-    )
-)
 
 (defwindow settings
   :monitor 0
@@ -55,7 +36,7 @@
         :tooltip "Wallpaper settings"
         :size "medium"
         :colour "red"
-        :command "$YZSHELL_EWW_SCRIPT_DIR/slide.py ${settings_menu_item} 0 settings_menu_item"
+        :command "$YZSHELL_EWW_SCRIPT_DIR/slide.py ${settings_menu_item} 0 settings_menu_item vertical"
         :class {settings_menu_item == 0 ? "selected" : ""}
       )
       (icon_button
@@ -63,7 +44,7 @@
         :tooltip "Colourscheme"
         :size "medium"
         :colour "yellow"
-        :command "$YZSHELL_EWW_SCRIPT_DIR/slide.py ${settings_menu_item} 1 settings_menu_item"
+        :command "$YZSHELL_EWW_SCRIPT_DIR/slide.py ${settings_menu_item} 1 settings_menu_item vertical"
         :class {settings_menu_item == 1 ? "selected" : ""}
       )
       (icon_button
@@ -71,7 +52,7 @@
         :tooltip "Fonts"
         :size "medium"
         :colour "green"
-        :command "$YZSHELL_EWW_SCRIPT_DIR/slide.py ${settings_menu_item} 2 settings_menu_item"
+        :command "$YZSHELL_EWW_SCRIPT_DIR/slide.py ${settings_menu_item} 2 settings_menu_item vertical"
         :class {settings_menu_item == 2 ? "selected" : ""}
       )
       (icon_button
@@ -79,7 +60,7 @@
         :tooltip "Weather Preferences"
         :size "medium"
         :colour "blue"
-        :command "$YZSHELL_EWW_SCRIPT_DIR/slide.py ${settings_menu_item} 3 settings_menu_item"
+        :command "$YZSHELL_EWW_SCRIPT_DIR/slide.py ${settings_menu_item} 3 settings_menu_item vertical"
         :class {settings_menu_item == 3 ? "selected" : ""}
       )
       (icon_button
@@ -87,7 +68,7 @@
         :tooltip "Misc."
         :size "medium"
         :colour "purple"
-        :command "$YZSHELL_EWW_SCRIPT_DIR/slide.py ${settings_menu_item} 4 settings_menu_item"
+        :command "$YZSHELL_EWW_SCRIPT_DIR/slide.py ${settings_menu_item} 4 settings_menu_item vertical"
         :class {settings_menu_item == 4 ? "selected" : ""}
       )
     )
@@ -95,7 +76,7 @@
       :selected settings_menu_item
       :class "settings-content"
       :same-size false
-      :transition "slidedown"
+      :transition stack_transition_vertical
       (wallpaper)
       (colourschemes)
       (font_settings)
@@ -108,14 +89,8 @@
           :spacing 4
           :space-evenly false
           :orientation "v"
-          (directories)
-          (bar_settings)
-        )
-        (box
-          :spacing 4
-          :space-evenly false
-          :orientation "v"
           (pfp_settings)
+          (directories)
           (commands)
         )
       )

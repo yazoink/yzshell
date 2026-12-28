@@ -20,7 +20,7 @@
       :space-evenly false
       (label :text icon :class "icon menu-button-icon ${colour}")
       (revealer
-        :transition stack_transition
+        :transition stack_transition_horizontal
         :reveal {curr_selected == index ? true : false}
         (label :text name)
       )

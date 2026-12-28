@@ -14,7 +14,7 @@
       :selected control_center_menu_item
       :class "inner-box ${control_center_menu_item == 4 ? " notes-box" : ""}"
       :same-size false
-      :transition stack_transition
+      :transition stack_transition_horizontal
       :same-size false
       (music)
       (monitor)

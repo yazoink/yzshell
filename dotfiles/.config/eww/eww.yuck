@@ -6,7 +6,8 @@
 (include "screenshot/eww.yuck")
 
 ; VARIABLES
-(defvar stack_transition "slideright")
+(defvar stack_transition_horizontal "slideright")
+(defvar stack_transition_vertical "slidedown")
 
 ; calendar
 (defvar calendar_visible false)
