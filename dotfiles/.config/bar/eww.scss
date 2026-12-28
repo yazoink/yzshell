@@ -75,11 +75,12 @@ menuitem {
     background-color: $background;
     padding: $padding;
     border-top: 1px solid $border;
-    button {
+    button, .taskbar-button {
         padding: $padding;
         background-color: $surface1;
         border-radius: $rounding;
         font-weight: bold;
+        min-width: 20px;
         &:hover { background-color: $surface2; }
         &.selected { 
             color: $background;
@@ -103,8 +104,11 @@ menuitem {
         font-weight: bold;
         font-size: 11pt;
     }
+    .taskbar-button {
+        padding: 0;
+        image { padding: $padding / 2 $padding / 2 + 1; }
+    }
     .menu-button .icon { color: $accent; }
-    .taskbar-button { padding: 4px 5px; }
     .collapsible {
         .collapsible-arrow {
             opacity: 0.4;

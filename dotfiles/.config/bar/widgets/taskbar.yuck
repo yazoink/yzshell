@@ -6,10 +6,13 @@
         :space-evenly true
         :visible {windows == "[]" ? false : true}
         (for win in windows
-            (button
+            (eventbox
                 :class "taskbar-button ${win.index == active_window ? "selected" : ""}"
                 :onclick `hyprctl dispatch \
                     'hl.dsp.focus({ window = "address:${win.address}" })'`
+                :dragvalue "${win.index}" ; script not being executed on drag for some reason :(
+                :dragtype "text"
+                :ondropped `$YZSHELL_EWW_SCRIPT_DIR/taskbar_drag.py "${win.index}" "{}" &`
                 :tooltip {win.title}
                 (image
                     :class "taskbar-button-image"
