@@ -24,7 +24,10 @@
     padding-right: $padding;
     padding-left: $padding * 2;
     border-radius: $inner-radius;
-    scrollbar { margin: $padding * 1.5 $padding / 2; }
+    scrollbar { 
+      margin: $padding * 1.5 $padding / 2; 
+      margin-left: $padding;
+    }
     //scrollbar, scrollbar trough, scrollbar slider { border-radius: $inner-radius; }
     margin-top: 59px;
     .settings-scroll-inner {
