@@ -3,10 +3,9 @@
 import json
 import subprocess
 from sys import exit
-from os import environ
+from os import environ, path, makedirs
 
 import gi
-
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk
 
@@ -14,6 +13,7 @@ ICON_TITLE_REMAP = {
     "zen": "zen-browser",
     "thunar": "folder"
 }
+ID_KEY="stableId"
 
 
 def get_hyprctl(cmd):
@@ -22,21 +22,6 @@ def get_hyprctl(cmd):
         text=True,
         capture_output=True
     ).stdout.strip())
-
-
-def get_data():
-    try:
-        return json.loads(subprocess.run(
-            [
-                "eww", "-c", 
-                environ["YZSHELL_BAR_DIR"], 
-                "get", "windows"
-            ],
-            text=True,
-            capture_output=True
-        ).stdout.strip())
-    except:
-        exit(1)
 
 
 def validate_icon_name(icon_name):
@@ -50,11 +35,69 @@ def validate_icon_name(icon_name):
         return "unknown"
 
 
-if __name__ == "__main__":
-    data = []
+def get_data():
+    try:
+        with open(environ["YZSHELL_TASKBAR_FILE"], "r") as f:
+            return json.load(f)
+    except:
+        try:
+            return json.loads(subprocess.run(
+                ["eww", "-c", environ["YZSHELL_BAR_DIR"], "get", "windows"],
+                text=True,
+                capture_output=True
+            ).stdout.strip())
+        except:
+            return []
 
-    clients = get_hyprctl("clients")
-    if len(clients) < 1:
+
+def purge_closed(eww_data, hyprctl_data):
+    r = []
+    current_wins = \
+        [d.get(ID_KEY) for d in hyprctl_data if ID_KEY in d]
+    for d in eww_data:
+        if d[ID_KEY] in current_wins:
+            r.append(d)
+    return r
+
+
+def append_new(eww_data, hyprctl_data):
+    i = len(eww_data)
+    current_wins = \
+        [d.get(ID_KEY) for d in eww_data if ID_KEY in d] # current windows in eww eww_data
+    for c in hyprctl_data:
+        if c[ID_KEY] not in current_wins:
+            eww_data.append({
+                "index": i,
+                "title": c["title"],
+                "icon": validate_icon_name(c["initialClass"]),
+                "address": c["address"],
+                ID_KEY: c[ID_KEY]
+            })
+            i += 1
+    return eww_data
+
+
+def get_active_win(eww_data):
+    active_win_index = -1
+    try:
+        active_win_id = get_hyprctl("activewindow")[ID_KEY]
+    except:
+        active_win_id = None
+    
+    i = 0
+    for c in eww_data:
+        if c[ID_KEY] == active_win_id:
+            active_win_index = i
+            break
+        i += 1
+    return i
+
+
+if __name__ == "__main__":
+    eww_data = get_data()
+    hyprctl_data = get_hyprctl("clients")
+
+    if len(hyprctl_data) < 1:
         subprocess.run(
             f"""
             eww -c {environ["YZSHELL_BAR_DIR"]} \\
@@ -64,32 +107,25 @@ if __name__ == "__main__":
         )
         exit(0)
 
-    active_win_index = -1
-    try:
-        active_win_addr = get_hyprctl("activewindow")["address"]
-    except:
-        active_win_addr = None
-
-    i = 0
-    for c in clients:
-        if c["address"] == active_win_addr:
-            active_win_index = i
-        data.append({
-            "index": i,
-            "title": c["title"],
-            "icon": validate_icon_name(c["initialClass"]),
-            "address": c["address"],
-        })
-        i += 1
+    eww_data = append_new(
+        purge_closed(eww_data, hyprctl_data),
+        hyprctl_data
+    )
 
     subprocess.run(
         f"""
         eww -c {environ["YZSHELL_BAR_DIR"]} \\
-            update active_window={active_win_index}
+            update active_window={get_active_win(eww_data)}
         eww -c {environ["YZSHELL_BAR_DIR"]} \\
-            update windows="{json.dumps(data).replace("\"", "\\\"")}"
+            update windows="{json.dumps(eww_data).replace("\"", "\\\"")}"
         """,
         shell=True,
     )
 
-    #print(json.dumps(data))
+    d = path.dirname(environ["YZSHELL_TASKBAR_FILE"])
+    if path.exists(d) == False:
+        makedirs(d)
+    with open(environ["YZSHELL_TASKBAR_FILE"], "w") as f:
+        json.dump(eww_data, f)
+
+    #print(json.dumps(eww_data))

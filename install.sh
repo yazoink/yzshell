@@ -356,6 +356,7 @@ export YZSHELL_CACHE_DIR=${HOME}/.cache/yzshell
 export YZSHELL_TEMPLATE_CACHE_DIR=${HOME}/.cache/yzshell/built_templates
 export YZSHELL_WALLPAPER_CACHE_DIR=${HOME}/.cache/yzshell/wallpapers
 export YZSHELL_WALLPAPER_LOCKFILE=${HOME}/.cache/yzshell/wallpapers.lock
+export YZSHELL_TASKBAR_FILE=${HOME}/.cache/yzshell/taskbar.json
 export YZSHELL_REMINDERS_FILE=${HOME}/.config/yzshell/reminders.json" | tee "${ENV_FILE}" > /dev/null
 
     if ! $skip_configuration; then                                 # configuration 2
