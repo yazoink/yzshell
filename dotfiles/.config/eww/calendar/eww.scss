@@ -6,7 +6,7 @@
     padding-top: $padding;
     padding-bottom: $padding;
     .date {
-      font-size: 13pt;
+      font-size: $heading-small-size;
       font-style: italic;
       opacity: 0.5;
     }
@@ -23,16 +23,16 @@
     //opacity: $disabled-opacity; doesn't work
   }
   calendar.header {
-    margin-bottom: 4px;
+    margin-bottom: $padding-small;
     border-bottom: 1px solid $surface1;
   }
   calendar.day-number,
   calendar.week-number {
-    padding: 2px;
+    padding: $padding-small / 2;
   }
   calendar:selected {
     color: $accent;
-    border-radius: 4px;
+    border-radius: $inner-radius-small;
     background-color: $surface1;
   }
 }
@@ -98,11 +98,6 @@
           padding: $padding;
           &:hover {
             background-color: $surface2;
-          }
-          .reminder-date {
-            font-size: 13pt;
-            font-weight: bold;
-            color: $accent;
           }
           .reminder-time {
             font-style: italic;

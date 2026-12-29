@@ -6,11 +6,11 @@
       background-color: transparent;
     }
     &:hover {
-      background-image: linear-gradient($surface3);
+      background: $surface3;
     }
   }
   .power-button {
-    background-color: $surface;
+    background-color: $surface1;
     border-radius: $inner-radius;
     font-weight: bold;
     .power-button-icon {
@@ -62,6 +62,6 @@
     }
   }
   .action {
-    font-size: 13pt;
+    font-size: $heading-small-size;
   }
 }

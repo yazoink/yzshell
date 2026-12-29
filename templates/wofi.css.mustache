@@ -11,35 +11,35 @@ window {
 #outer-box {
   background: @background;
   border: 1px solid @surface1;
-  border-radius: 16px;
-  padding: 8px;
+  border-radius: {{rounding}}px;
+  padding: {{padding}}px;
   /*box-shadow: 0 0 50px rgba(0, 0, 0, 0.4);*/
   color: @foreground;
 }
 
 #input, #input:focus {
-  margin-bottom: 8px;
-  border-radius: 8px;
+  margin-bottom: {{padding}}px;
+  border-radius: {{inner_rounding}}px;
   background: @surface1;
   border: transparent;
   outline: transparent;
   box-shadow: none;
-  padding-left: 8px;
-  padding-right: 8px;
+  padding-left: {{padding}}px;
+  padding-right: {{padding}}px;
   padding-top: 0;
   padding-bottom: 0;
-  padding: 0 8px;
+  padding: 0 {{padding}}px;
   color: @foreground;
 }
 
 #inner-box {
-  border-radius: 8px;
+  border-radius: {{inner_rounding}}px;
   padding: none;
 }
 
 #entry, #selected, #unselected, #entry:focus {
-  padding: 4px;
-  border-radius: 8px;
+  padding: {{padding_small}}px;
+  border-radius: {{inner_rounding}}px;
   border: transparent;
   outline: transparent;
   font-weight: bold;
@@ -54,7 +54,7 @@ window {
 }
 
 #img {
-  padding-right: 8px;
+  padding-right: {{padding}}px;
 }
 
 /*#input > image.left {

@@ -62,10 +62,11 @@
         :spacing 8
         :valign "center"
         (label
+          :class "scheme-preview-heading"
           :text {scheme.scheme}
           :halign "start"
           :hexpand true
-          :style "color: #${scheme["foreground"]}; font-weight: bold; font-size: 15pt; margin-left: 8px;"
+          :style "color: #${scheme["foreground"]};"
         )
         (stack 
           :halign "end"
@@ -109,14 +110,13 @@
         :spacing 8
         :style `background-color: transparentize(#${scheme["foreground"]}, 0.9);`
         (label
-          ;:class "mono"
+          :class "scheme-preview-heading"
           :halign "start"
           :hexpand true
-          :style "color: #${scheme[scheme.accent]}; font-weight: bold; font-size: 13pt;"
+          :style "color: #${scheme[scheme.accent]};"
           :text "Author(s)"
         )
         (label
-          ;:class "mono"
           :halign "start"
           :hexpand true
           :text {scheme.author}
@@ -135,17 +135,16 @@
         :spacing 8
         :style `background-color: transparentize(#${scheme["foreground"]}, 0.9);`
         (label
-          ;:class "mono"
+          :class "scheme-preview-heading"
           :halign "start"
           :hexpand true
-          :style "color: #${scheme[scheme.accent]}; font-weight: bold; font-size: 13pt;"
+          :style "color: #${scheme[scheme.accent]};"
           :text "Palette"
         )
         (box
           :class "scheme-colours"
           :halign "start"
           :hexpand false
-          :style "margin-bottom: 4px;"
           ;:style "background-color: transparentize(#${scheme["foreground"]}, 0.9);"
           (box
             :spacing 8
@@ -220,7 +219,6 @@
     (box
       :orientation "h"
       :space-evenly false
-      ;:style "margin-right: 8px;"
       (main_heading 
         :icon "" 
         :text "Colourscheme"

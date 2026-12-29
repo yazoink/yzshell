@@ -18,8 +18,8 @@ local function button(colour, on_click)
 	local btn = ht.RectangleBuilder
 		.begin()
 		:color(colour)
-		:size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, 16, 16))
-		:rounding(4)
+		:size(ht.dynamic_size(ht.HT_SIZE_ABSOLUTE, ht.HT_SIZE_ABSOLUTE, window_button_height, window_button_height))
+		:rounding(rounding_small)
 		:commence()
 	btn:set_receives_mouse(true)
 	btn:set_mouse_button(function(mouse_button, pressed)
@@ -52,8 +52,8 @@ hl.decoration.register("titlebar", {
 		local bar = ht.RectangleBuilder
 			.begin()
 			:rounding({
-				top_left = 16, -- set to 19 instead of 16 if rounding power is 4
-				top_right = 16,
+				top_left = rounding, -- set to 19 instead of 16 if rounding power is 4
+				top_right = rounding,
 				bottom_left = 0,
 				bottom_right = 0,
 			})

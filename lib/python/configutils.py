@@ -43,6 +43,7 @@ def get_default_config():
         "xdg_pictures_dir": path.expanduser("~/pic"),
         "xdg_music_dir": music_dir,
         "xdg_videos_dir": path.expanduser("~/vid"),
+        "rounding": 16
     }
     # NOTE:
     # Commenting here instead of the file since json doesn't support comments 
@@ -89,6 +90,11 @@ def get_mustache_data(cfg=None, sch=None):
     if sch == None:
         sch = get_colourscheme(cfg["colourscheme"])
     data = cfg | sch
+    data["padding"] = int(data["rounding"] / 2)
+    data["window_button_height"] = data["rounding"]
+    data["padding_small"] = int(data["padding"] / 2)
+    data["inner_rounding"] = int(data["rounding"] - data["padding"])
+    data["inner_rounding_small"] = int(data["inner_rounding"] - data["padding_small"])
     data["prefer_dark_theme"] = "false"
     data["icon_theme"] = "Papirus"
     data["cursor_theme"] = "BreezeX"

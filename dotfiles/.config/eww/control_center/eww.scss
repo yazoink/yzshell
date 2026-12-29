@@ -1,10 +1,5 @@
 .control-center-box {
   .user-box {
-    .reveal-button {
-      padding-right: 27px;
-      opacity: $disabled-opacity;
-      font-size: 17pt;
-    }
     .profile-image {
       background-size: cover;
       background-position: center;
@@ -17,14 +12,14 @@
     .username-hostname {
       font-weight: bold;
       .username {
-        font-size: 18pt;
+        font-size: $heading-large-size;
       }
       .at {
         color: $accent;
-        font-size: 18pt;
+        font-size: $heading-large-size;
       }
       .hostname {
-        font-size: 18pt;
+        font-size: $heading-large-size;
       }
     }
     .os-version {
@@ -64,20 +59,12 @@
     font-size: 40pt;
   }
   button, entry {
-    background-color: $surface2;
     padding: $padding;
-    border-radius: $inner-radius;
-  }
-  button:hover {
-    background-color: $surface3;
-  }
-  .vertical-separator label {
-    font-size: 5pt;
   }
 
   .recording-label {
     font-weight: bold;
-    font-size: 13pt;
+    font-size: $heading-small-size;
   }
   .combo-box, .combo-box button, .combo-box label {
     color: transparent;
@@ -131,23 +118,13 @@
       background-color: transparent;
       .song {
         font-weight: bold;
-        font-size: 14pt;
+        font-size: $heading-small-size;
       }
       .artist {
         opacity: $disabled-opacity;
       }
       &:hover {
         background: transparent;
-      }
-    }
-    .controls button {
-      background-color: $surface2;
-      font-family: "Font Awesome 7 Free";
-      font-weight: bold;
-      font-size: 13pt;
-      padding: $padding;
-      &:hover {
-        background: $surface3;
       }
     }
   }
@@ -157,11 +134,11 @@
   .monitor-item {
     background-color: $surface2;
     border-radius: $inner-radius;
-    min-height: 50px;
+    min-height: $icon-large-size;
     min-width: 135px;
     .usage {
       //font-weight: bold;
-      font-size: 13pt;
+      font-size: $heading-small-size;
       color: $fg;
       padding: $padding;
     }
@@ -170,7 +147,7 @@
       border-top-left-radius: $inner-radius;
       border-bottom-left-radius: $inner-radius;
       color: $bg;
-      font-size: 24pt;
+      font-size: $icon-large-font-size;
       font-weight: bold;
       padding: $padding;
       &.red { background-color: $red; }
@@ -203,7 +180,7 @@
     font-weight: bold;
   }
   .apparent_temp {
-    font-size: 13pt;
+    font-size: $heading-small-size;
     font-weight: bold;
     // font-style: italic;
     // opacity: $disabled-opacity;
@@ -235,7 +212,7 @@
     .entry {
       min-height: 70px;
       border-radius: $inner-radius;
-      padding: 0 $padding / 2;
+      padding: 0 $padding-small;
       padding-right: 0;
       background-color: transparent;
       .app-icon {
@@ -250,7 +227,7 @@
       }
       .arrow {
         opacity: $disabled-opacity;
-        margin-right: $padding / 2;
+        margin-right: $padding-small;
       }
       &:hover {
         background: $surface2;
@@ -273,14 +250,14 @@
   border-radius: $inner-radius;
   entry {
     //font-size: 13pt;
-    padding: $padding / 2;
+    padding: $padding-small;
   }
   .search-icon {
     font-family: "Font Awesome 7 Free";
     font-weight: bold;
-    font-size: 18pt;
-    min-width: 30px;
-    min-height: 30px;
+    font-size: $icon-medium-font-size;
+    min-width: $icon-medium-size;
+    min-height: $icon-medium-size;
     padding: $padding;
     background-color: $accent;
     border-top-left-radius: $inner-radius;

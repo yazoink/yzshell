@@ -53,11 +53,11 @@
     background-color: var(--overlay) !important;
     color: var(--text) !important;
     border-color: var(--outline) !important;
-    border-radius: 8px !important;
+    border-radius: {{inner_rounding}}px !important;
     --input-text-background-color: var(--text) !important;
     --input-text-color: var(--text) !important;
     --input-text-border-color: var(--outline) !important;
-    --input-text-border-radius: 8px !important;
+    --input-text-border-radius:{{inner_rounding}}px !important;
   }
 
   /* Message Bar styling */
@@ -80,7 +80,7 @@
 
   .toggle-button::before {
     background-color: var(--text) !important;
-    margin: 3px !important;
+    margin: {{padding_small}}px !important;
   }
 
   .toggle-button[aria-pressed="true"],
@@ -199,7 +199,7 @@
   .dialog-content-box {
     background-color: var(--base) !important;
     border: 1px solid var(--outline) !important;
-    border-radius: 8px !important;
+    border-radius:{{inner_rounding}}px !important;
   }
   
   /* Sub-dialog Close (X) button hover effect */
@@ -277,7 +277,7 @@
   moz-button[type="ghost"]:hover::part(button),
   button:has(img[src*="arrow-left.svg"]):hover {
     background-color: var(--hl_med) !important;
-    border-radius: 4px !important;
+    border-radius: {{inner_rounding_small}}px !important;
   }
 }
 
@@ -300,7 +300,7 @@
   vbox {
     background-color: var(--overlay) !important;
     color: var(--text) !important;
-    padding: 14px !important;
+    padding: {{padding}}px !important;
   }
 
   /* Labels and text elements */
@@ -320,7 +320,7 @@
     background-color: var(--surface) !important;
     color: var(--text) !important;
     border-color: var(--outline) !important;
-    border-radius: 6px !important;
+    border-radius: {{inner_rounding}}px !important;
     transition: border-color 0.15s ease !important;
   }
 
@@ -336,7 +336,7 @@
     background-color: var(--surface) !important;
     color: var(--text) !important;
     border: 1px solid var(--outline) !important;
-    border-radius: 6px !important;
+    border-radius: {{inner_rounding}}px !important;
   }
 
   /* Tree Columns (List headers) */
@@ -395,11 +395,11 @@
   }
 
   radio > .radio-check {
-    border-radius: 50% !important;
+    border-radius: {{inner_rounding_small}}px !important;
   }
 
   checkbox > .checkbox-check {
-    border-radius: 3px !important;
+    border-radius: {{inner_rounding_small}}px !important;
   }
 
   /* Radio: selected state — primary dot on base background */
@@ -430,8 +430,8 @@
   button, dialog::part(button) {
     background-color: var(--overlay) !important;
     color: var(--text) !important;
-    border-radius: 6px !important;
-    margin-top: 16px !important;
+    border-radius: {{inner_rounding_small}}px !important;
+    margin-top: {{rounding}}px !important;
   }
 
   button:hover {
@@ -454,7 +454,7 @@
   vbox, groupbox {
     background-color: var(--overlay) !important;
     color: var(--text) !important;
-    padding: 10px !important;
+    padding: {{padding}}px !important;
   }
 
   /* Button row — same overlay fill, no extra padding */
@@ -493,7 +493,7 @@
     background-color: transparent !important;
     color: var(--text) !important;
     border: none !important;
-    border-radius: 6px !important;
+    border-radius: {{inner_rounding}}px !important;
   }
 
   button:hover {
@@ -532,7 +532,7 @@
   input[type="password"],
   input[type="search"],
   input:not([type="checkbox"]):not([type="radio"]) {
-    padding: 8px 12px !important;
+    padding: {{padding}}px !important;
   }
 
   /* Restore left padding for the search input to avoid icon overlap */

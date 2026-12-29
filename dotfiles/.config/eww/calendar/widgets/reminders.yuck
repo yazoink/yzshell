@@ -7,12 +7,7 @@
             :orientation "v"
             :halign "fill"
             :space-evenly false
-            (label
-                :text {r.date}
-                :halign "start"
-                :hexpand true
-                :class "reminder-date"
-            )
+            (heading :size "small" :text {r.date})
             (label
                 :text {r.time}
                 :halign "start"

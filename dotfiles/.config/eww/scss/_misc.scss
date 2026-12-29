@@ -1,7 +1,3 @@
-$padding: 8px;
-$outer-radius: 16px;
-$inner-radius: 8px;
-
 * {
   all: unset;
   color: $fg;
@@ -26,7 +22,7 @@ checkbutton {
   border-radius: $inner-radius;
   border: 2px solid $surface3;
   background-color: $surface2;
-  margin: 7px 0;
+  margin: $padding 0;
 }
 
 checkbutton:checked {
@@ -41,15 +37,15 @@ checkbutton:checked {
   font-weight: bold;
   //padding: $padding / 4 $padding / 2;
   &.heading-small {
-    font-size: 13pt;
+    font-size: $heading-small-size;
     color: $accent;
   }
   &.heading-medium {
-    font-size: 15pt;
+    font-size: $heading-medium-size;
     color: $accent;
   }
   &.heading-large {
-    font-size: 19pt;
+    font-size: $heading-large-size;
   }
 }
 
@@ -166,6 +162,7 @@ checkbutton:checked {
 .vertical-separator label {
   font-weight: bold;
   font-family: "Font Awesome 7 Free";
+  font-size: 5pt;
 }
 
 .icon, .heading-icon {
@@ -210,9 +207,9 @@ checkbutton:checked {
   background-color: $surface1;
   border-radius: $inner-radius;
   .menu-button-icon {
-    font-size: 18pt;
-    min-width: 30px;
-    min-height: 30px;
+    font-size: $icon-medium-font-size;
+    min-width: $icon-medium-size;
+    min-height: $icon-medium-size;
   }
   label {
     font-weight: bold;
@@ -308,9 +305,9 @@ menu * {
     border-radius: 0;
     border-top-left-radius: $inner-radius;
     border-bottom-left-radius: $inner-radius;
-    min-width: 20px;
-    min-height: 20px;
-    font-size: 12pt;
+    min-width: $icon-small-size;
+    min-height: $icon-small-size;
+    font-size: $icon-small-font-size;
   }
   entry {
     padding: $padding;
@@ -378,20 +375,20 @@ entry selection {
 }
 
 scrollbar {
-  margin: $padding / 2;
+  margin: $padding-small;
   margin-left: 0;
   background-color: $surface1;
-  border-radius: $inner-radius / 2;
-  min-width: 16px;
+  border-radius: $inner-radius-small;
+  min-width: $window_button_height;
   trough {
     background-color: $surface1;
-    border-radius: $inner-radius / 2;
-    min-width: 16px;
+    border-radius: $inner-radius-small;
+    min-width: $window_button_height;
   }
   slider {
     background-color: $disabled;
-    border-radius: $inner-radius / 2;
-    min-width: 16px;
+    border-radius: $inner-radius-small;
+    min-width: $window_button_height;
   }
   &:hover slider { background-color: $accent; }
 }

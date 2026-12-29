@@ -25,7 +25,7 @@
 }
 
 .colourschemes { // colourschemes
-  .next-prev-buttons { margin-right: 22px; }
+  .next-prev-buttons { margin-right: $window_button_height + $padding-small; }
   scrollbar trough, .next-prev-buttons button { 
     background-color: $surface2; 
     box-shadow: 0 0 $padding / 2 rgba(0, 0, 0, 0.4);
@@ -51,7 +51,7 @@
       margin-left: $padding * 2;
       margin-right: $padding * 2;
       border-radius: $outer-radius;
-      box-shadow: 0 0 $padding / 2 rgba(0, 0, 0, 0.4);
+      box-shadow: 0 0 $padding-small rgba(0, 0, 0, 0.4);
       .header {
         label {
           font-weight: bold;
@@ -60,7 +60,7 @@
           padding: $padding * 1.5;
         }
         .window-button {
-          border-radius: 4px;
+          border-radius: $inner-radius-small;
         }
       }
       .body {
@@ -77,12 +77,18 @@
           font-weight: bold;
           font-size: $heading-small-size;
         }
+        .scheme-preview-heading {
+          font-weight: bold;
+          font-size: $heading-medium-size;
+          margin-left: $padding-small;
+        }
         .author-name { font-weight: normal; }
         .scheme-colours {
           //padding: $padding;
           //button { padding: 0; }
+          margin-bottom: $padding-small;
           .colour {
-            border-radius: $inner-radius / 2;
+            border-radius: $inner-radius-small;
             background-image: none;
           }
         }

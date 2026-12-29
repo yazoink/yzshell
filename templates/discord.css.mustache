@@ -19,11 +19,11 @@ body {
   font-weight: normal /* normal text font weight. DOES NOT AFFECT BOLD TEXT */;
 
 
-  --radius-lg: 8px;
-  --radius-md: 8px;
-  --radius-sm: 8px;
+  --radius-lg: {{inner_rounding}}px;
+  --radius-md: {{inner_rounding}}px;
+  --radius-sm: {{inner_rounding}}px;
   /* sizes */
-  --gap: 8px; /* spacing between panels */
+  --gap: {{padding}}px; /* spacing between panels */
   --divider-thickness: 2px; /* thickness of unread messages divider and highlighted message borders */
   --border-thickness: 0px; /* thickness of borders around main panels. DOES NOT AFFECT OTHER BORDERS */
 
@@ -43,7 +43,7 @@ body {
 
   /* window controls */
   --custom-window-controls: on; /* off: default window controls, on: custom window controls */
-  --window-control-size: 14px; /* size of custom window controls */
+  --window-control-size: {{window_button_height}}px; /* size of custom window controls */
 
  /* dms button options */
     --custom-dms-icon: off; /* off: use default discord icon, hide: remove icon entirely, custom: use custom icon */
@@ -73,7 +73,7 @@ body {
   /* chatbar options */
   --custom-chatbar: aligned; /* off: default chatbar, aligned: chatbar aligned with the user panel, separated: chatbar separated from chat */
   --chatbar-height: 47px; /* height of the chatbar (52px by default, 47px recommended for aligned, 56px recommended for separated) */
-  --chatbar-padding: 8px; /* padding of the chatbar. only applies in aligned mode. */
+  --chatbar-padding: {{padding}}px; /* padding of the chatbar. only applies in aligned mode. */
 
   /* other options */
   --small-user-panel: on; /* off: default user panel, on: smaller user panel like in old discord */
@@ -178,10 +178,10 @@ body {
   --accent-5: #{{accent}}; /* accent buttons when clicked */
 
   .messagesWrapper__36d07 ::-webkit-scrollbar {
-    width: 10px;
+    width: {{window_button_height}}px;
   }
   .peopleColumn__133bf ::-webkit-scrollbar {
-    width: 8px;
+    width: {{padding}}px;
   }
   .scrollerBase__99f8c:hover ::-webkit-scrollbar-thumb {
     background: transparent;

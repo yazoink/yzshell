@@ -4,7 +4,7 @@ window#osd {
 
 window#osd #container {
     background-color: #{{background}};
-    border-radius: 16px;
+    border-radius: {{rounding}}px;
     border: 1px solid #{{surface1}};
     color: #{{foreground}};
     padding: 24px 28px;
@@ -17,8 +17,8 @@ label {
 progressbar,
 segmentedprogress, 
 trough {
-    min-height: 16px;
-    border-radius: 4px;
+    min-height: {{window_button_height}}px;
+    border-radius: {{inner_rounding_small}}px;
 }
 
 trough,

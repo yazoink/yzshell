@@ -25,15 +25,15 @@
     --toolbox-bgcolor-inactive: #{{surface1}} !important;
     --zen-themed-toolbar-bg-transparent: #{{surface1}} !important;
     --input-color: #{{foreground}} !important;
-    --zen-native-inner-radius: 16px !important;
+    --zen-native-inner-radius: {{rounding}}px !important;
     --zen-toolbar-height: 48px !important;
     --toolbarbutton-hover-background: #{{surface1}} !important;
     --panel-color: #{{foreground}} !important;
     --panel-border-color: #{{surface1}} !important;
-    --panel-border-radius: 16px !important;
+    --panel-border-radius: {{rounding}}px !important;
     --zen-toolbar-element-bg: #{{surface1}} !important;
-    --toolbarbutton-border-radius: 8px !important;
-    --button-border-radius: 8px !important;
+    --toolbarbutton-border-radius: {{inner_rounding}}px !important;
+    --button-border-radius: {{inner_rounding}}px !important;
     }
 
     .zen-toolbar-background {
@@ -47,7 +47,7 @@
     &,
     &::before,
     &::after {
-        border-radius: 8px !important;;
+        border-radius: {{inner_rounding}}px !important;;
     }
     &,
         &::before {
@@ -63,7 +63,7 @@
 
     #urlbar[breakout-extend="true"] {
         & .urlbar-background {
-        border-radius: 8px !important;
+        border-radius: {{inner_rounding}}px !important;
         border: none !important;
         box-shadow: none !important;
         outline: none !important;
@@ -75,7 +75,7 @@
     }
 
     .tab-content {
-    padding: 0 8px !important;
+    padding: 0{{padding}}px !important;
     }
 
     .tabbrowser-tab[zen-essential="true"], #zen-welcome-initial-essentials-browser-sidebar-essentials .tabbrowser-tab {
@@ -86,20 +86,20 @@
 
     :is(menupopup, panel) {
     &::part(content) {
-        border-radius: 8px !important;
+        border-radius: {{inner_rounding}}px !important;
         border: 1px solid #{{surface1}} !important;
         box-shadow: none !important;
     }
     }
 
     .menupopup-arrowscrollbox {
-        border-radius: 8px !important;
+        border-radius: {{inner_rounding}}px !important;
         border: 1px solid #{{surface1}} !important;
         box-shadow: none !important;
     }
 
     menuitem {
-    border-radius: 4px !important;
+    border-radius: {{inner_rounding_small}}px !important;
     }
 
     menuitem {
@@ -109,7 +109,7 @@
     }
 
     menupopup {
-    --panel-padding: 8px !important;
+    --panel-padding: {{padding}}px !important;
     }
 
     menuseparator {
@@ -143,8 +143,8 @@
     background-color: #{{background}} !important;
     }
 
-    #zen-workspaces-button {
-    background-color: #{{background}} !important;
+    #zen-workspaces-button .subviewbbutton {
+        background-color: #{{background}} !important;
     }
 
     .urlbar-background {
@@ -165,7 +165,7 @@
     }
 
     #urlbar-input::selection {
-    border-radius: 8px !important;
+    border-radius: {{inner_rounding}}px !important;
     background-color: #{{accent}} !important;
     color: #{{background}} !important;
     }
@@ -264,7 +264,7 @@
     #tabbrowser-tabs {
     & .tabbrowser-tab {
     & .tab-background {
-        border-radius: 8px !important;
+        border-radius: {{inner_rounding}}px !important;
         box-shadow: none !important;
     }
     }
@@ -278,7 +278,7 @@
 
     #urlbar[breakout-extend="true"] {
     &, & .urlbar-background {
-        border-radius: 8px !important;
+        border-radius: {{inner_rounding}}px !important;
         box-shadow: none !important;
         outline: none !important;
     }
@@ -290,13 +290,13 @@
         background: #{{background}} !important;
         outline: none !important;
         border: 1px solid #{{surface1}} !important;
-        border-radius: 16px !important;
+        border-radius: {{rounding}}px !important;
     }
     }
 
     .urlbar-input-container {
     background-color: #{{surface1}} !important;
-    border-radius: 8px !important;
+    border-radius: {{inner_rounding}}px !important;
     }
 
     .urlbar[breakout][breakout-extend] {
@@ -304,10 +304,10 @@
         background-color: #{{surface1}} !important;
         height: 46px !important;
         color: #{{foreground}} !important;
-        margin: 8px !important;
+        margin: {{padding}}px !important;
         width: calc(100% - 16px) !important;;
-        padding-left: 8px !important;
-        padding-right: 8px !important;
+        padding-left: {{padding}}px !important;
+        padding-right: {{padding}}px !important;
     }
     }
 
@@ -320,7 +320,7 @@
 
 
 .urlbarView-row-inner {
-    border-radius: 8px !important;
+    border-radius: {{inner_rounding}}px !important;
 }
 
 .icon {
