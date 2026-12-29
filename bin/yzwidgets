@@ -115,6 +115,7 @@ def close_settings():
     subprocess.run(
         """
         eww close settings
+        eww update settings_selected=0
         """,
         shell=True,
         stdout=subprocess.DEVNULL,
@@ -213,6 +214,7 @@ def close_all_widgets():
         eww update wallpaper_mode=""
         eww update current_scheme=""
         eww update current_wallpaper=""
+        eww update settings_selected=0
         """,
         shell=True,
         stdout=subprocess.DEVNULL,
