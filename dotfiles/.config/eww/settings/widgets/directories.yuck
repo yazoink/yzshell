@@ -58,8 +58,56 @@
             :orientation "v"
             :spacing 8
             :space-evenly false
+            (heading :size "medium" :text "Home folders")
             (dir_setting
-                :heading "Music library"
+                :heading "Desktop"
+                :value xdg_desktop_dir
+                :variable "xdg_desktop_dir"
+            )
+            (dir_setting
+                :heading "Downloads"
+                :value xdg_download_dir
+                :variable "xdg_download_dir"
+            )
+            (dir_setting
+                :heading "Templates"
+                :value xdg_templates_dir
+                :variable "xdg_desktop_dir"
+            )
+            (dir_setting
+                :heading "Public"
+                :value xdg_publicshare_dir
+                :variable "xdg_publicshare_dir"
+            )
+            (dir_setting
+                :heading "Documents"
+                :value xdg_documents_dir
+                :variable "xdg_documents_dir"
+            )
+            (dir_setting
+                :heading "Pictures"
+                :value xdg_pictures_dir
+                :variable "xdg_pictures_dir"
+            )
+            (dir_setting
+                :heading "Music"
+                :value xdg_music_dir
+                :variable "xdg_music_dir"
+            )
+            (dir_setting
+                :heading "Videos"
+                :value xdg_videos_dir
+                :variable "xdg_videos_dir"
+            )
+        )
+        (box
+            :class "inner-box dir-settings-box"
+            :orientation "v"
+            :spacing 8
+            :space-evenly false
+            (heading :size "medium" :text "Misc.")
+            (dir_setting
+                :heading "MPD library"
                 :value music_dir
                 :variable "music_dir"
                 :extra_commands "$YZSHELL_EWW_SCRIPT_DIR/update_music_dir.py '${music_dir}'"

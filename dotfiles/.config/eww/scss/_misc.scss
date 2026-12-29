@@ -42,9 +42,11 @@ checkbutton:checked {
   //padding: $padding / 4 $padding / 2;
   &.heading-small {
     font-size: 13pt;
+    color: $accent;
   }
   &.heading-medium {
     font-size: 15pt;
+    color: $accent;
   }
   &.heading-large {
     font-size: 19pt;

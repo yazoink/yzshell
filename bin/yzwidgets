@@ -103,6 +103,14 @@ def open_settings(screen, config):
         eww update terminal='{config["terminal"]}'
         eww update file_manager='{config["file_manager"]}'
         eww update web_browser='{config["web_browser"]}'
+        eww update xdg_desktop_dir='{config["xdg_desktop_dir"]}'
+        eww update xdg_download_dir='{config["xdg_download_dir"]}'
+        eww update xdg_templates_dir='{config["xdg_templates_dir"]}'
+        eww update xdg_publicshare_dir='{config["xdg_publicshare_dir"]}'
+        eww update xdg_documents_dir='{config["xdg_documents_dir"]}'
+        eww update xdg_pictures_dir='{config["xdg_pictures_dir"]}'
+        eww update xdg_music_dir='{config["xdg_music_dir"]}'
+        eww update xdg_videos_dir='{config["xdg_videos_dir"]}'
         """,
         shell=True,
         stdout=subprocess.DEVNULL,
@@ -251,7 +259,7 @@ def help(exitcode=0):
 
 
 if __name__ == "__main__":
-    #environ["GTK_OVERLAY_SCROLLING"] = "0" set in hyprland conf now
+    environ["GTK_OVERLAY_SCROLLING"] = "0"
     argc = len(argv)
     if argc > 1:
         match argv[1]:
