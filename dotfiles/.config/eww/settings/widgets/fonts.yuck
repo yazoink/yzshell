@@ -83,7 +83,7 @@
             :valign "center"
             :vexpand true
             (label
-                :style "opacity: 0.4; font-style: italic;"
+                :class "not-found"
                 :limit-width 30
                 :show-truncated true
                 :text "Current: ${current_font}"

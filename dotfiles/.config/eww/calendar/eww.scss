@@ -19,7 +19,7 @@
     }
   }
   calendar:indeterminate {
-    color: $disabled;
+    opacity: $disabled-opacity;
   }
   calendar.header {
     margin-bottom: 4px;
@@ -105,7 +105,8 @@
           }
           .reminder-time {
             font-style: italic;
-            opacity: 0.4;
+            //opacity: $disabled-opacity; doesn't work
+            color: $disabled;
           }
         }
       }

@@ -2,7 +2,7 @@
   .user-box {
     .reveal-button {
       padding-right: 27px;
-      opacity: 0.4;
+      opacity: $disabled-opacity;
       font-size: 17pt;
     }
     .profile-image {
@@ -28,7 +28,7 @@
       }
     }
     .os-version {
-      opacity: 0.4;
+      opacity: $disabled-opacity;
       font-style: italic;
     }
   }
@@ -134,7 +134,7 @@
         font-size: 14pt;
       }
       .artist {
-        opacity: 0.4;
+        opacity: $disabled-opacity;
       }
       &:hover {
         background: transparent;
@@ -193,7 +193,7 @@
     padding: 0;
   }
   .timezone {
-    opacity: 0.4;
+    opacity: $disabled-opacity;
   }
   .temp-apparent-temp {
     padding: $padding 0;
@@ -206,7 +206,7 @@
     font-size: 13pt;
     font-weight: bold;
     // font-style: italic;
-    // opacity: 0.4;
+    // opacity: $disabled-opacity;
   }
 }
 
@@ -246,10 +246,10 @@
         font-weight: bold;
       }
       .desc {
-        opacity: 0.4;
+        opacity: $disabled-opacity;
       }
       .arrow {
-        opacity: 0.4;
+        opacity: $disabled-opacity;
         margin-right: $padding / 2;
       }
       &:hover {

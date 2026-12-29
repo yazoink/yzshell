@@ -258,7 +258,7 @@
       :orientation "h"
       :space-evenly false
       (label
-        :style "opacity: 0.4; font-style: italic;"
+        :class "not-found"
         :limit-width 60
         :show-truncated true
         :halign "start"

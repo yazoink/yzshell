@@ -17,8 +17,7 @@
             :vexpand true
             :spacing 4
             (button
-                :style {setting_weather ? "opacity: 0.4;" : ""}
-                :class {weather_unit == "celsius" ? "selected" : ""}
+                :class "${weather_unit == "celsius" ? "selected" : ""} ${setting_weather ? "not-found" : ""}"
                 :active {setting_weather ? false : true}
                 :onclick `(
                     ${EWW_CMD} update setting_weather=true
@@ -30,8 +29,7 @@
                 "Celsius"
             )
             (button
-                :style {setting_weather ? "opacity: 0.4;" : ""}
-                :class {weather_unit == "farenheit" ? "selected" : ""}
+                :class "${weather_unit == "farenheit" ? "selected" : ""} ${setting_weather ? "not-found" : ""}"
                 :active {setting_weather ? false : true}
                 :onclick `(
                     ${EWW_CMD} update setting_weather=true
@@ -54,7 +52,7 @@
             :vexpand true
             :spacing 4
             (overlay
-                :style {setting_weather ? "opacity: 0.4;" : ""}
+                :class {setting_weather ? "not-found" : ""}
                 (input
                     :value weather_location
                     :active {setting_weather ? false : true}
@@ -74,7 +72,7 @@
                 :tooltip "Confirm"
                 :size "small"
                 :colour "green"
-                :style {setting_weather ? "opacity: 0.4;" : ""}
+                :class {setting_weather ? "not-found" : ""}
                 :active {setting_weather ? false : true}
                 :command "$YZSHELL_EWW_SCRIPT_DIR/weather_location.py '${weather_location}' &"
             )

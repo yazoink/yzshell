@@ -111,9 +111,9 @@ menuitem {
     .menu-button .icon { color: $accent; }
     .collapsible {
         .collapsible-arrow {
-            opacity: 0.4;
+            color: $disabled;
             padding: $padding;
-            &:hover { opacity: 1; }
+            &:hover { color: $foreground; }
         }
         .tray { min-width: 20px; }
         .volume, .backlight, .tray {

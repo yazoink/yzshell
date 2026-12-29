@@ -14,7 +14,7 @@
                 :value value
                 :valign "center"
                 :vexpand true
-                :style {setting_dirs ? "opacity: 0.4" : ""}
+                :class {setting_dirs ? "not-found" : ""}
                 ;:width 250
                 :active {setting_dirs ? false : true}
                 :onchange "${EWW_CMD} update ${variable}='{}'"
@@ -28,7 +28,7 @@
             )
             (icon_button
                 :icon ""
-                :style {setting_dirs ? "opacity: 0.4" : ""}
+                :class {setting_dirs ? "not-found" : ""}
                 :active {setting_dirs ? false : true}
                 :tooltip "Confirm"
                 :size "small"

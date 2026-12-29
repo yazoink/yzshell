@@ -134,7 +134,7 @@
       :valign "center"
       :vexpand true
       (label
-          :style "opacity: 0.4; font-style: italic;"
+          :class "not-found"
           :text "Current: ${current_wallpaper}"
           :limit-width 30
           :show-truncated true
