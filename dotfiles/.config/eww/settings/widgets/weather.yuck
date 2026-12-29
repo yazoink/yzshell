@@ -17,25 +17,25 @@
             :vexpand true
             :spacing 4
             (button
-                :class "${weather_unit == "celsius" ? "selected" : ""} ${setting_weather ? "not-found" : ""}"
-                :active {setting_weather ? false : true}
+                :class "${weather_unit == "celsius" ? "selected" : ""} ${setting == "weather" ? "inactive" : ""}"
+                :active {setting == "weather" ? false : true}
                 :onclick `(
-                    ${EWW_CMD} update setting_weather=true
+                    ${EWW_CMD} update setting="weather"
                     yzconf set weather_unit "celsius"
                     ${EWW_CMD} poll weather_data
-                    ${EWW_CMD} update setting_weather=false
+                    ${EWW_CMD} update setting=""
                     ${EWW_CMD} update weather_unit="celsius"
                 ) &`
                 "Celsius"
             )
             (button
-                :class "${weather_unit == "farenheit" ? "selected" : ""} ${setting_weather ? "not-found" : ""}"
-                :active {setting_weather ? false : true}
+                :class "${weather_unit == "farenheit" ? "selected" : ""} ${setting == "weather" ? "inactive" : ""}"
+                :active {setting == "weather" ? false : true}
                 :onclick `(
-                    ${EWW_CMD} update setting_weather=true
+                    ${EWW_CMD} update setting="weather"
                     yzconf set weather_unit "farenheit"
                     ${EWW_CMD} poll weather_data
-                    ${EWW_CMD} update setting_weather=false
+                    ${EWW_CMD} update setting=""
                     ${EWW_CMD} update weather_unit="farenheit"
                 ) &`
                 "Farenheit"
@@ -52,17 +52,17 @@
             :vexpand true
             :spacing 4
             (overlay
-                :class {setting_weather ? "not-found" : ""}
+                :class {setting == "weather" ? "inactive" : ""}
                 (input
                     :value weather_location
-                    :active {setting_weather ? false : true}
+                    :active {setting == "weather" ? false : true}
                     :onchange "eww update weather_location='{}'"
                     :onaccept "$YZSHELL_EWW_SCRIPT_DIR/weather_location.py '{}' &"
                 )
                 (label
                     :halign "start"
                     :hexpand true
-                    :class "not-found placeholder"
+                    :class "inactive placeholder"
                     :visible {weather_location == "" ? true : false}
                     :text "default"
                 )
@@ -72,8 +72,9 @@
                 :tooltip "Confirm"
                 :size "small"
                 :colour "green"
-                :class {setting_weather ? "not-found" : ""}
-                :active {setting_weather ? false : true}
+                :class {setting == "weather" ? "not-found" : ""}
+                :active {setting == "weather" ? false : true}
+                :class {setting == "weather" ? "inactive" : ""}
                 :command "$YZSHELL_EWW_SCRIPT_DIR/weather_location.py '${weather_location}' &"
             )
         )

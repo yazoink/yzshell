@@ -12,12 +12,14 @@
             :hexpand true
             (input
                 :value value
+                :class {setting == variable ? "inactive" : ""}
+                :active {setting != variable}
                 :onchange "${EWW_CMD} update ${variable}='{}'"
                 :onaccept `(
-                    ${EWW_CMD} update setting_cmds=true
-                    ${EWW_CMD} update ${variable}="{}"
-                    yzconf set ${variable} "{}"
-                    ${EWW_CMD} update setting_cmds=false
+                    ${EWW_CMD} update setting="${variable}"
+                    $YZSHELL_EWW_SCRIPT_DIR/settings_change.py \
+                        "${variable}" "${value}"
+                    ${EWW_CMD} update setting=""
                 ) &`
             )
             (icon_button
@@ -25,14 +27,13 @@
                 :tooltip "Confirm"
                 :size "small"
                 :colour "green"
+                :class {setting == variable ? "inactive" : ""}
+                :active {setting != variable}
                 :command `(
-                    yzwidgets close all
-                    ${EWW_CMD} update ${variable}="${value}"
-                    yzconf set ${variable} "${value}"
-                    yzconf deploy_configs -s -r
-                    yzshell reload --no-wallpaper
-                    eww update settings_menu_item=4
-                    yzwidgets open settings
+                    ${EWW_CMD} update setting="${variable}"
+                    $YZSHELL_EWW_SCRIPT_DIR/settings_change.py \
+                        "${variable}" "${value}"
+                    ${EWW_CMD} update setting=""
                 ) &`
             )
         )

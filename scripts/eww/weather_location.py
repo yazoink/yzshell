@@ -11,7 +11,7 @@ if __name__ == "__main__":
         exit(1)
 
     subprocess.run(
-        "eww update setting_weather=true",
+        "eww update setting='weather'",
         shell=True
     )
 
@@ -34,7 +34,7 @@ if __name__ == "__main__":
         subprocess.run(
             """
             eww update weather_location="$(yzconf get weather_location)"
-            eww update setting_weather=false
+            eww update setting=""
             notify-send "Location invalid!" "Could not update settings"
             """,
             shell=True
@@ -45,7 +45,7 @@ if __name__ == "__main__":
         eww update weather_location="{location}"
         yzconf set weather_location "{location}"
         eww poll weather_data
-        eww update setting_weather=false
+        eww update setting=''
         #notify-send "Weather" "Location set to {location}"
         """,
         shell=True

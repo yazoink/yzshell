@@ -4,7 +4,7 @@
 ## Get data
 STATUS="$(mpc status)"
 COVER="/tmp/.music_cover.jpg"
-MUSIC_DIR="$HOME/mu"
+MUSIC_DIR="$(yzconf get music_dir)"
 
 ## Get status
 get_status() {
