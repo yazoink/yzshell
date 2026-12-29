@@ -11,7 +11,7 @@
     :x 4
     :y 4
     ;:height "85%"
-    :width "250px"
+    :width "300px"
     :anchor "bottom left"
   )
   :stacking "fg"
