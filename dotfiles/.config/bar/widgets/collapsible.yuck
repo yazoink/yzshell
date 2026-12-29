@@ -6,12 +6,23 @@
         :valign "fill"
         :spacing 4
         (eventbox
+            :height 20
+            :width 20
             :class "collapsible-arrow"
+            :tooltip {collapsible_state
+                ? "Open tray"
+                : "Close tray"
+            }
             :onclick {collapsible_state 
                 ? "${EWW_CMD} update collapsible_state=false"
                 : "${EWW_CMD} poll volume_icon; ${EWW_CMD} update collapsible_state=true"
             }
-            (label :text "" :class "icon")
+            (label 
+                :text {collapsible_state ? "" : ""} 
+                :class "icon"
+                :halign "end"
+                :hexpand true
+            )
         )
         (revealer
             :reveal collapsible_state
