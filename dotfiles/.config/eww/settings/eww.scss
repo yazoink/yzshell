@@ -56,8 +56,9 @@
         .next-prev-buttons { margin-right: 24px; }
         scrollbar trough, .next-prev-buttons button { 
           background-color: $surface2; 
-          box-shadow: 0 0 $padding rgba(0, 0, 0, 0.4);
+          box-shadow: 0 0 $padding / 2 rgba(0, 0, 0, 0.4);
         }
+        .next-prev-buttons button:hover { background-color: $surface3; }
         .colours-box-outer {
           border-radius: $inner-radius;
           background-repeat: repeat;
