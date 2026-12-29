@@ -15,13 +15,13 @@
     :orientation "h"
     :space-evenly false
     :class "calendar-container"
-    :spacing 4
+    :spacing spacing_small
     (calendar_reminders)
     (box
       :orientation "vertical"
       :space-evenly false
       :class "outer-box calendar-box"
-      :spacing 8
+      :spacing spacing
       :halign "fill"
       :valign "end"
       :vexpand true

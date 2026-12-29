@@ -1,7 +1,7 @@
 (defwidget yes_no [action cmd]
   (box
     :orientation "v"
-    :spacing 4
+    :spacing spacing_small
     :space-evenly false
     :valign "center"
     :vexpand true
@@ -9,7 +9,7 @@
     (label :text action :class "action")
     (box
       :orientation "h"
-      :spacing 4
+      :spacing spacing_small
       :space-evenly false
       :valign "center"
       :halign "center"
@@ -58,7 +58,7 @@
     :space-evenly false
     :vexpand false
     :valign "end"
-    :spacing 8
+    :spacing spacing
     ;:visible power_visible
     (for button in power_buttons_arr
       (power_button

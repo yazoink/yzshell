@@ -4,7 +4,7 @@
         :orientation "h"
         :space-evenly false
         :valign "fill"
-        :spacing 4
+        :spacing spacing_small
         (eventbox
             :height 20
             :width 20
@@ -30,12 +30,12 @@
             :duration "700ms"
             (box
                 :class "collapsible-content"
-                :spacing 4
+                :spacing spacing_small
                 :space-evenly false
                 (battery)
                 (volume)
                 (backlight)
-                (systray :class "tray" :spacing 8 :icon-size 14)
+                (systray :class "tray" :spacing spacing :icon-size 14)
             )
         )
     )
@@ -45,7 +45,7 @@
     (box
         :class "volume"
         :space-evenly false
-        :spacing 8
+        :spacing spacing
         (eventbox
             :class "volume-icon"
             :tooltip "Click to toggle mute, right click to open mixer"
@@ -71,7 +71,7 @@
     (box
         :class "backlight"
         :space-evenly false
-        :spacing 8
+        :spacing spacing
         :visible show_backlight
         (label 
             :class "icon" 

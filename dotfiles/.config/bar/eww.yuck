@@ -31,7 +31,7 @@
     (box
         :orientation "h"
         :space-evenly false
-        :spacing 4
+        :spacing spacing_small
         :halign "start"
         :hexpand true
         (menu_button)
@@ -43,7 +43,7 @@
     (box
         :orientation "h"
         :space-evenly false
-        :spacing 4
+        :spacing spacing_small
         :halign "center"
         :hexpand true
         (taskbar)
@@ -54,7 +54,7 @@
     (box
         :orientation "h"
         :space-evenly false
-        :spacing 4
+        :spacing spacing_small
         :halign "end"
         :hexpand true
         (collapsible)

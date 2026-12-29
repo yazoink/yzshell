@@ -23,7 +23,7 @@
     (box
       :orientation "v"
       :space-evenly false
-      :spacing 8
+      :spacing spacing
       (main_heading :icon "" :text "Settings")
       (settings_menu_button
         :index 1
@@ -86,7 +86,8 @@
     (box
       :orientation "h"
       :space-evenly false
-      (label :text icon :class "icon bg-${colour}")
+      :spacing spacing
+      (label :text icon :class "icon ${colour}")
       (label :text text)
     )
   )

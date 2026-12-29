@@ -50,7 +50,7 @@
             )
             (box 
                 :orientation "h" 
-                :spacing 8 
+                :spacing spacing 
                 :space-evenly false
                 (label 
                     :text icon 
@@ -101,7 +101,7 @@
     :class "next-prev-buttons"
     :orientation "h"
     :space-evenly false
-    :spacing 8
+    :spacing spacing
     :height 30
     :valign "end"
     :vexpand true

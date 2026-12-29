@@ -1,12 +1,12 @@
 (defwidget dir_setting [ value variable heading ]
     (box
         :orientation "h"
-        :spacing 8
+        :spacing spacing
         :space-evenly false
         (label :text "${heading}:")
         (box
             :orientation "h"
-            :spacing 4
+            :spacing spacing_small
             :space-evenly false
             :halign "end"
             :hexpand true
@@ -44,7 +44,7 @@
 (defwidget directories []
     (box
         :orientation "v"
-        :spacing 8
+        :spacing spacing
         :space-evenly false
         :class "dir-settings"
         :halign "fill"
@@ -52,7 +52,7 @@
         (box
             :class "inner-box dir-settings-box"
             :orientation "v"
-            :spacing 8
+            :spacing spacing
             :space-evenly false
             (heading :size "medium" :text "Home folders")
             (dir_setting
@@ -99,7 +99,7 @@
         (box
             :class "inner-box dir-settings-box"
             :orientation "v"
-            :spacing 8
+            :spacing spacing
             :space-evenly false
             (heading :size "medium" :text "Misc.")
             (dir_setting

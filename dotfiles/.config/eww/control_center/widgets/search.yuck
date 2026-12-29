@@ -9,7 +9,7 @@
     :vexpand true
     :class "app-search-bar"
     ;:visible control_center_visible
-    :spacing 8
+    :spacing spacing
     :height 50
     :width 318
     :style "margin: 9px; margin-left: 10px; margin-top: 7px;"
@@ -29,7 +29,7 @@
     :class "search-outer"
     :orientation "v"
     :space-evenly false
-    :spacing 8
+    :spacing spacing
     :valign "fill"
     (box ; results
       :halign "fill"
@@ -49,7 +49,7 @@
             :orientation "v"
             :valign "start"
             :vexpand true
-            :spacing 8
+            :spacing spacing
             (for app in search_results
               (button
                 :class "entry${search_selected == app["index"] ? " selected" : ""}"
@@ -60,7 +60,7 @@
                 (box
                   :orientation "h"
                   :space-evenly false
-                  :spacing 8
+                  :spacing spacing
                   (image :icon {app["icon"]} :icon-size "dialog" :class "app-icon")
                   (box
                     :orientation "v"

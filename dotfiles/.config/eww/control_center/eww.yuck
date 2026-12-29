@@ -18,14 +18,14 @@
     (box
       :orientation "vertical"
       :space-evenly false
-      :spacing 4
+      :spacing spacing_small
       (control_center_menu)
       (box
         :class "outer-box control-center-box"
         :orientation "vertical"
         :halign "fill"
         :space-evenly false
-        :spacing 8
+        :spacing spacing
         (user)
         (box
           :class "control-center-body"
@@ -33,7 +33,7 @@
           :space-evenly "false"
           :halign "fill"
           :valign "start"
-          :spacing 8
+          :spacing spacing
           ;(apps)
           (search)
           (launchers)

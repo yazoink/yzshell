@@ -2,11 +2,15 @@
 (defvar workspace_data "[]")
 (defvar windows "[]")
 (defvar active_window -1)
+(defvar active_wspace -1)
 (defvar collapsible_state false)
 (defvar volume_value 0)
 (defvar show_backlight true)
 (defvar show_battery true)
 (defvar battery_charging false)
+(defvar spacing 0)
+(defvar spacing_small 0)
+(defvar wspace_size 0)
 
 (defpoll battery_value
     :interval "3s"

@@ -11,12 +11,12 @@
     (box
         :class "monitor-box"
         :orientation "v"
-        :spacing 8
+        :spacing spacing
         :halign "fill"
         :hexpand true
         (box
             :orientation "h"
-            :spacing 8
+            :spacing spacing
             :halign "center"
             (monitor_usage
                 :name "cpu"
@@ -35,7 +35,7 @@
         )
         (box
             :orientation "h"
-            :spacing 8
+            :spacing spacing
             :halign "center"
             (monitor_usage
                 :name "disk"

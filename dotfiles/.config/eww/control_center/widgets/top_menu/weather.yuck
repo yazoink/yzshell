@@ -11,7 +11,7 @@
       :halign "center"
       :valign "center"
       :hexpand true
-      :spacing 8
+      :spacing spacing
       (label
         :class "icon weather-icon ${weather_data.colour}"
         :text {weather_data.icon}

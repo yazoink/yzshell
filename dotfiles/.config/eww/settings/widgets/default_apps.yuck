@@ -1,12 +1,12 @@
 (defwidget cmd_setting [ value variable heading ]
     (box
         :orientation "h"
-        :spacing 8
+        :spacing spacing
         :space-evenly false
         (label :text "${heading}:")
         (box
             :orientation "h"
-            :spacing 4
+            :spacing spacing_small
             :space-evenly false
             :halign "end"
             :hexpand true
@@ -43,7 +43,7 @@
 (defwidget default_apps []
     (box
         :orientation "v"
-        :spacing 8
+        :spacing spacing
         :space-evenly false
         :class "dir-settings"
         :halign "fill"
@@ -51,7 +51,7 @@
         (box
             :class "inner-box dir-settings-box"
             :orientation "v"
-            :spacing 8
+            :spacing spacing
             :space-evenly false
             (cmd_setting
                 :heading "Terminal"

@@ -30,13 +30,13 @@
         :class "window-buttons"
         :halign "start"
         :hexpand true
-        :spacing 8
+        :spacing spacing
         (for b in {scheme.window_buttons}
             (box 
               :class "window-button" 
               :width 16
               :height 16
-              :spacing 8
+              :spacing spacing
               :style "background-color: #${scheme[b]};"
             )
         )
@@ -51,7 +51,7 @@
     )
     (box
       :class "body"
-      :spacing 8
+      :spacing spacing
       :orientation "v"
       :space-evenly false
       :valign "start"
@@ -59,7 +59,7 @@
       (box
         :orientation "h"
         :space-evenly false
-        :spacing 8
+        :spacing spacing
         :valign "center"
         (label
           :class "scheme-preview-heading"
@@ -107,7 +107,7 @@
         :orientation "v"
         :halign "fill"
         :space-evenly false
-        :spacing 8
+        :spacing spacing
         :style `background-color: transparentize(#${scheme["foreground"]}, 0.9);`
         (label
           :class "scheme-preview-heading"
@@ -132,7 +132,7 @@
         :orientation "v"
         :halign "fill"
         :space-evenly false
-        :spacing 8
+        :spacing spacing
         :style `background-color: transparentize(#${scheme["foreground"]}, 0.9);`
         (label
           :class "scheme-preview-heading"
@@ -147,7 +147,7 @@
           :hexpand false
           ;:style "background-color: transparentize(#${scheme["foreground"]}, 0.9);"
           (box
-            :spacing 8
+            :spacing spacing
             :orientation "h"
             :halign "center"
             :hexpand true
@@ -184,7 +184,7 @@
           :class "colours-box"
           :orientation "v"
           :space-evenly false
-          :spacing 8
+          :spacing spacing
           (for scheme in colourschemes
             (scheme_preview :scheme scheme)
           )
@@ -213,7 +213,7 @@
     :class "colourschemes"
     :orientation "v"
     :space-evenly false
-    :spacing 8
+    :spacing spacing
     :halign "fill"
     :width 480
     (box
@@ -270,7 +270,7 @@
       (box
         :orientation "h"
         :space-evenly false
-        :spacing 4
+        :spacing spacing_small
         :halign "end"
         :hexpand true
         :valign "center"

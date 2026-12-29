@@ -4,7 +4,7 @@
         :reveal show_workspaces
         (box
             :class "module workspaces"
-            :spacing 8
+            :spacing spacing
             :space-evenly false
             :orientation "h"
             :valign "fill"
@@ -12,14 +12,20 @@
                 (button
                     :onclick `hyprctl dispatch \
                         'hl.dsp.focus({ workspace = ${w.name} })'`
-                    :class "workspace ${w.active ? "selected" : ""}"
+                    :class "workspace ${active_wspace == w.name ? "selected" : ""}"
                     :tooltip "Workspace ${w.name}, monitor ${w.monitor}"
                     :valign "center"
                     :vexpand true
                     (box
                         :orientation "h"
-                        :space-evenly true
-                        :height 16
+                        :space-evenly false
+                        (box :height wspace_size :width wspace_size)
+                        (revealer
+                            :reveal {active_wspace == w.name}
+                            :transition "slideright"
+                            :duration "300ms"
+                            (box :height wspace_size :width wspace_size)
+                        )
                     )
                 )
             )

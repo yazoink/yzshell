@@ -9,7 +9,7 @@
     :orientation "v"
     :space-evenly false
     :class "outer-box"
-    :spacing 8
+    :spacing spacing
     (stack
       :selected control_center_menu_item
       :class "inner-box ${control_center_menu_item == 4 ? " notes-box" : ""}"
@@ -31,7 +31,7 @@
         :orientation "h"
         :halign "center"
         :space-evenly false
-        :spacing 8
+        :spacing spacing
         (menu_button
           :name "Music"
           :tooltip "Music controls"

@@ -9,6 +9,8 @@
 (defvar stack_transition_horizontal "slideright")
 (defvar stack_transition_vertical "slidedown")
 (defvar back_button_visible false)
+(defvar spacing 0)
+(defvar spacing_small 0)
 
 ; calendar
 (defvar calendar_visible false)

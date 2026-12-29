@@ -7,7 +7,7 @@
     (box
       :orientation "horizontal"
       :space-evenly false
-      :spacing 4
+      :spacing spacing_small
       :halign "center"
       :class "clock"
       (label :text "${hour}")

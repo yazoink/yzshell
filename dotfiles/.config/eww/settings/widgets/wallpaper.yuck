@@ -10,7 +10,7 @@
   (box
     :class "fill-buttons"
     :space-evenly false
-    :spacing 4
+    :spacing spacing_small
     :halign "end"
     :hexpand true
     :valign "end"
@@ -31,7 +31,7 @@
     :valign "fill"
     :vexpand true
     :orientation "h"
-    :spacing 4
+    :spacing spacing_small
     :space-evenly false
     :class "wallpaper-search-bar"
     (search_bar
@@ -61,7 +61,7 @@
     :class "wp-box"
     :orientation "v"
     :space-evenly false
-    :spacing 8
+    :spacing spacing
     (box
       :orientation "h"
       :space-evenly false
@@ -84,12 +84,12 @@
           (box
             :class "wp-button-box"
             :orientation "v"
-            :spacing 8
+            :spacing spacing
             :space-evenly false
             (for row in wallpapers
               (box
                 :orientation "h"
-                :spacing 8
+                :spacing spacing
                 :halign "center"
                 :hexpand true
                 (for wallpaper in row
@@ -100,7 +100,7 @@
                     (box
                       :orientation "v"
                       :valign "center"
-                      :spacing 8
+                      :spacing spacing
                       :space-evenly false
                       (image 
                           :path "${get_env("YZSHELL_WALLPAPER_CACHE_DIR")}/${wallpaper}" 
@@ -127,7 +127,7 @@
     (box
       :orientation "h"
       :space-evenly false
-      :spacing 4
+      :spacing spacing_small
       :halign "fill"
       :valign "center"
       :vexpand true

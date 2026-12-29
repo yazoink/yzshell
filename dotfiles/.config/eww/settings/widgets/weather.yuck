@@ -6,7 +6,7 @@
         :valign "start"
         ;:hexpand true
         :vexpand true
-        :spacing 8
+        :spacing spacing
         (label :text "Unit:")
         (box
             :orientation "h"
@@ -15,7 +15,7 @@
             :valign "start"
             :hexpand true
             :vexpand true
-            :spacing 4
+            :spacing spacing_small
             (button
                 :class "${weather_unit == "celsius" ? "selected" : ""} ${setting == "weather" ? "inactive" : ""}"
                 :active {setting == "weather" ? false : true}
@@ -50,7 +50,7 @@
             :valign "center"
             ;:hexpand true
             :vexpand true
-            :spacing 4
+            :spacing spacing_small
             (overlay
                 :class {setting == "weather" ? "inactive" : ""}
                 (input
@@ -106,7 +106,7 @@
 (defwidget weather_settings []
     (box
         :orientation "v"
-        :spacing 8
+        :spacing spacing
         :space-evenly false
         :class "weather-settings"
         :halign "fill"

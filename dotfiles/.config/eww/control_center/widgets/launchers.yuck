@@ -6,7 +6,7 @@
     (box
       :orientation "v"
       :valign "start"
-      :spacing 8
+      :spacing spacing
       :space-evenly false
       :vexpand true
       (icon_button
@@ -41,7 +41,7 @@
     (box
       :orientation "v"
       :valign "end"
-      :spacing 8
+      :spacing spacing
       :space-evenly true
       :vexpand true
       (icon_button

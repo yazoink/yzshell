@@ -3,7 +3,7 @@
     :class "user-box"
     :orientation "horizontal"
     :valign "start"
-    :spacing 8
+    :spacing spacing
     :space-evenly false
     :halign "fill"
     :hexpand true

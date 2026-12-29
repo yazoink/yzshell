@@ -2,7 +2,7 @@
     (box
         :class "module taskbar"
         :orientation "h"
-        :spacing 4
+        :spacing spacing_small
         :space-evenly true
         :visible {windows == "[]" ? false : true}
         (for win in windows

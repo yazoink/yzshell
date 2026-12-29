@@ -13,7 +13,7 @@
     :class "outer-box screenshot-box"
     :space-evenly false
     :vexpand false
-    :spacing 8
+    :spacing spacing
     (input
       :value screenshot_output
       :onchange "${EWW_CMD} update screenshot_output='{}'"
@@ -26,7 +26,7 @@
       :space-evenly false
       :vexpand false
       :valign "end"
-      :spacing 4
+      :spacing spacing_small
       (icon_button
         :icon ""
         :tooltip "Take a fullscreen screenshot"

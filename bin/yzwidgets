@@ -6,7 +6,7 @@ from sys import argv, exit
 from sys import path as sys_path
 
 sys_path.append(environ["YZSHELL_PYTHON_LIB_DIR"])
-from configutils import get_config
+from configutils import get_mustache_data
 
 
 def refresh_vars(config):
@@ -14,6 +14,8 @@ def refresh_vars(config):
         f"""
         [ ! -z "{environ["YZSHELL_WALLPAPER_LOCKFILE"]}" ] \
             && rm -rf {environ["YZSHELL_WALLPAPER_LOCKFILE"]}
+        eww update spacing={str(config["padding"])}
+        eww update spacing={str(config["padding_small"])}
         python {path.join(environ["YZSHELL_EWW_SCRIPT_DIR"], "wallpapers.py")} --page=0 --directory='{config["wallpaper_dir"]}' &
         python {path.join(environ["YZSHELL_EWW_SCRIPT_DIR"], "schemes_background.py")} &
         python {path.join(environ["YZSHELL_EWW_SCRIPT_DIR"], "schemes.py")} --page=0 --polarity=dark --refresh &
@@ -264,23 +266,23 @@ if __name__ == "__main__":
     if argc > 1:
         match argv[1]:
             case "init":
-                config = get_config()
+                config = get_mustache_data()
                 init_widgets(config)
             case "refresh":
-                config = get_config()
+                config = get_mustache_data()
                 refresh_widgets(config)
             case "open":
                 screen = get_screen()
                 if argc > 2:
                     match argv[2]:
                         case "screenshot":
-                            config = get_config()
+                            config = get_mustache_data()
                             open_screenshot(screen, config)
                         case "control_center":
-                            config = get_config()
+                            config = get_mustache_data()
                             open_control_center(screen, config)
                         case "settings":
-                            config = get_config()
+                            config = get_mustache_data()
                             open_settings(screen, config)
                         case "power":
                             open_power(screen)
@@ -308,21 +310,21 @@ if __name__ == "__main__":
                             if is_open("screenshot") == True:
                                 close_screenshot()
                             else:
-                                config = get_config()
+                                config = get_mustache_data()
                                 screen = get_screen()
                                 open_screenshot(screen, config)
                         case "control_center":
                             if is_open("control_center") == True:
                                 close_control_center()
                             else:
-                                config = get_config()
+                                config = get_mustache_data()
                                 screen = get_screen()
                                 open_control_center(screen, config)
                         case "settings":
                             if is_open("settings") == True:
                                 close_settings()
                             else:
-                                config = get_config()
+                                config = get_mustache_data()
                                 screen = get_screen()
                                 open_settings(screen, config)
                         case "power":

@@ -4,6 +4,10 @@ import json
 import subprocess
 from sys import argv, exit
 from os import environ
+from sys import path as sys_path
+
+sys_path.append(environ["YZSHELL_PYTHON_LIB_DIR"])
+from configutils import get_mustache_data
 
 
 def get_monitors():
@@ -50,6 +54,7 @@ def open_all():
         environ["YZSHELL_BAR_DIR"], 
         "daemon"
     ])
+    do_cmd("update_spacing")
     for m in monitors:
         open_single(m)
     #do_cmd("update_backlight")
@@ -110,6 +115,13 @@ def do_cmd(cmd):
                 environ["YZSHELL_BAR_DIR"],
                 "poll", "volume_icon"
             ])
+        case "update_spacing":
+            cfg = get_mustache_data()
+            subprocess.run(f"""
+            eww -c {environ["YZSHELL_BAR_DIR"]} update spacing={int(cfg["padding"])}
+            eww -c {environ["YZSHELL_BAR_DIR"]} update spacing_small={int(cfg["padding_small"])}
+            eww -c {environ["YZSHELL_BAR_DIR"]} update wspace_size={int(cfg["window_button_height"])}
+            """, shell=True)
         case _:
             print(f"Command '{cmd}' not recognised.")
             exit(1)

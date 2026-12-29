@@ -44,13 +44,10 @@ keep = [
 ]
 
 for i in range(0, len(wspaces)):
-    if wspaces[i]["name"] == active_wspace:
-        wspaces[i]["active"] = True
-    else:
-        if "special" in wspaces[i]["name"]:
-            wspaces.pop(i)
-            continue
-        wspaces[i]["active"] = False
+    if "special" in wspaces[i]["name"]:
+        wspaces.pop(i)
+        continue
+    wspaces[i]["active"] = False
     for key in list(wspaces[i].keys()):
         if key not in keep:
             wspaces[i].pop(key)
@@ -65,12 +62,15 @@ if len(wspaces) < 2:
     )
     exit(0)
 
+
 #print("wspaces: " + str(len(wspaces)))
 
 subprocess.run(
     f"""
     eww -c {environ["YZSHELL_BAR_DIR"]} \\
         update workspace_data="{json.dumps(wspaces).replace("\"", "\\\"")}"
+    eww -c {environ["YZSHELL_BAR_DIR"]} \\
+        update active_wspace={active_wspace}
     eww -c {environ["YZSHELL_BAR_DIR"]} \\
         update show_workspaces=true
     """,

@@ -1,7 +1,7 @@
 (defwidget font_picker []
     (box
         :class "font-picker"
-        :spacing 8
+        :spacing spacing
         :space-evenly false
         :orientation "v"
         (overlay
@@ -15,7 +15,7 @@
                     (label :class "not-found" :text {fonts_loading ? "Loading..." : "No results found..."})
                     (box
                         :class "font-list"
-                        :spacing 8
+                        :spacing spacing
                         :space-evenly true
                         :orientation "v"
                         :valign "start"
@@ -49,7 +49,7 @@
 (defwidget font_settings []
     (box
         :orientation "v"
-        :spacing 8
+        :spacing spacing
         :space-evenly false
         :class "font-settings"
         :halign "fill"
@@ -76,7 +76,7 @@
             :class ""
             :orientation "h"
             :space-evenly false
-            :spacing 4
+            :spacing spacing_small
             :halign "fill"
             :valign "center"
             :vexpand true
@@ -90,7 +90,7 @@
             (box
                 :orientation "h"
                 :space-evenly false
-                :spacing 4
+                :spacing spacing_small
                 :halign "end"
                 :hexpand true
                 :valign "center"

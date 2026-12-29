@@ -157,21 +157,13 @@ menuitem {
         font-weight: bold;
         .workspace { 
             min-width: $window_button_height;
+            min-height: $window_button_height;
             padding: 0;
             border-radius: $inner-radius-small;
             background-color: $surface2;
-            animation-name: contractWorkspace;
-            animation-duration: 0.2s;
-            animation-timing-function: steps(6);
-            animation-direction: alternate;
             &:hover { background-color: $surface3; }
             &.selected { 
-                min-width: 32px;
                 background-color: $accent; 
-                animation-name: expandWorkspace;
-                animation-duration: 0.2s;
-                animation-timing-function: steps(6);
-                animation-direction: alternate;
             }
         }
     }

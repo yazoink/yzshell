@@ -3,7 +3,7 @@
     :class "music-box"
     :orientation "h"
     :space-evenly false
-    :spacing 8
+    :spacing spacing
     (box
       :class "album-cover"
       :vexpand "false" 
@@ -56,7 +56,7 @@
       (box
         :class "controls"
         :orientation "h"
-        :spacing 4
+        :spacing spacing_small
         :halign "center"
         :hexpand true
         (icon_button

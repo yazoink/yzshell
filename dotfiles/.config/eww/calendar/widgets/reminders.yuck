@@ -16,7 +16,7 @@
             )
             (box
                 :orientation "h"
-                :spacing 8
+                :spacing spacing
                 :space-evenly false
                 (label
                     :text "${r.content}"
@@ -37,7 +37,7 @@
 (defwidget edit_date []
     (box
         :orientation "h"
-        :spacing 4
+        :spacing spacing_small
         :space-evenly false
         :halign "end"
         :hexpand true
@@ -65,7 +65,7 @@
 (defwidget edit_time []
     (box
         :orientation "h"
-        :spacing 4
+        :spacing spacing_small
         :space-evenly false
         :halign "start"
         :class "edit-time"
@@ -96,7 +96,7 @@
         :class "outer-box reminders-box"
         :halign "fill"
         :valign "end"
-        :spacing 8
+        :spacing spacing
         (box
             :orientation "h"
             :space-evenly false
@@ -117,7 +117,7 @@
                 :vexpand true
                 :class "new-reminder"
                 :space-evenly false
-                :spacing 4
+                :spacing spacing_small
                 (button
                     :onclick "$YZSHELL_EWW_SCRIPT_DIR/reminders.py del ${reminder_editing} &"
                     :visible {edit_reminder && reminder_editing != -1 ? true : false}
@@ -151,11 +151,11 @@
             (box
                 :class "edit-reminder"
                 :orientation "v"
-                :spacing 8
+                :spacing spacing
                 :space-evenly false
                 (box
                     :orientation "h"
-                    :spacing 8
+                    :spacing spacing
                     :space-evenly false
                     :halign "fill"
                     (edit_date)
@@ -189,7 +189,7 @@
                         :class "reminders"
                         :orientation "v"
                         :space-evenly false
-                        :spacing 8
+                        :spacing spacing
                         (for r in reminders
                             (reminder :r r)
                         )
