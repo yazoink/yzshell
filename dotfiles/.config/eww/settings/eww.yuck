@@ -24,7 +24,7 @@
       :orientation "v"
       :space-evenly false
       :spacing 8
-      (main_heading :icon "" :text "Settings")
+      (main_heading :icon "" :text "Settings")
       (settings_menu_button
         :index 1
         :tooltip "Open wallpaper settings"
