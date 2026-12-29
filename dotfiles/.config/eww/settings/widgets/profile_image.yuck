@@ -25,7 +25,7 @@
                 :valign "center"
                 :halign "fill"
                 :vexpand true
-                :hexpand false
+                :hexpand true
                 :spacing 8
                 (label 
                     :text "Current: ${profile_image}"

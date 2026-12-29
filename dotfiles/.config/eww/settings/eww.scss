@@ -53,7 +53,7 @@
       border-radius: $inner-radius;
       padding: $padding * 2 $padding;
       .colourschemes { // colourschemes
-        .next-prev-buttons { margin-right: 22px; }
+        .next-prev-buttons { margin-right: 24px; }
         scrollbar trough, .next-prev-buttons button { 
           background-color: $surface2; 
           box-shadow: 0 0 $padding rgba(0, 0, 0, 0.4);

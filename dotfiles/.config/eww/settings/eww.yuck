@@ -24,7 +24,7 @@
     :orientation "v"
     :class "settings-box"
     :space-evenly false
-    :vexpand true
+    ;:vexpand true
     :hexpand true
     :halign "fill"
     :valign "fill"
