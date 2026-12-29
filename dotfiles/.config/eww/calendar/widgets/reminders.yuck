@@ -107,7 +107,14 @@
             :space-evenly false
             :valign "center"
             :vexpand true
-            (main_heading :icon "" :text "Reminders")
+            (main_heading 
+                :icon {edit_reminder ? "" : ""}
+                :text {edit_reminder ? reminder_editing == -1 ? "New Reminder" : "Editing" : "Reminders"}
+                :back_cmd {edit_reminder 
+                    ? "${EWW_CMD} update edit_reminder=false; $YZSHELL_EWW_SCRIPT_DIR/reminders.py update &"
+                    : ""
+                }
+            )
             (box
                 :halign "end"
                 :hexpand true
@@ -118,20 +125,15 @@
                 :spacing 4
                 (button
                     :onclick "$YZSHELL_EWW_SCRIPT_DIR/reminders.py del ${reminder_editing} &"
-                    :active {reminder_editing == -1 ? false : true}
-                    :class {reminder_editing == -1 ? "inactive" : ""}
-                    :visible {edit_reminder ? true : false}
+                    :visible {edit_reminder && reminder_editing != -1 ? true : false}
                     :tooltip "Delete reminder"
                     "Delete"
                 )
                 (button
-                    :tooltip {edit_reminder ? "Discard changes" : "New reminder"}
-                    :onclick `${
-                        edit_reminder 
-                            ? "${EWW_CMD} update edit_reminder=false; $YZSHELL_EWW_SCRIPT_DIR/reminders.py update &" 
-                            : "${EWW_CMD} update edit_reminder=true"
-                    }`
-                    {edit_reminder ? "Discard" : "New"}
+                    :tooltip "New reminder"
+                    :visible {edit_reminder == false}
+                    :onclick "${EWW_CMD} update edit_reminder=true"
+                    "New"
                 )
                 (button
                     :visible {edit_reminder ? true : false}
