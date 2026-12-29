@@ -57,7 +57,7 @@
         (box
             :orientation "h"
             :space-evenly false
-            (main_heading :icon "" :text "Fonts" :back_cmd "${EWW_CMD} update settings_selected=0")
+            (main_heading :icon "" :text "Fonts" :back_cmd "${EWW_CMD} update settings_selected=0")
             (search_bar
                 :halign "end"
                 :valign "center"

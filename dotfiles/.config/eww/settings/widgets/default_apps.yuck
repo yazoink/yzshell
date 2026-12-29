@@ -46,7 +46,7 @@
         :space-evenly false
         :class "dir-settings"
         :halign "fill"
-        (main_heading :icon "" :text "Default apps" :back_cmd "${EWW_CMD} update settings_selected=0")
+        (main_heading :icon "" :text "Default apps" :back_cmd "${EWW_CMD} update settings_selected=0")
         (box
             :class "inner-box dir-settings-box"
             :orientation "v"
