@@ -65,6 +65,7 @@
     (box
       :orientation "h"
       :space-evenly false
+      (settings_back_button)
       (heading :size "large" :text "Wallpaper")
       (wallpaper_search_bar)
     )

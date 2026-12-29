@@ -1,129 +1,106 @@
 (include "settings/widgets/wallpaper.yuck")
 (include "settings/widgets/colours.yuck")
 (include "settings/widgets/fonts.yuck")
-(include "settings/widgets/profile_image.yuck")
 (include "settings/widgets/weather.yuck")
 (include "settings/widgets/directories.yuck")
-(include "settings/widgets/commands.yuck")
+(include "settings/widgets/default_apps.yuck")
 
 (defwindow settings
   :monitor 0
   :geometry (geometry
     :x 4
     :y 4
-    :height "85%"
-    :width "575px"
+    ;:height "85%"
+    :width "300px"
     :anchor "bottom left"
   )
   :stacking "fg"
   :exclusive false
   :focusable "ondemand"
-  (overlay
-  (box
-    ;:visible settings_visible
-    :orientation "v"
-    :class "settings-box"
-    :space-evenly false
-    ;:vexpand true
-    :hexpand true
-    :halign "fill"
-    :valign "fill"
-    ;:spacing 8
-    ;(horizontal_separator)
-    (scroll
-      :class "settings-scroll"
-      :hscroll false
-      :vscroll true
-      :hexpand true
-      :vexpand true
-      ;:height 800
-      (stack
-        :selected {settings_no_results ? 1 : 0}
-        :transition "crossfade"
-        (box
-          :orientation "v"
-          :class "settings-scroll-inner"
-          :space-evenly false
-          :vexpand false
-          :spacing 8
-          :halign "fill"
-          :valign "fill"
-          (box
-            :spacing 8
-            :space-evenly false
-            :orientation "v"
-            :visible settings_show_wallpapers
-            (wallpaper)
-            (horizontal_separator)
-          )
-          (box
-            :spacing 8
-            :space-evenly false
-            :orientation "v"
-            :visible settings_show_colourschemes
-            (colourschemes)
-            (horizontal_separator)
-          )
-          (box
-            :spacing 8
-            :space-evenly false
-            :orientation "v"
-            :visible settings_show_fonts
-            (font_settings)
-            (horizontal_separator)
-          )
-          (box
-            :spacing 8
-            :space-evenly false
-            :orientation "v"
-            :visible settings_show_weather
-            (weather_settings)
-            (horizontal_separator)
-          )
-          (box
-            :spacing 8
-            :space-evenly false
-            :orientation "v"
-            :visible settings_show_pfp
-            (pfp_settings)
-            (horizontal_separator)
-          )
-          (box
-            :spacing 8
-            :space-evenly false
-            :orientation "v"
-            :visible settings_show_dirs
-            (directories)
-            (horizontal_separator)
-          )
-          (box
-            :spacing 8
-            :space-evenly false
-            :orientation "v"
-            :visible settings_show_cmds
-            (commands)
-            (horizontal_separator)
-          ) 
-        )
-        (label :class "not-found" :text "No results found...")
+  (box :class "outer-box settings-box" (stack
+    :selected settings_selected
+    :transition "crossfade"
+    (box
+      :orientation "v"
+      :space-evenly false
+      :spacing 8
+      (box
+        :orientation "h"
+        :space-evenly false
+        (label :text "" :class "icon accent heading-icon")
+        (heading :size "large" :text "Settings")
       )
+      (settings_menu_button
+        :index 1
+        :tooltip "Open wallpaper settings"
+        :icon ""
+        :colour "red"
+        :text "Wallpaper"
+      )
+      (settings_menu_button
+        :index 2
+        :tooltip "Open colourscheme picker"
+        :icon ""
+        :colour "yellow"
+        :text "Colourscheme"
+      )
+      (settings_menu_button
+        :index 3
+        :tooltip "Open font picker"
+        :icon ""
+        :colour "green"
+        :text "Fonts"
+      )
+      (settings_menu_button
+        :index 4
+        :tooltip "Open weather settings"
+        :icon ""
+        :colour "blue"
+        :text "Weather"
+      )
+
+      (settings_menu_button
+        :index 5
+        :tooltip "Edit default folders"
+        :icon ""
+        :colour "purple"
+        :text "Folders"
+      )
+      (settings_menu_button
+        :index 6
+        :tooltip "Edit default apps"
+        :icon ""
+        :colour "brown"
+        :text "Default apps"
+      )
+    )
+    (wallpaper)
+    (colourschemes)
+    (font_settings)
+    (weather_settings)
+    (directories)
+    (default_apps)
+  ))
+)
+
+(defwidget settings_menu_button [index icon tooltip colour text]
+  (button
+    :class "settings-menu-button"
+    :onclick "${EWW_CMD} update settings_selected=${index}"
+    :tooltip tooltip
+    (box
+      :orientation "h"
+      :space-evenly false
+      (label :text icon :class "icon bg-${colour}")
+      (label :text text)
     )
   )
-  (box
-      :class "settings-heading"
-      :orientation "h"
-      :valign "start"
-      :vexpand true
-      (heading :size "large" :text "Settings")
-      (search_bar
-          :halign "end"
-          :valign "center"
-          :value settings_query
-          :icon ""
-          :width 50
-          :placeholder "Search..."
-          :onchange "${EWW_CMD} update settings_query='{}'; $YZSHELL_EWW_SCRIPT_DIR/settings_search.py '{}'"
-      )
-    )
+)
+
+(defwidget settings_back_button []
+  (eventbox
+    :class "inactive settings-back-button"
+    :onclick "${EWW_CMD} update settings_selected=0"
+    (label :class "icon" :text "")
   )
 )

@@ -112,7 +112,12 @@
         :class "weather-settings"
         :halign "fill"
         :width 450
-        (heading :size "large" :text "Weather Preferences")
+        (box
+            :orientation "h"
+            :space-evenly false
+            (settings_back_button)
+            (heading :size "large" :text "Weather Preferences")
+        )
         (weather_location_types)
         (weather_settings_controls)
     )

@@ -52,7 +52,12 @@
         :space-evenly false
         :class "dir-settings"
         :halign "fill"
-        (heading :size "large" :text "Directories")
+        (box
+            :orientation "h"
+            :space-evenly false
+            (settings_back_button)
+            (heading :size "large" :text "Folders")
+        )
         (box
             :class "inner-box dir-settings-box"
             :orientation "v"

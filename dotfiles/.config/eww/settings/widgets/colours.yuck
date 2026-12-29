@@ -220,6 +220,7 @@
       :orientation "h"
       :space-evenly false
       ;:style "margin-right: 8px;"
+      (settings_back_button)
       (heading :size "large" :text "Colourscheme")
       (search_bar
         :halign "end"

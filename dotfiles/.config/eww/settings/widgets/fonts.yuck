@@ -57,6 +57,7 @@
         (box
             :orientation "h"
             :space-evenly false
+            (settings_back_button)
             (heading :size "large" :text "Font Selection")
             (search_bar
                 :halign "end"

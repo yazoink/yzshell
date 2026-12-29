@@ -39,14 +39,19 @@
     )
 )
 
-(defwidget commands []
+(defwidget default_apps []
     (box
         :orientation "v"
         :spacing 8
         :space-evenly false
         :class "dir-settings"
         :halign "fill"
-        (heading :size "large" :text "Commands")
+        (box
+            :orientation "h"
+            :space-evenly false
+            (settings_back_button)
+            (heading :size "large" :text "Default apps")
+        )
         (box
             :class "inner-box dir-settings-box"
             :orientation "v"

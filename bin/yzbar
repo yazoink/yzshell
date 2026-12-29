@@ -38,7 +38,8 @@ def open_single(monitor=None):
         subprocess.run(f"""
             eww -c "{environ["YZSHELL_BAR_DIR"]}" open bar \
                 --id "{id}" \
-                --screen {monitor}
+                --screen {monitor} \
+                --no-daemonize
         """, shell=True)
 
 

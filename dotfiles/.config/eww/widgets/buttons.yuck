@@ -22,7 +22,7 @@
       (revealer
         :transition stack_transition_horizontal
         :reveal {curr_selected == index ? true : false}
-        (label :text name)
+        (label :text name :class "menu-button-text")
       )
     )
   )

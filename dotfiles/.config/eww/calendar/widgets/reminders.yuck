@@ -107,6 +107,7 @@
             :space-evenly false
             :valign "center"
             :vexpand true
+            (label :text "" :class "icon accent heading-icon")
             (heading :size "large" :text "Reminders")
             (box
                 :halign "end"
