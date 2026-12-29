@@ -110,13 +110,7 @@
         :class "weather-settings"
         :halign "fill"
         :width 450
-        (box
-            :orientation "h"
-            :space-evenly false
-            (settings_back_button)
-            (label :text "" :class "icon accent heading-icon")
-            (heading :size "large" :text "Weather")
-        )
+        (main_heading :icon "" :text "Weather" :settings true)
         (weather_location_types)
         (weather_settings_controls)
     )

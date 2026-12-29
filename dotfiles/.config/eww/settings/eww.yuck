@@ -24,12 +24,7 @@
       :orientation "v"
       :space-evenly false
       :spacing 8
-      (box
-        :orientation "h"
-        :space-evenly false
-        (label :text "" :class "icon accent heading-icon")
-        (heading :size "large" :text "Settings")
-      )
+      (main_heading :icon "" :text "Settings")
       (settings_menu_button
         :index 1
         :tooltip "Open wallpaper settings"
@@ -97,8 +92,9 @@
   )
 )
 
-(defwidget settings_back_button []
+(defwidget settings_back_button [?visible]
   (eventbox
+    :visible {visible == false ? false : true}
     :class "inactive settings-back-button"
     :onclick "${EWW_CMD} update settings_selected=0"
     (label :class "icon" :text "")

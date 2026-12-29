@@ -62,14 +62,7 @@
     :orientation "v"
     :space-evenly false
     :spacing 8
-    (box
-      :orientation "h"
-      :space-evenly false
-      (settings_back_button)
-      (label :text "" :class "icon accent heading-icon")
-      (heading :size "large" :text "Wallpaper")
-      (wallpaper_search_bar)
-    )
+    (main_heading :icon "" :text "Wallpaper" :settings true)
     (overlay
       (scroll
         :vscroll true

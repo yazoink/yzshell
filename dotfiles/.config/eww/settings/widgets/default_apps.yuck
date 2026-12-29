@@ -46,13 +46,7 @@
         :space-evenly false
         :class "dir-settings"
         :halign "fill"
-        (box
-            :orientation "h"
-            :space-evenly false
-            (settings_back_button)
-            (label :text "" :class "icon accent heading-icon")
-            (heading :size "large" :text "Default apps")
-        )
+        (main_heading :icon "" :text "Default apps" :settings true)
         (box
             :class "inner-box dir-settings-box"
             :orientation "v"

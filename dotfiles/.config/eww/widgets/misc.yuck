@@ -30,6 +30,22 @@
     )
 )
 
+(defwidget main_heading [text icon ?class ?colour ?settings]
+    (box
+        :orientation "h"
+        :space-evenly false
+        :valign "center"
+        :vexpand true
+        :spacing 8
+        (settings_back_button :visible {settings == true ? true : false})
+        (label 
+            :text icon 
+            :class "icon ${colour == "" ? "accent" : colour} heading-icon"
+        )
+        (heading :size "large" :text text)
+    )
+)
+
 (defwidget search_bar [width icon value halign valign placeholder ?onchange ?onaccept]
     (box
         :orientation "h"

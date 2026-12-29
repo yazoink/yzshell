@@ -396,4 +396,10 @@ scrollbar {
 
 .inner-box scrollbar trough { background-color: $surface2; }
 
-.heading-icon { font-size: $icon-medium-font-size; }
+.heading-icon { 
+  font-size: $icon-small-font-size; 
+  min-width: $icon-small-size;
+  min-height: $icon-small-size;
+  background-color: $surface1;
+  border-radius: $inner-radius;
+}

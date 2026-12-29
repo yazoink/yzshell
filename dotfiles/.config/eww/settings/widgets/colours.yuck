@@ -220,9 +220,7 @@
       :orientation "h"
       :space-evenly false
       ;:style "margin-right: 8px;"
-      (settings_back_button)
-      (label :text "" :class "icon accent heading-icon")
-      (heading :size "large" :text "Colourscheme")
+      (main_heading :icon "" :text "Colourscheme" :settings true)
       (search_bar
         :halign "end"
         :valign "fill"
