@@ -30,11 +30,12 @@
     )
 )
 
-(defwidget main_heading [text icon ?class ?colour ?settings]
+(defwidget main_heading [text icon ?class ?colour ?back_cmd]
     (eventbox
-        :onhover "${EWW_CMD} update settings_back_button_visible=true"
-        :onhoverlost "${EWW_CMD} update settings_back_button_visible=false"
-        :onclick "${EWW_CMD} update settings_selected=0"
+        :onhover "${EWW_CMD} update back_button_visible=true"
+        :onhoverlost "${EWW_CMD} update back_button_visible=false"
+        ;:onclick "${EWW_CMD} update settings_selected=0"
+        :onclick back_cmd
         (box
             :orientation "h"
             :space-evenly false
@@ -43,9 +44,9 @@
             :halign "start"
             :hexpand true
             (revealer
-                :reveal {settings == true ? settings_back_button_visible : false}
+                :reveal {back_cmd != "" ? back_button_visible : false}
                 :transition "slideleft"
-                (label :class "inactive settings-back-button icon" :text "")
+                (label :class "inactive back-button icon" :text "")
             )
             (box 
                 :orientation "h" 

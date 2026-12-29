@@ -110,7 +110,7 @@
         :class "weather-settings"
         :halign "fill"
         :width 450
-        (main_heading :icon "" :text "Weather" :settings true)
+        (main_heading :icon "" :text "Weather" :back_cmd "${EWW_CMD} update settings_selected=0")
         (weather_location_types)
         (weather_settings_controls)
     )

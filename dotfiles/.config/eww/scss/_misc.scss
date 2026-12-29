@@ -405,3 +405,10 @@ scrollbar {
   background-color: $surface1;
   border-radius: $inner-radius;
 }
+
+.back-button label { 
+  font-size: $icon-small-font-size; 
+  padding: 0;
+  padding-left: $padding;
+}
+.back-button:hover { opacity: 1; }

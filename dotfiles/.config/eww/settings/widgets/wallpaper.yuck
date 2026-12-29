@@ -65,7 +65,7 @@
     (box
       :orientation "h"
       :space-evenly false
-      (main_heading :icon "" :text "Wallpaper" :settings true)
+      (main_heading :icon "" :text "Wallpaper" :back_cmd "${EWW_CMD} update settings_selected=0")
       (wallpaper_search_bar)
     )
     (overlay

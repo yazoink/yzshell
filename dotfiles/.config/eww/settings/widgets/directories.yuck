@@ -52,7 +52,7 @@
         :space-evenly false
         :class "dir-settings"
         :halign "fill"
-        (main_heading :icon "" :text "Folders" :settings true)
+        (main_heading :icon "" :text "Folders" :back_cmd "${EWW_CMD} update settings_selected=0")
         (box
             :class "inner-box dir-settings-box"
             :orientation "v"

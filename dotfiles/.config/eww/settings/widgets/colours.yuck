@@ -221,7 +221,11 @@
       :orientation "h"
       :space-evenly false
       ;:style "margin-right: 8px;"
-      (main_heading :icon "" :text "Colourscheme" :settings true)
+      (main_heading 
+        :icon "" 
+        :text "Colourscheme"
+        :back_cmd "${EWW_CMD} update settings_selected=0"
+      )
       (search_bar
         :halign "end"
         :valign "fill"
