@@ -91,12 +91,3 @@
     )
   )
 )
-
-(defwidget settings_back_button [?visible]
-  (eventbox
-    :visible {visible == false ? false : true}
-    :class "inactive settings-back-button"
-    :onclick "${EWW_CMD} update settings_selected=0"
-    (label :class "icon" :text "")
-  )
-)

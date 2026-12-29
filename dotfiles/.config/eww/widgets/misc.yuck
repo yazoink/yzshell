@@ -31,18 +31,33 @@
 )
 
 (defwidget main_heading [text icon ?class ?colour ?settings]
-    (box
-        :orientation "h"
-        :space-evenly false
-        :valign "center"
-        :vexpand true
-        :spacing 8
-        (settings_back_button :visible {settings == true ? true : false})
-        (label 
-            :text icon 
-            :class "icon ${colour == "" ? "accent" : colour} heading-icon"
+    (eventbox
+        :onhover "${EWW_CMD} update settings_back_button_visible=true"
+        :onhoverlost "${EWW_CMD} update settings_back_button_visible=false"
+        :onclick "${EWW_CMD} update settings_selected=0"
+        (box
+            :orientation "h"
+            :space-evenly false
+            :valign "center"
+            :vexpand true
+            :halign "start"
+            :hexpand true
+            (revealer
+                :reveal {settings == true ? settings_back_button_visible : false}
+                :transition "slideleft"
+                (label :class "inactive settings-back-button icon" :text "")
+            )
+            (box 
+                :orientation "h" 
+                :spacing 8 
+                :space-evenly false
+                (label 
+                    :text icon 
+                    :class "icon ${colour == "" ? "accent" : colour} heading-icon"
+                )
+                (heading :size "large" :text text)
+            )
         )
-        (heading :size "large" :text text)
     )
 )
 

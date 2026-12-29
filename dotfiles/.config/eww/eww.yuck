@@ -190,6 +190,7 @@
 (defvar web_browser "")
 (defvar file_manager "")
 (defvar settings_selected 0)
+(defvar settings_back_button_visible false)
 
 (defwindow closer
   :monitor 0
