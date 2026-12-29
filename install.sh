@@ -455,7 +455,7 @@ user = \"$(whoami)\"" | \
         yzconf deploy_configs -r
     fi
 
-    pgrep --quiet Hyprland && exec yzshell reload >/dev/null 2>&1 & disown
+    pgrep --quiet Hyprland && exec yzshell reload > /dev/null 2>&1 & disown
     echo ""
     announce "Installation complete! Reboot to launch yzshell."
 }

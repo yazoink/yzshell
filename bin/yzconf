@@ -57,6 +57,9 @@ def deploy_templates(data, sch_dir):
     templates_file = path.join(environ["YZSHELL_TEMPLATES_DIR"], "templates.json")
     templates = parse_json_file(templates_file)
 
+    if subprocess.run(["which", "code"], capture_output=True).returncode == 1:
+        templates.pop("vscode.json.mustache")
+
     if path.exists(sch_dir) == False:
         makedirs(sch_dir)
         buf = None
