@@ -342,26 +342,28 @@ ${BIN_DIR}/${e} \"\${@}\"" \
         announce "Installed binary ${COL_HLIGHT_1}${e}${COL_RESET}"
     done
 
-    echo "export YZSHELL_DATA_DIR=${HOME}/.local/share/yzshell
-export YZSHELL_ENV_FILE=${HOME}/.local/share/yzshell/env
-export YZSHELL_LIB_DIR=${HOME}/.local/share/yzshell/lib
-export YZSHELL_PYTHON_LIB_DIR=${HOME}/.local/share/yzshell/lib/python
-export YZSHELL_BASH_LIB_DIR=${HOME}/.local/share/yzshell/lib/bash
+    cache_dir=~/.cache/yzshell
+    conf_dir=~/.config/yzshell
+    echo "export YZSHELL_DATA_DIR=${TARGET_DIR}
+export YZSHELL_ENV_FILE=${TARGET_DIR}/env
+export YZSHELL_LIB_DIR=${TARGET_DIR}/lib
+export YZSHELL_PYTHON_LIB_DIR=${TARGET_DIR}/lib/python
+export YZSHELL_BASH_LIB_DIR=${TARGET_DIR}/lib/bash
 export YZSHELL_STOW_DIR=${HOME}/.dotfiles
-export YZSHELL_CONF_DIR=${HOME}/.config/yzshell
-export YZSHELL_CONF_FILE=${HOME}/.config/yzshell/config.json
+export YZSHELL_CONF_DIR=${conf_dir}
+export YZSHELL_CONF_FILE=${conf_dir}/config.json
 export YZSHELL_EWW_DIR=${HOME}/.config/eww
 export YZSHELL_BAR_DIR=${HOME}/.config/bar
-export YZSHELL_SCRIPT_DIR=${HOME}/.local/share/yzshell/scripts
-export YZSHELL_EWW_SCRIPT_DIR=${HOME}/.local/share/yzshell/scripts/eww
-export YZSHELL_COLOURS_DIR=${HOME}/.local/share/yzshell/colourschemes
-export YZSHELL_TEMPLATES_DIR=${HOME}/.local/share/yzshell/templates
-export YZSHELL_CACHE_DIR=${HOME}/.cache/yzshell
-export YZSHELL_TEMPLATE_CACHE_DIR=${HOME}/.cache/yzshell/built_templates
-export YZSHELL_WALLPAPER_CACHE_DIR=${HOME}/.cache/yzshell/wallpapers
-export YZSHELL_WALLPAPER_LOCKFILE=${HOME}/.cache/yzshell/wallpapers.lock
-export YZSHELL_TASKBAR_FILE=${HOME}/.cache/yzshell/taskbar.json
-export YZSHELL_REMINDERS_FILE=${HOME}/.config/yzshell/reminders.json" | tee "${ENV_FILE}" > /dev/null
+export YZSHELL_SCRIPT_DIR=${TARGET_DIR}/scripts
+export YZSHELL_EWW_SCRIPT_DIR=${TARGET_DIR}/scripts/eww
+export YZSHELL_COLOURS_DIR=${TARGET_DIR}/colourschemes
+export YZSHELL_TEMPLATES_DIR=${TARGET_DIR}/templates
+export YZSHELL_CACHE_DIR=${cache_dir}/yzshell
+export YZSHELL_TEMPLATE_CACHE_DIR=${cache_dir}/yzshell/built_templates
+export YZSHELL_WALLPAPER_CACHE_DIR=${cache_dir}/yzshell/wallpapers
+export YZSHELL_WALLPAPER_LOCKFILE=${cache_dir}/yzshell/wallpapers.lock
+export YZSHELL_TASKBAR_FILE=${cache_dir}/yzshell/taskbar.json
+export YZSHELL_REMINDERS_FILE=${conf_dir}/reminders.json" | tee "${ENV_FILE}" > /dev/null
 
     if ! $skip_configuration; then                                 # configuration 2
         [ ! -f "${SYS_ENV_FILE}" ] && sudo touch "${SYS_ENV_FILE}" # global env vars
