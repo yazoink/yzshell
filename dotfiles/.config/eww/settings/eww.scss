@@ -96,6 +96,10 @@
   border-radius: $inner-radius;
   .wp-button-box {
     padding: $padding;
+    button {
+      image, label { padding: 0; }
+      padding: $padding;
+    }
   }
 }
 .font-scroller { // fonts

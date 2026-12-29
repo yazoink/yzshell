@@ -74,7 +74,7 @@
         :hscroll false
         :class "wp-scroller"
         :height 300
-        :width 525
+        :width 510
         (stack
           :selected {wallpapers == "[]" ? 0 : 1}
           (label
