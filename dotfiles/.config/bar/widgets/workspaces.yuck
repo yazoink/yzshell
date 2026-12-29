@@ -22,7 +22,7 @@
                         (box :height wspace_size :width wspace_size)
                         (revealer
                             :reveal {active_wspace == w.name}
-                            :transition "slideright"
+                            :transition "slideleft"
                             :duration "300ms"
                             (box :height wspace_size :width wspace_size)
                         )
