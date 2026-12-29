@@ -26,18 +26,32 @@
     padding-left: $padding;
     border-radius: $inner-radius;
     scrollbar { 
-      margin: $padding * 2 $padding / 2; 
-      margin-left: $padding * 0.75;
-      margin-bottom: $padding * 1.25;
+      opacity: 0;
+      min-width: 0;
+      margin: 0;
+      trough, slider { min-width: 0; }
     }
     //scrollbar, scrollbar trough, scrollbar slider { border-radius: $inner-radius; }
     margin-top: 59px - $padding;
     .settings-scroll-inner {
-      scrollbar { margin: $padding / 2;}
+      scrollbar { 
+        opacity: 1;
+        min-width: 16px;
+        margin: $padding / 2;
+        trough {
+          background-color: $surface1;
+          border-radius: $inner-radius / 2;
+          min-width: 16px;
+        }
+        slider {
+          background-color: $disabled;
+          border-radius: $inner-radius / 2;
+          min-width: 16px;
+        }
+        &:hover slider { background-color: $accent; }
+      }
       border-radius: $inner-radius;
-      padding: $padding 0;
-      padding-right: $padding;
-      padding-top: $padding * 2;
+      padding: $padding * 2 $padding;
       .colourschemes { // colourschemes
         .next-prev-buttons { margin-right: 22px; }
         scrollbar trough, .next-prev-buttons button { 

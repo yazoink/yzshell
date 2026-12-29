@@ -39,7 +39,7 @@ checkbutton:checked {
 
 .heading {
   font-weight: bold;
-  padding: $padding / 4 $padding;
+  padding: $padding / 4 $padding / 2;
   &.heading-small {
     font-size: 13pt;
   }

@@ -11,7 +11,7 @@
   :geometry (geometry
     :x 4
     :y 4
-    :height "75%"
+    :height "85%"
     :width "575px"
     :anchor "bottom left"
   )
