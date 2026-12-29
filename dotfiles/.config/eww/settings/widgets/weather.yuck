@@ -116,7 +116,8 @@
             :orientation "h"
             :space-evenly false
             (settings_back_button)
-            (heading :size "large" :text "Weather Preferences")
+            (label :text "" :class "icon accent heading-icon")
+            (heading :size "large" :text "Weather")
         )
         (weather_location_types)
         (weather_settings_controls)

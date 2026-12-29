@@ -18,7 +18,11 @@
   }
 }
 
-.settings-back-button label { font-size: $icon-small-font-size; }
+.settings-back-button label { 
+  font-size: $icon-small-font-size; 
+  padding: 0;
+  padding-left: $padding;
+}
 .settings-back-button:hover { opacity: 1; }
 
 .next-prev-buttons button {

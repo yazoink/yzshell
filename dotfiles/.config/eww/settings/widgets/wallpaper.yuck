@@ -66,6 +66,7 @@
       :orientation "h"
       :space-evenly false
       (settings_back_button)
+      (label :text "" :class "icon accent heading-icon")
       (heading :size "large" :text "Wallpaper")
       (wallpaper_search_bar)
     )

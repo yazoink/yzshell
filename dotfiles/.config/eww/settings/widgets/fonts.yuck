@@ -58,6 +58,7 @@
             :orientation "h"
             :space-evenly false
             (settings_back_button)
+            (label :text "" :class "icon accent heading-icon")
             (heading :size "large" :text "Font Selection")
             (search_bar
                 :halign "end"
