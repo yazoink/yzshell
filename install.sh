@@ -131,9 +131,13 @@ function main() {
     install_deps=true
     install_opt_deps=false
     skip_configuration=false # skip configuring gpu drivers, vscode, etc.
+    skip_static=false
 
     for arg in "$@"; do
         case "${arg}" in
+            "-s" | "--skip-static")
+                skip_static=true
+                ;;
             "-sd" | "--skip-deps")
                 install_deps=false
                 ;;
@@ -443,7 +447,12 @@ user = \"$(whoami)\"" | \
         fi
     fi
 
-    yzconf deploy_configs -r
+    if $skip_static; then
+        yzconf deploy_configs -r -s
+    else
+        yzconf deploy_configs -r
+    fi
+
     pgrep --quiet Hyprland && exec yzshell reload >/dev/null 2>&1 & disown
     echo ""
     announce "Installation complete! Reboot to launch yzshell."
