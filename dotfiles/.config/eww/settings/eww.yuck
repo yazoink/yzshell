@@ -86,9 +86,9 @@
     (box
       :orientation "h"
       :space-evenly false
-      :spacing spacing
+      ;:spacing spacing
       (label :text icon :class "icon ${colour}")
-      (label :text text)
+      (label :text text :halign "start" :hexpand true)
     )
   )
 )

@@ -7,13 +7,15 @@
   label {
     font-weight: bold;
     //font-size: $heading-small-size;
+    padding: 0;
   }
   .icon { 
     font-size: $icon-medium-font-size;
-    //min-width: $icon-medium-size;
+    //padding: 0;
+    min-width: $icon-medium-size;
     //min-height: $icon-medium-size;
-    border-top-left-radius: $inner-radius;
-    border-bottom-left-radius: $inner-radius;
+    //border-top-left-radius: $inner-radius;
+    //border-bottom-left-radius: $inner-radius;
     //color: $background;
   }
 }
