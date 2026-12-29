@@ -62,7 +62,12 @@
     :orientation "v"
     :space-evenly false
     :spacing 8
-    (main_heading :icon "" :text "Wallpaper" :settings true)
+    (box
+      :orientation "h"
+      :space-evenly false
+      (main_heading :icon "" :text "Wallpaper" :settings true)
+      (wallpaper_search_bar)
+    )
     (overlay
       (scroll
         :vscroll true

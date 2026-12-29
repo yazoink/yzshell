@@ -216,6 +216,7 @@
     :space-evenly false
     :spacing 8
     :halign "fill"
+    :width 480
     (box
       :orientation "h"
       :space-evenly false
