@@ -71,10 +71,12 @@ hl.decoration.register("titlebar", {
 		drag_area:set_grow(true)
 		drag_area:set_receives_mouse(true)
 		drag_area:set_mouse_button(function(mouse_button, pressed)
-			if pressed and mouse_button == ht.MOUSE_BUTTON_LEFT then
-				deco:drag()
-			elseif pressed and mouse_button == ht.MOUSE_BUTTON_RIGHT then
-				hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+			if pressed then
+				if mouse_button == ht.MOUSE_BUTTON_LEFT then
+					deco:drag()
+				elseif mouse_button == ht.MOUSE_BUTTON_RIGHT then
+					hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+				end
 			end
 		end)
 		--drag_area:set_position_flag(ht.HT_POSITION_FLAG_HCENTER, true)
