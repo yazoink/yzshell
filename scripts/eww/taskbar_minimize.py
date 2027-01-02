@@ -32,8 +32,6 @@ if __name__ == "__main__":
             else:
                 eww_data[i]["minimized"] = True
                 subprocess.run(f"""
-                    eww -c {environ["YZSHELL_BAR_DIR"]} \\
-                        update active_window=-1
                     hyprctl eval 'hl.dispatch(hl.dsp.window.tag({{ tag = "minimized", window = "stableid:{eww_data[i][ID_KEY]}" }}))'
                     hyprctl eval 'hl.dispatch(hl.dsp.window.move({{ workspace = "special:minimized", window = "stableid:{eww_data[i][ID_KEY]}", follow = false }}))'
                 """, shell=True)
@@ -41,6 +39,8 @@ if __name__ == "__main__":
 
     subprocess.run(
         f"""
+        eww -c {environ["YZSHELL_BAR_DIR"]} \\
+            update active_window=-1
         eww -c {environ["YZSHELL_BAR_DIR"]} \\
             update windows="{json.dumps(eww_data).replace("\"", "\\\"")}"
         eww -c {environ["YZSHELL_BAR_DIR"]} \\
