@@ -135,6 +135,7 @@ if __name__ == "__main__":
                 reminders = format_data(data)
                 update_eww("reminders", json.dumps(reminders), string=True)
                 init_new_reminder()
+                update_eww("edit_reminder", "false")
                 update_eww("reminder_content", "", string=True)
                 update_eww("reminder_editing", "-1")
             case "add":

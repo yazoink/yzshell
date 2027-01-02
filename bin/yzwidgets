@@ -76,6 +76,7 @@ def refresh_vars():
     Thread(target=run_script, args=("schemes_background.py",)).start()
     Thread(target=run_script, args=("schemes.py", "--page=0 --polarity=dark",)).start()
     Thread(target=run_script, args=("get_os_version.sh",)).start()
+    Thread(target=run_script, args=("reminders.py", "update")).start()
     delete_if_exists(environ["YZSHELL_WALLPAPER_LOCKFILE"])
     update_eww("spacing", config["padding"], string=False)
     update_eww("spacing_small", config["padding_small"], string=False)
@@ -126,7 +127,7 @@ def open_window(window):
                     + "_screenshot.png"
             )
         case "calendar":
-            update_eww("edit_reminder", "false", string=False)
+            Thread(target=run_script, args=("reminders.py", "update")).start()
 
     subprocess.run(
         f"""
