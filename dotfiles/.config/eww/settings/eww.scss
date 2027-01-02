@@ -120,6 +120,5 @@
   border-radius: $inner-radius;
   background-color: $surface1;
   .font-list { padding: $padding; }
+  .selected:hover { background: $accent; }
 }
-
-.selected:hover { background: $accent; }
