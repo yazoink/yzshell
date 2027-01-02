@@ -358,11 +358,11 @@ export YZSHELL_SCRIPT_DIR=${TARGET_DIR}/scripts
 export YZSHELL_EWW_SCRIPT_DIR=${TARGET_DIR}/scripts/eww
 export YZSHELL_COLOURS_DIR=${TARGET_DIR}/colourschemes
 export YZSHELL_TEMPLATES_DIR=${TARGET_DIR}/templates
-export YZSHELL_CACHE_DIR=${cache_dir}/yzshell
-export YZSHELL_TEMPLATE_CACHE_DIR=${cache_dir}/yzshell/built_templates
-export YZSHELL_WALLPAPER_CACHE_DIR=${cache_dir}/yzshell/wallpapers
-export YZSHELL_WALLPAPER_LOCKFILE=${cache_dir}/yzshell/wallpapers.lock
-export YZSHELL_TASKBAR_FILE=${cache_dir}/yzshell/taskbar.json
+export YZSHELL_CACHE_DIR=${cache_dir}
+export YZSHELL_TEMPLATE_CACHE_DIR=${cache_dir}/built_templates
+export YZSHELL_WALLPAPER_CACHE_DIR=${cache_dir}/wallpapers
+export YZSHELL_WALLPAPER_LOCKFILE=${cache_dir}/wallpapers.lock
+export YZSHELL_TASKBAR_FILE=${cache_dir}/taskbar.json
 export YZSHELL_REMINDERS_FILE=${conf_dir}/reminders.json" | tee "${ENV_FILE}" > /dev/null
 
     if ! $skip_configuration; then                                 # configuration 2

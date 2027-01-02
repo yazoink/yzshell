@@ -118,12 +118,14 @@ def close_single(monitor=None):
         ])
 
 
-def do_cmd(cmd):
+def do_cmd(cmd, args=""):
     match cmd:
         case "update_workspaces":
             run_script("workspaces.py")
         case "update_windows":
             run_script("taskbar.py")
+        case "update_windows_minimized":
+            run_script("taskbar_minimize.py", args)
         case "update_backlight":
             subprocess.run([
                 "eww", "-c", 
@@ -169,4 +171,7 @@ if __name__ == "__main__":
             if argc < 2:
                 print("No command specified.")
                 exit(1)
-            do_cmd(argv[2])
+            args = ""
+            if argc > 3:
+                args = argv[3]
+            do_cmd(argv[2], args)

@@ -7,9 +7,12 @@
         :visible {windows == "[]" ? false : true}
         (for win in windows
             (eventbox
-                :class "taskbar-button ${win.index == active_window ? "selected" : ""}"
-                :onclick `hyprctl dispatch \
-                    'hl.dsp.focus({ window = "address:${win.address}" })'`
+                :class "taskbar-button ${win.index == active_window ? "selected" : ""} ${win.minimized ? "minimized" : ""}"
+                :onclick {win.minimized || win.index == active_window
+                    ? `yzbar cmd update_windows_minimized "${win.stableId}" &`
+                    : `hyprctl dispatch \
+                        'hl.dsp.focus({ window = "address:${win.address}" })'`
+                }
                 :dragvalue "${win.index}" ; script not being executed on drag for some reason :(
                 :dragtype "text"
                 :ondropped `$YZSHELL_EWW_SCRIPT_DIR/taskbar_drag.py "${win.index}" "{}" &`

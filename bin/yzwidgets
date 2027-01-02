@@ -42,6 +42,7 @@ def update_eww(var, val, string=True):
 
 
 def run_script(script, args=""):
+    i = 0
     while True:
         p = subprocess.Popen(
             f"{path.join(environ["YZSHELL_EWW_SCRIPT_DIR"], script)} {args}",
@@ -51,6 +52,9 @@ def run_script(script, args=""):
             sleep(0.5)
         if p.returncode == 0:
             break
+        if i == 5:
+            return False
+        i += 1
 
 
 def poll_eww(var):

@@ -95,7 +95,8 @@ hl.decoration.register("titlebar", {
 		drag_area:add_child(title)
 
 		local button_2 = button(window.active and wb2 or unfocused_btn, function()
-			hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+			--hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+			hl.dispatch(hl.dsp.exec_cmd("yzbar cmd update_windows_minimized '" .. tostring(window.stable_id) .. "'"))
 		end)
 		local button_3 = button(window.active and wb3 or unfocused_btn, function()
 			hl.dispatch(hl.dsp.window.fullscreen({

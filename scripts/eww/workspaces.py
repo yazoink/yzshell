@@ -43,7 +43,9 @@ keep = [
     "active"
 ]
 
-for i in range(0, len(wspaces)):
+
+i = 0
+while i < len(wspaces):
     if "special" in wspaces[i]["name"]:
         wspaces.pop(i)
         continue
@@ -51,6 +53,7 @@ for i in range(0, len(wspaces)):
     for key in list(wspaces[i].keys()):
         if key not in keep:
             wspaces[i].pop(key)
+    i += 1
 
 if len(wspaces) < 2:
     subprocess.run(

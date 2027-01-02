@@ -104,6 +104,7 @@ menuitem {
     .taskbar-button {
         padding: 0;
         image { padding: $padding / 2 $padding / 2 + 1; }
+        &.minimized { opacity: $disabled-opacity; }
     }
     .menu-button .icon { color: $accent; }
     .collapsible {

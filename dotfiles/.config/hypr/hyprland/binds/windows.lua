@@ -32,6 +32,11 @@ local function moveWindowsCurrentWorkspace(ws, follow)
     end
 end
 
+-- minimize to special workspace
+hl.bind("SUPER + SHIFT + X", function ()
+	hl.dispatch(hl.dsp.exec_cmd("yzbar cmd update_windows_minimized '" .. tostring(hl.get_active_window().stable_id) .. "'"))
+end, {description="Toggle minimize active window"})
+
 for i = 1, 10 do
     local key = i % 10
     hl.bind("SUPER + CTRL + " .. key, function()
