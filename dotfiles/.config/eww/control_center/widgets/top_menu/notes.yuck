@@ -29,6 +29,7 @@
                 :vexpand true
                 :halign "end"
                 :hexpand true
+                :class "notes-edit-button"
                 (icon_button
                     :icon ""
                     :tooltip "Make some notes"
