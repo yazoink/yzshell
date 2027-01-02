@@ -397,3 +397,5 @@ scrollbar {
   padding-left: $padding;
 }
 .back-button:hover { opacity: 1; }
+
+.selected:hover { background: $accent; }
