@@ -84,12 +84,13 @@ function toggle_idle() {
 function toggle_night_mode() {
     current="$(hyprshade current)"
     if [[ "${current}" == "blue-light-filter" ]]; then
-        brightnessctl -r
         hyprshade off
+        brightnessctl -r
     else
-        brightnessctl -s set 1
         hyprshade on blue-light-filter
+        brightnessctl -s set 1
     fi
+    yzbar cmd update_backlight
 }
 
 function yzshell_cmd() {
