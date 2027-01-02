@@ -32,14 +32,14 @@
         :tooltip "Take a fullscreen screenshot"
         :size "small"
         :colour "accent"
-        :command "yzwidgets close all & yzshot -m 'full' -o '${screenshot_output}' -s 0.5 &"
+        :command "yzwidgets close & yzshot -m 'full' -o '${screenshot_output}' -s 0.5 &"
       )
       (icon_button
         :icon ""
         :tooltip "Take a selective screenshot"
         :size "small"
         :colour "accent"
-        :command "yzwidgets close all & yzshot -m 'select' -o '${screenshot_output}' -s 0.5 &"
+        :command "yzwidgets close & yzshot -m 'select' -o '${screenshot_output}' -s 0.5 &"
       )
     )
   )

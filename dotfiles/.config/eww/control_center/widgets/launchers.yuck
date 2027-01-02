@@ -14,7 +14,7 @@
         :tooltip "Open yzshell settings"
         :size "medium"
         :colour "cyan"
-        :command "yzwidgets close control_center & yzwidgets open settings &"
+        :command "yzwidgets switch control_center settings &"
       )
       (icon_button
         :icon idle_icon
@@ -28,7 +28,7 @@
         :tooltip "Take a screenshot"
         :size "medium"
         :colour "yellow"
-        :command "yzwidgets close control_center & yzwidgets open screenshot &"
+        :command "yzwidgets switch control_center screenshot &"
       )
       (icon_button
         :icon dnd_icon
@@ -49,7 +49,7 @@
         :tooltip "Open power menu"
         :size "medium"
         :colour "red"
-        :command "yzwidgets close control_center & yzwidgets open power &"
+        :command "yzwidgets switch control_center power &"
       )
     )
   )

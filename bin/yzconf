@@ -3,7 +3,7 @@
 import json
 import subprocess
 from os import environ, listdir, makedirs, path
-from shutil import copyfile, copytree, rmtree
+from shutil import copyfile, copytree
 from sys import argv, exit
 from sys import path as sys_path
 from sys import stderr

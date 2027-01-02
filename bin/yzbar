@@ -4,9 +4,8 @@ import json
 import subprocess
 from sys import argv, exit
 from os import environ, path
-from sys import path as sys_path
 from time import sleep
-from threading import Thread
+from sys import path as sys_path
 
 sys_path.append(environ["YZSHELL_PYTHON_LIB_DIR"])
 from configutils import get_mustache_data
@@ -63,12 +62,14 @@ def open_single(monitor=None):
         "active-windows"
     ], capture_output=True, text=True).stdout.strip()
     if id not in active_bars:
-        subprocess.run(f"""
-            eww -c "{environ["YZSHELL_BAR_DIR"]}" open bar \
-                --id "{id}" \
-                --screen {monitor} \
-                --no-daemonize
-        """, shell=True)
+        while True:
+            if subprocess.run(f"""
+                eww -c "{environ["YZSHELL_BAR_DIR"]}" open bar \
+                    --id "{id}" \
+                    --screen {monitor} \
+                    --no-daemonize
+            """, shell=True).returncode == 0:
+                break
 
 
 def open_all():
@@ -82,9 +83,9 @@ def open_all():
     for m in monitors:
         open_single(m)
     #do_cmd("update_backlight")
-    do_cmd("update_volume")
     do_cmd("update_workspaces")
     do_cmd("update_windows")
+    do_cmd("update_volume")
 
 
 def close_all():

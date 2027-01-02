@@ -25,7 +25,7 @@
         :tooltip "Cancel"
         :size "small"
         :colour "red"
-        :command "yzwidgets close all &"
+        :command "yzwidgets close &"
       )
     )
   )

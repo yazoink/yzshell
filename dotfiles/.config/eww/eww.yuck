@@ -117,7 +117,7 @@
     "class": "lock",
     "icon": "",
     "desc": "Lock screen",
-    "cmd": "yzwidgets close all; hyprlock &"
+    "cmd": "yzwidgets close; hyprlock &"
   },
   {
     "index": 1,
@@ -201,5 +201,5 @@
   :geometry (geometry :width "100%" :height "100%")
   :stacking "fg"
   :focusable false
-  (eventbox :onclick "yzwidgets close all &")
+  (eventbox :onclick "yzwidgets close &")
 )

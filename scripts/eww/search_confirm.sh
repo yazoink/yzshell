@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-yzwidgets close all &
+yzwidgets close &
 disown
 
 selected=$(eww get search_selected)

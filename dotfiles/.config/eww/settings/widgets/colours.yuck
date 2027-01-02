@@ -77,7 +77,7 @@
           (button
             :onclick `
               (
-                yzwidgets close all
+                yzwidgets close
                 yzconf colourscheme '${scheme["id"]}'
                 #yzwidgets open settings
               ) &`

@@ -154,6 +154,7 @@ function main() {
                     ;;
                 "widgets")
                     kill_eww ~/.config/eww
+                    hyprctl dispatch "hl.dsp.submap('reset')"
                     launch_widgets
                     ;;
                 "bar")
@@ -174,6 +175,7 @@ function main() {
                     launch_yzshell "${arg}"
                     hyprctl reload &
                     makoctl reload &
+                    hyprctl dispatch "hl.dsp.submap('reset')"
                     ;;
             esac
             ;;

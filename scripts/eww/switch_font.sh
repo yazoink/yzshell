@@ -6,7 +6,7 @@ old="$(yzconf get "${family}"_font)"
 
 [ "${old}" = "${font}" ] && exit 0
 
-yzwidgets close all
+yzwidgets close
 yzconf set "${family}"_font "${font}"
 yzconf deploy_configs -r -s
 fc-cache -fv &

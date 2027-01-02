@@ -34,7 +34,7 @@
                     :tooltip "Make some notes"
                     :size "small"
                     :colour "accent"
-                    :command "yzwidgets close all & ${editor_cmd} ~/.notes.md & disown"
+                    :command "yzwidgets close & ${editor_cmd} ~/.notes.md & disown"
                 )
             )
         )

@@ -12,6 +12,22 @@ from configutils import get_mustache_data
 from miscutils import delete_if_exists
 
 
+CACHE_FILE = "/tmp/open_widget"
+
+
+def verify_window(window):
+    windows = [
+        "calendar",
+        "control_center",
+        "power",
+        "screenshot",
+        "settings"
+    ]
+    if window not in windows:
+        print(f"Error: window '{window}' does not exist!")
+        exit(1)
+
+
 def update_eww(var, val, string=True):
     val = str(val)
     if string == True:
@@ -47,7 +63,8 @@ def get_cmd_output(cmd):
     ).stdout.strip()
 
 
-def refresh_vars(config):
+def refresh_vars():
+    config = get_mustache_data()
     Thread(target=run_script, args=(
         "wallpapers.py", 
         f"--page=0 --directory='{config["wallpaper_dir"]}'",
@@ -88,9 +105,28 @@ def get_screen():
     ).stdout.strip()
 
 
-def open_window(window, screen):
+def open_window(window):
+    verify_window(window)
+    screen = get_screen()
+    config = get_mustache_data()
+    match window:
+        case "control_center":
+            update_eww("search_loading", "true")
+            update_eww("control_center_visible", "true")
+        case "screenshot":
+            from datetime import datetime
+            update_eww(
+                "screenshot_output",
+                config["screenshot_dir"] \
+                    + datetime.now().strftime("%d-%m-%Y_%H:%M:%S") \
+                    + "_screenshot.png"
+            )
+        case "calendar":
+            update_eww("edit_reminder", "false", string=False)
+
     subprocess.run(
         f"""
+        set -e
         eww open closer --no-daemonize --screen {screen}
         eww open {window} --no-daemonize --screen {screen} \\
             && hyprctl dispatch 'hl.dsp.submap("{window}")'
@@ -98,107 +134,76 @@ def open_window(window, screen):
         shell=True
     )
 
-def close_window(window):
-    subprocess.run(["eww", "close", window])
+    with open(CACHE_FILE, "w") as f:
+        f.write(window)
+
+    match window:
+        case "control_center":
+            update_eww("recording_dir", config["recording_dir"])
+            Thread(target=run_script, args=("apps.py",)).start()
+            Thread(target=run_script, args=("dnd_icon.sh",)).start()
+            Thread(target=run_script, args=("idle_icon.sh",)).start()
+        case "settings":
+            vars = {
+                "wallpaper_path": path.join(
+                    config["wallpaper_dir"], 
+                    config["wallpaper_image"]
+                ),
+                "recording_dir": config["recording_dir"],
+                "wallpaper_mode": config["wallpaper_mode"],
+                "current_scheme": config["colourscheme"],
+                "terminal": config["terminal"],
+                "file_manager": config["file_manager"],
+                "web_browser": config["web_browser"],
+            }
+            for v in vars:
+                update_eww(v, vars[v])
+            for c in config:
+                if c.startswith("xdg_") and c.endswith("_dir"):
+                    update_eww(c, config[c])
+            run_script(
+                "get_current_font.sh", 
+                args=get_cmd_output("eww get fonts_selected")
+            )
+            run_script("get_fonts.py", args="--page=0 --query=''")
+            run_script("schemes_background.py")
+        case "calendar":
+            update_eww("calendar_visible", "true", string=False)
 
 
-def open_control_center(screen, config):
-    update_eww("search_loading", "true")
-    update_eww("control_center_visible", "true")
-    open_window("control_center", screen)
-    update_eww("recording_dir", config["recording_dir"])
-    Thread(target=run_script, args=("apps.py",)).start()
-    Thread(target=run_script, args=("dnd_icon.sh",)).start()
-    Thread(target=run_script, args=("idle_icon.sh",)).start()
-
-
-def close_control_center():
-    close_window("control_center")
-    update_eww("control_center_visible", "false", string=False)
-
-
-def open_settings(screen, config):
-    vars = {
-        "wallpaper_path": path.join(
-            config["wallpaper_dir"], 
-            config["wallpaper_image"]
-        ),
-        "recording_dir": config["recording_dir"],
-        "wallpaper_mode": config["wallpaper_mode"],
-        "current_scheme": config["colourscheme"],
-        "terminal": config["terminal"],
-        "file_manager": config["file_manager"],
-        "web_browser": config["web_browser"],
-    }
-    open_window("settings", screen)
-    for v in vars:
-        update_eww(v, vars[v])
-    for c in config:
-        if c.startswith("xdg_") and c.endswith("_dir"):
-            update_eww(c, config[c])
-    run_script(
-        "get_current_font.sh", 
-        args=get_cmd_output("eww get fonts_selected")
-    )
-    run_script("get_fonts.py", args="--page=0 --query=''")
-    run_script("schemes_background.py")
-
-
-def close_settings():
-    close_window("settings")
-    update_eww("settings_selected", 0, string=False)
-
-
-def open_screenshot(screen, config):
-    from datetime import datetime
-    timestamp = datetime.now().strftime("%d-%m-%Y_%H:%M:%S")
-    update_eww(
-        "screenshot_output",
-        config["screenshot_dir"] \
-            + datetime.now().strftime("%d-%m-%Y_%H:%M:%S") \
-            + "_screenshot.png"
-    )
-    open_window("screenshot", screen)
-
-
-def close_screenshot():
-    close_window("screenshot")
-
-
-def open_power(screen):
-    open_window("power", screen)
-
-
-def close_power():
-    close_window("power")
-
-
-def open_calendar(screen):
-    update_eww("edit_reminder", "false", string=False)
-    open_window("calendar", screen)
-    update_eww("calendar_visible", "true", string=False)
-
-
-def close_calendar():
-    close_window("calendar")
-    update_eww("calendar_visible", "false", string=False)
-
-
-def close_all_widgets():
+def close_window(window=None):
     subprocess.run(["eww", "close-all"])
     subprocess.run(["hyprctl", "dispatch", "hl.dsp.submap('reset')"])
-    update_eww("control_center_visible", "false", string=False)
-    update_eww("calendar_visible", "false", string=False)
-    update_eww("search_loading", "true", string=False)
-    update_eww("settings_selected", "0", string=False)
-    update_eww("search_results", "[]")
-    update_eww("fonts", "[]")
-    update_eww("wallpaper_mode", "")
-    update_eww("current_scheme", "")
-    update_eww("current_wallpaper", "")
+    if window == None:
+        try:
+            with open(CACHE_FILE, "r") as f:
+                window = f.read().strip()
+        except:
+            print("Error: could not get active window!")
+            exit(1)
+    verify_window(window)
+    match window:
+        case "control_center":
+            update_eww(
+                "control_center_visible", 
+                "false", 
+                string=False
+            )
+            update_eww("search_loading", "true", string=False)
+            update_eww("settings_selected", "0", string=False)
+            update_eww("search_results", "[]")
+        case "settings":
+            update_eww("settings_selected", 0, string=False)
+            update_eww("fonts", "[]")
+            update_eww("wallpaper_mode", "")
+            update_eww("current_scheme", "")
+            update_eww("current_wallpaper", "")
+        case "calendar":
+            update_eww("calendar_visible", "false", string=False)
 
 
 def is_open(window):
+    verify_window(window)
     r = subprocess.run(
         f"eww active-windows | grep {window}", shell=True, capture_output=True
     ).returncode
@@ -217,6 +222,7 @@ def help(exitcode=0):
         close <all|WIDGET>: closes widget
         toggle <WIDGET>: toggles widget
         state <WIDGET>: get open/close state of widget
+        switch <WIDGET> <WIDGET>: switch between widgets
     Widgets:
         control_center
         settings
@@ -233,86 +239,39 @@ if __name__ == "__main__":
     if argc > 1:
         match argv[1]:
             case "init":
-                config = get_mustache_data()
-                init_widgets(config)
+                subprocess.run(["eww", "daemon"])
+                refresh_vars()
             case "refresh":
-                config = get_mustache_data()
-                refresh_widgets(config)
+                subprocess.run(["eww", "reload"])
+                refresh_vars()
             case "open":
-                screen = get_screen()
                 if argc > 2:
-                    match argv[2]:
-                        case "screenshot":
-                            config = get_mustache_data()
-                            open_screenshot(screen, config)
-                        case "control_center":
-                            config = get_mustache_data()
-                            open_control_center(screen, config)
-                        case "settings":
-                            config = get_mustache_data()
-                            open_settings(screen, config)
-                        case "power":
-                            open_power(screen)
-                        case "calendar":
-                            open_calendar(screen)
+                    open_window(argv[2])
             case "close":
+                window = None
                 if argc > 2:
-                    match argv[2]:
-                        case "screenshot":
-                            close_screenshot()
-                        case "control_center":
-                            close_control_center()
-                        case "settings":
-                            close_settings()
-                        case "power":
-                            close_power()
-                        case "calendar":
-                            close_calendar()
-                        case "all":
-                            close_all_widgets()
+                    window = argv[2]
+                close_window(window)
+            case "switch":
+                if argc > 3:
+                    close_window(argv[2])
+                    open_window(argv[3])
+                elif argc > 2:
+                    close_window()
+                    open_window(argv[2])
             case "toggle":
                 if argc > 2:
-                    match argv[2]:
-                        case "screenshot":
-                            if is_open("screenshot") == True:
-                                close_screenshot()
-                            else:
-                                config = get_mustache_data()
-                                screen = get_screen()
-                                open_screenshot(screen, config)
-                        case "control_center":
-                            if is_open("control_center") == True:
-                                close_control_center()
-                            else:
-                                config = get_mustache_data()
-                                screen = get_screen()
-                                open_control_center(screen, config)
-                        case "settings":
-                            if is_open("settings") == True:
-                                close_settings()
-                            else:
-                                config = get_mustache_data()
-                                screen = get_screen()
-                                open_settings(screen, config)
-                        case "power":
-                            if is_open("settings") == True:
-                                close_power()
-                            else:
-                                screen = get_screen()
-                                open_power(screen)
-                        case "calendar":
-                            if is_open("calendar") == True:
-                                close_calendar()
-                            else:
-                                screen = get_screen()
-                                open_calendar(screen)
+                    if is_open(argv[2]):
+                        close_window(argv[2])
+                    else:
+                        open_window(argv[2])
             case "state":
                 if argc > 2:
                     if is_open(argv[2]):
                         print("open")
                     else:
                         print("closed")
-            case "ctl":
+            case "cmd":
                 if argc > 2:
                     match argv[2]:
                         case "search_selected":

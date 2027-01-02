@@ -27,7 +27,7 @@
       :space-evenly false
       :tooltip "Open music player"
       (button
-        :onclick "yzwidgets close all & $(yzconf get terminal) -e ncmpcpp & disown"
+        :onclick "yzwidgets close & $(yzconf get terminal) -e ncmpcpp & disown"
         :class "music-info"
         (box
           :orientation "v"
