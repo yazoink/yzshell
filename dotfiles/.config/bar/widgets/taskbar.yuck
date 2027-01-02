@@ -10,8 +10,9 @@
                 :class "taskbar-button ${win.index == active_window ? "selected" : ""} ${win.minimized ? "minimized" : ""}"
                 :onclick {win.minimized || win.index == active_window
                     ? `yzbar cmd toggle_window_minimize "${win.stableId}" &`
-                    : `hyprctl dispatch \
-                        'hl.dsp.focus({ window = "address:${win.address}" })'`
+                    : `${EWW_CMD} update active_window=${win.index}
+                        hyprctl dispatch \
+                            'hl.dsp.focus({ window = "address:${win.address}" })'`
                 }
                 :onrightclick "(yzbar cmd toggle_window_minimize '${win.stableId}'; yzbar cmd update_workspaces) &"
                 :onmiddleclick "hyprctl dispatch 'hl.dispatch(hl.dsp.window.close())'"
