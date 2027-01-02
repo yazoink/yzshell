@@ -24,7 +24,11 @@
       :orientation "v"
       :space-evenly false
       :spacing spacing
-      (main_heading :icon "" :text "Settings")
+      (main_heading 
+        :icon "" 
+        :text "Settings"
+        :back_cmd "yzwidgets switch settings control_center &"
+      )
       (settings_menu_button
         :index 1
         :tooltip "Open wallpaper settings"
