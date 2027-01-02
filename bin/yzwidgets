@@ -118,6 +118,7 @@ def open_window(window):
         case "control_center":
             update_eww("search_loading", "true")
             update_eww("control_center_visible", "true")
+            update_eww("editor_cmd", config["editor_cmd"])
         case "screenshot":
             from datetime import datetime
             update_eww(
