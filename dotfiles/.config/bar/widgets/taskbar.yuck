@@ -9,11 +9,11 @@
             (eventbox
                 :class "taskbar-button ${win.index == active_window ? "selected" : ""} ${win.minimized ? "minimized" : ""}"
                 :onclick {win.minimized || win.index == active_window
-                    ? `yzbar cmd update_windows_minimized "${win.stableId}" &`
+                    ? `yzbar cmd toggle_window_minimize "${win.stableId}" &`
                     : `hyprctl dispatch \
                         'hl.dsp.focus({ window = "address:${win.address}" })'`
                 }
-                :onrightclick "(yzbar cmd update_windows_minimized '${win.stableId}'; yzbar cmd update_workspaces) &"
+                :onrightclick "(yzbar cmd toggle_window_minimize '${win.stableId}'; yzbar cmd update_workspaces) &"
                 :onmiddleclick "hyprctl dispatch 'hl.dispatch(hl.dsp.window.close())'"
                 :dragvalue "${win.index}" ; script not being executed on drag for some reason :(
                 :dragtype "text"

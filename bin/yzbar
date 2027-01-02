@@ -126,7 +126,7 @@ def do_cmd(cmd, args=""):
             run_script("workspaces.py")
         case "update_windows":
             run_script("taskbar.py")
-        case "update_windows_minimized":
+        case "toggle_window_minimize":
             run_script("taskbar_minimize.py", args)
         case "update_backlight":
             subprocess.run([
@@ -148,6 +148,15 @@ def do_cmd(cmd, args=""):
         case _:
             print(f"Command '{cmd}' not recognised.")
             exit(1)
+
+
+def help():
+    print("""usage: yzbar <OPTION>
+    Options:
+        open: open bar on all monitors
+        open_new [MONITOR]: open bar on monitor (defaults to current)
+        close [MONITOR]: close bar on monitor (defaults to current)
+        close_all: close bar""")
 
 
 if __name__ == "__main__":
@@ -177,3 +186,5 @@ if __name__ == "__main__":
             if argc > 3:
                 args = argv[3]
             do_cmd(argv[2], args)
+        case "-h" | "--help":
+            help()
