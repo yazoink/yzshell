@@ -70,15 +70,15 @@ def append_new(eww_data, hyprctl_data):
         i += 1
     for c in hyprctl_data:
         if c[ID_KEY] not in current_wins:
-            minimized = False
-            if "minimized" in c["tags"]:
-                minimized = True
+            #minimized = False
+            #if "minimized" in c["tags"]:
+            #    minimized = True
             eww_data.append({
                 "index": i,
                 "title": c["title"],
                 "icon": validate_icon_name(c["initialClass"]),
                 "address": c["address"],
-                "minimized": minimized,
+                "minimized": False,
                 ID_KEY: c[ID_KEY]
             })
             i += 1
