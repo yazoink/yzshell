@@ -13,7 +13,8 @@ from gi.repository import Gtk
 ICON_TITLE_REMAP = { 
     "zen": "zen-browser",
     "thunar": "folder",
-    "Alacritty": "terminal"
+    "Alacritty": "terminal",
+    "imv": "image"
 }
 ID_KEY="stableId"
 
