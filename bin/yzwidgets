@@ -33,12 +33,14 @@ def update_eww(var, val, string=True):
     if string == True:
         val = f"\"{val}\""
     #print(f"eww update {var}={val}")
+    i = 0
     while True:
         if subprocess.run(
             f"eww update {var}={val}",
             shell=True
-        ).returncode == 0:
+        ).returncode == 0 or i == 5:
             break
+        i += 1
 
 
 def run_script(script, args=""):
@@ -50,10 +52,8 @@ def run_script(script, args=""):
         )
         while p.poll() is None:
             sleep(0.5)
-        if p.returncode == 0:
+        if p.returncode == 0 or i == 5:
             break
-        if i == 5:
-            return False
         i += 1
 
 
@@ -118,7 +118,6 @@ def open_window(window):
         case "control_center":
             update_eww("search_loading", "true")
             update_eww("control_center_visible", "true")
-            update_eww("editor_cmd", config["editor_cmd"])
         case "screenshot":
             from datetime import datetime
             update_eww(
@@ -146,6 +145,7 @@ def open_window(window):
     match window:
         case "control_center":
             update_eww("recording_dir", config["recording_dir"])
+            update_eww("editor_cmd", config["editor_cmd"])
             Thread(target=run_script, args=("apps.py",)).start()
             Thread(target=run_script, args=("dnd_icon.sh",)).start()
             Thread(target=run_script, args=("idle_icon.sh",)).start()

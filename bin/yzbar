@@ -32,16 +32,19 @@ def get_active_monitor():
 
 
 def update_eww(var, val):
+    i = 0
     val = str(val)
     while True:
         if subprocess.run(
             f"eww -c {environ["YZSHELL_BAR_DIR"]} update {var}={val}",
             shell=True
-        ).returncode == 0:
+        ).returncode == 0 or i == 5:
             break
+        i += 1
 
 
 def run_script(script, args=""):
+    i = 0
     while True:
         p = subprocess.Popen(
             f"{path.join(environ["YZSHELL_EWW_SCRIPT_DIR"], script)} {args}",
@@ -49,8 +52,9 @@ def run_script(script, args=""):
         )
         while p.poll() is None:
             sleep(0.5)
-        if p.returncode == 0:
+        if p.returncode == 0 or i == 5:
             break
+        i += 0
 
 
 def open_single(monitor=None):
@@ -63,14 +67,16 @@ def open_single(monitor=None):
         "active-windows"
     ], capture_output=True, text=True).stdout.strip()
     if id not in active_bars:
+        i = 0
         while True:
             if subprocess.run(f"""
                 eww -c "{environ["YZSHELL_BAR_DIR"]}" open bar \
                     --id "{id}" \
                     --screen {monitor} \
                     --no-daemonize
-            """, shell=True).returncode == 0:
+            """, shell=True).returncode == 0 or i == 5:
                 break
+            i += 1
 
 
 def open_all():
