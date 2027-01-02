@@ -81,10 +81,22 @@ function toggle_idle() {
     notify-send "${a}" "${b^}"
 }
 
+function toggle_night_mode() {
+    current="$(hyprshade current)"
+    if [[ "${current}" == "blue-light-filter" ]]; then
+        brightnessctl -r
+        hyprshade off
+    else
+        brightnessctl -s set 1
+        hyprshade on blue-light-filter
+    fi
+}
+
 function yzshell_cmd() {
     case "$1" in
         "toggle_dnd") toggle_dnd ;;
         "toggle_idle_inhib") toggle_idle ;;
+        "toggle_night_mode") toggle_night_mode ;;
         *)
             echo "Error: invalid argument to yzshell cmd: '${1}'"
             exit 1

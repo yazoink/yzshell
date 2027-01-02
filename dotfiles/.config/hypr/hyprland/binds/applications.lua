@@ -11,7 +11,9 @@ hl.bind("SUPER + R", hl.dsp.exec_cmd("wofi --show run"), { description = "Open r
 hl.bind("SUPER + B", hl.dsp.exec_cmd(terminal .. " -e yzbinds"), { description = "Show keybinds" })
 hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock screen", submap_universal = true })
 
+
 -- yzshell
+hl.bind("SUPER + N", hl.dsp.exec_cmd("yzshell cmd toggle_night_mode"), { description = "Toggle night mode" })
 hl.bind(
 	"SUPER + SHIFT + R",
 	hl.dsp.exec_cmd("yzshell reload"),
