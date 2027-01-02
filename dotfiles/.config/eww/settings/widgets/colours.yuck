@@ -67,6 +67,8 @@
           :halign "start"
           :hexpand true
           :style "color: #${scheme["foreground"]};"
+          :limit-width 20
+          :truncate true
         )
         (stack 
           :halign "end"

@@ -121,3 +121,5 @@
   background-color: $surface1;
   .font-list { padding: $padding; }
 }
+
+.selected:hover { background: $accent; }
