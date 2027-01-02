@@ -77,7 +77,7 @@ def append_new(eww_data, hyprctl_data):
             #    minimized = True
             eww_data.append({
                 "index": i,
-                "title": c["title"],
+                "title": c["initialTitle"],
                 "icon": validate_icon_name(c["initialClass"]),
                 "address": c["address"],
                 "minimized": False,
