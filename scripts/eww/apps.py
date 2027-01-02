@@ -117,6 +117,7 @@ def update_eww(var, val, string=False):
 
 
 if __name__ == "__main__":
+    update_eww("search_loading", "true")
     apps = None
     argc = len(argv)
     query = ""
@@ -140,3 +141,4 @@ if __name__ == "__main__":
         json.dumps(apps), 
         True
     )
+    update_eww("search_loading", "false")

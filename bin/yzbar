@@ -3,8 +3,10 @@
 import json
 import subprocess
 from sys import argv, exit
-from os import environ
+from os import environ, path
 from sys import path as sys_path
+from time import sleep
+from threading import Thread
 
 sys_path.append(environ["YZSHELL_PYTHON_LIB_DIR"])
 from configutils import get_mustache_data
@@ -27,6 +29,28 @@ def get_active_monitor():
         text=True,
         capture_output=True
     ).stdout.strip())["monitor"]
+
+
+def update_eww(var, val):
+    val = str(val)
+    while True:
+        if subprocess.run(
+            f"eww -c {environ["YZSHELL_BAR_DIR"]} update {var}={val}",
+            shell=True
+        ).returncode == 0:
+            break
+
+
+def run_script(script, args=""):
+    while True:
+        p = subprocess.Popen(
+            f"{path.join(environ["YZSHELL_EWW_SCRIPT_DIR"], script)} {args}",
+            shell=True
+        )
+        while p.poll() is None:
+            sleep(0.5)
+        if p.returncode == 0:
+            break
 
 
 def open_single(monitor=None):
@@ -96,13 +120,9 @@ def close_single(monitor=None):
 def do_cmd(cmd):
     match cmd:
         case "update_workspaces":
-            subprocess.run([
-                f"{environ["YZSHELL_EWW_SCRIPT_DIR"]}/workspaces.py"
-            ])
+            run_script("workspaces.py")
         case "update_windows":
-            subprocess.run([
-                f"{environ["YZSHELL_EWW_SCRIPT_DIR"]}/taskbar.py"
-            ])
+            run_script("taskbar.py")
         case "update_backlight":
             subprocess.run([
                 "eww", "-c", 
@@ -117,11 +137,9 @@ def do_cmd(cmd):
             ])
         case "update_spacing":
             cfg = get_mustache_data()
-            subprocess.run(f"""
-            eww -c {environ["YZSHELL_BAR_DIR"]} update spacing={int(cfg["padding"])}
-            eww -c {environ["YZSHELL_BAR_DIR"]} update spacing_small={int(cfg["padding_small"])}
-            eww -c {environ["YZSHELL_BAR_DIR"]} update wspace_size={int(cfg["window_button_height"])}
-            """, shell=True)
+            update_eww("spacing", cfg["padding"])
+            update_eww("spacing_small", cfg["padding_small"])
+            update_eww("wspace_size", cfg["window_button_height"])
         case _:
             print(f"Command '{cmd}' not recognised.")
             exit(1)

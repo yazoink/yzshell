@@ -75,11 +75,13 @@
 )
 (defpoll song 
   :run-while {control_center_menu_item == 0 && control_center_visible} 
+  ;:initial "Nothing playing..."
   :interval "3s"  
   "$YZSHELL_EWW_SCRIPT_DIR/music_info.sh --song"
 )
 (defpoll song_artist 
   :run-while {control_center_menu_item == 0 && control_center_visible} 
+  ;:initial "Click to open player"
   :interval "3s"  
   "$YZSHELL_EWW_SCRIPT_DIR/music_info.sh --artist"
 )
@@ -90,6 +92,7 @@
 )
 (defpoll cover_art 
   :run-while {control_center_menu_item == 0 && control_center_visible} 
+  ;:initial ""
   :interval "3s"  
   "$YZSHELL_EWW_SCRIPT_DIR/music_info.sh --cover"
 )

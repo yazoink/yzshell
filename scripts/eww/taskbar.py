@@ -61,11 +61,13 @@ def purge_closed(eww_data, hyprctl_data):
 
 
 def append_new(eww_data, hyprctl_data):
+    i = 0
+    current_wins = []
     for i in range(0, len(eww_data)):
         eww_data[i]["index"] = i
-    current_wins = \
-        [d.get(ID_KEY) for d in eww_data if ID_KEY in d] # current windows in eww eww_data
-    i += 1
+        current_wins = \
+            [d.get(ID_KEY) for d in eww_data if ID_KEY in d] # current windows in eww eww_data
+        i += 1
     for c in hyprctl_data:
         if c[ID_KEY] not in current_wins:
             eww_data.append({
