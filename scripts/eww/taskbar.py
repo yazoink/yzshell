@@ -2,16 +2,18 @@
 
 import json
 import subprocess
+from os import environ, makedirs, path
 from sys import exit
-from os import environ, path, makedirs
 
 import gi
+
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk
 
 ICON_TITLE_REMAP = { 
     "zen": "zen-browser",
-    "thunar": "folder"
+    "thunar": "folder",
+    "Alacritty": "terminal"
 }
 ID_KEY="stableId"
 
