@@ -15,15 +15,15 @@ Run `yzbinds`, or press Super+B to view the keybinds.
 
 ### Start Menu
 
-https://github.com/user-attachments/assets/b0fcd143-e904-4386-93e1-cc85f0444e23
+https://github.com/user-attachments/assets/68de9ac0-e925-4a0a-9ae0-323a54a98340
 
 ### Settings
 
-https://github.com/user-attachments/assets/a4f55068-4c10-45f9-930e-8e45436ad661
+https://github.com/user-attachments/assets/57b8fa2f-f2f3-4299-ab34-11e9c79961e9
 
 ### Calendar
 
-https://github.com/user-attachments/assets/8f12eba6-c3d8-4633-8edc-7b0325386480
+https://github.com/user-attachments/assets/0b171471-8009-472e-8c76-b2c30c87f185
 
 ### Application Themes
 
