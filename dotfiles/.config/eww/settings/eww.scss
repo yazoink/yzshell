@@ -8,12 +8,15 @@
     font-weight: bold;
     //font-size: $heading-small-size;
     padding: 0;
+    margin: 0;
   }
   .icon { 
     font-size: $icon-small-font-size;
-    //padding: 0;
+    padding: 0;
     min-width: $icon-small-size;
     min-height: $icon-small-size;
+    margin: 0;
+    margin-left: 8;
     //border-top-left-radius: $inner-radius;
     //border-bottom-left-radius: $inner-radius;
     //color: $background;
