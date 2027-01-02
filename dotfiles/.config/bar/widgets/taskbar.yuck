@@ -13,6 +13,8 @@
                     : `hyprctl dispatch \
                         'hl.dsp.focus({ window = "address:${win.address}" })'`
                 }
+                :onrightclick "yzbar cmd update_windows_minimized '${win.stableId}' &"
+                :onmiddleclick "hyprctl dispatch 'hl.dispatch(hl.dsp.window.close())'"
                 :dragvalue "${win.index}" ; script not being executed on drag for some reason :(
                 :dragtype "text"
                 :ondropped `$YZSHELL_EWW_SCRIPT_DIR/taskbar_drag.py "${win.index}" "{}" &`
