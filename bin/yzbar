@@ -9,6 +9,7 @@ from sys import path as sys_path
 
 sys_path.append(environ["YZSHELL_PYTHON_LIB_DIR"])
 from configutils import get_mustache_data
+from miscutils import delete_if_exists
 
 
 def get_monitors():
@@ -73,6 +74,7 @@ def open_single(monitor=None):
 
 
 def open_all():
+    delete_if_exists(environ["YZSHELL_TASKBAR_FILE"])
     monitors = get_monitors()
     subprocess.run([
         "eww", "-c", 
