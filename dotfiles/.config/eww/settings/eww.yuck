@@ -11,75 +11,89 @@
     :x 4
     :y 4
     ;:height "85%"
-    :width "300px"
     :anchor "bottom left"
   )
   :stacking "fg"
   :exclusive false
   :focusable "ondemand"
-  (box :class "outer-box settings-box" (stack
-    :selected settings_selected
-    :transition "crossfade"
-    (box
-      :orientation "v"
-      :space-evenly false
-      :spacing spacing
-      (main_heading 
-        :icon "" 
-        :text "Settings"
-        :back_cmd "yzwidgets switch settings control_center &"
-      )
-      (settings_menu_button
-        :index 1
-        :tooltip "Open wallpaper settings"
-        :icon ""
-        :colour "red"
-        :text "Wallpaper"
-      )
-      (settings_menu_button
-        :index 2
-        :tooltip "Open colourscheme picker"
-        :icon ""
-        :colour "yellow"
-        :text "Colourscheme"
-      )
-      (settings_menu_button
-        :index 3
-        :tooltip "Open font picker"
-        :icon ""
-        :colour "green"
-        :text "Fonts"
-      )
-      (settings_menu_button
-        :index 4
-        :tooltip "Open weather settings"
-        :icon ""
-        :colour "blue"
-        :text "Weather"
-      )
+  (box 
+    :class "outer-box settings-box" 
+    (stack
+      :selected settings_selected
+      :transition "crossfade"
+      (box
+        :orientation "v"
+        :spacing spacing
+        :space-evenly false
+        (main_heading 
+          :icon "" 
+          :text "Settings"
+          :back_cmd "yzwidgets switch settings control_center &"
+        )
+        (box
+          :orientation "h"
+          :spacing spacing
+          (box
+            :orientation "v"
+            :spacing spacing
+            (settings_menu_button
+              :index 1
+              :tooltip "Open wallpaper settings"
+              :icon ""
+              :colour "red"
+              :text "Wallpaper"
+            )
+            (settings_menu_button
+              :index 2
+              :tooltip "Open colourscheme picker"
+              :icon ""
+              :colour "yellow"
+              :text "Colourscheme"
+            )
+            (settings_menu_button
+              :index 3
+              :tooltip "Open font picker"
+              :icon ""
+              :colour "green"
+              :text "Fonts"
+            )
+          )
+          (box
+            :orientation "v"
+            :spacing spacing
+            (settings_menu_button
+              :index 4
+              :tooltip "Open weather settings"
+              :icon ""
+              :colour "blue"
+              :text "Weather"
+            )
 
-      (settings_menu_button
-        :index 5
-        :tooltip "Edit default folders"
-        :icon ""
-        :colour "purple"
-        :text "Folders"
+            (settings_menu_button
+              :index 5
+              :tooltip "Edit default folders"
+              :icon ""
+              :colour "purple"
+              :text "Folders"
+            )
+            (settings_menu_button
+              :index 6
+              :tooltip "Edit default apps"
+              :icon ""
+              :colour "brown"
+              :text "Default apps"
+            )
+          )
+        )
       )
-      (settings_menu_button
-        :index 6
-        :tooltip "Edit default apps"
-        :icon ""
-        :colour "brown"
-        :text "Default apps"
-      )
+      (wallpaper)
+      (colourschemes)
+      (font_settings)
+      (weather_settings)
+      (directories)
+      (default_apps)
     )
-    (wallpaper)
-    (colourschemes)
-    (font_settings)
-    (weather_settings)
-    (directories)
-    (default_apps)
-  ))
+  )
 )
 
 (defwidget settings_menu_button [index icon tooltip colour text]
@@ -91,6 +105,7 @@
       :orientation "h"
       :space-evenly false
       :spacing 0
+      :width 200
       (label :text icon :class "icon ${colour}")
       (label :text text :halign "start" :hexpand true)
     )

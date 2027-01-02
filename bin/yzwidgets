@@ -145,10 +145,11 @@ def open_window(window):
             Thread(target=run_script, args=("idle_icon.sh",)).start()
         case "settings":
             vars = {
-                "wallpaper_path": path.join(
-                    config["wallpaper_dir"], 
+                "current_wallpaper": path.join(
+                    config["wallpaper_dir"],
                     config["wallpaper_image"]
                 ),
+                "wallpaper_dir": config["wallpaper_dir"],
                 "recording_dir": config["recording_dir"],
                 "wallpaper_mode": config["wallpaper_mode"],
                 "current_scheme": config["colourscheme"],

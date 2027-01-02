@@ -110,6 +110,7 @@
     button {
       image, label { padding: 0; }
       padding: $padding;
+      &.selected { background-color: $accent; }
     }
   }
 }
