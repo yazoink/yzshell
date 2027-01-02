@@ -128,9 +128,6 @@ def open_window(window):
             )
         case "calendar":
             Thread(target=run_script, args=("reminders.py", "update")).start()
-        case "settings":
-            update_eww("scheme_query", "")
-            update_eww("fonts_query", "")
 
     subprocess.run(
         f"""
